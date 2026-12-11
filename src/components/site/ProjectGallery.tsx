@@ -1,4 +1,5 @@
 import { Maximize2, X } from "lucide-react";
+import { useRef } from "react";
 
 export type Project = {
   image: string;
@@ -18,6 +19,7 @@ export function ProjectGallery({
   onSelect: (project: Project) => void;
   onClose: () => void;
 }) {
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const gridColumns =
     projects.length === 1
       ? "grid-cols-1"
@@ -26,23 +28,27 @@ export function ProjectGallery({
         : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
 
   return (
-    <div className={`grid gap-4 ${gridColumns}`}>
+    <div className={`craft-gallery grid items-start gap-4 ${gridColumns}`}>
       {projects.map((project) => {
         const isSelected = selectedProject?.title === project.title;
 
         return (
           <article
             key={project.title}
+            data-craft
             className={`relative overflow-hidden ${
               isSelected
                 ? "col-span-full border border-flame bg-[#080a0e] p-2 sm:p-3"
-                : "bg-[#080a0e]"
+                : "craft-gallery-photo bg-[#201915]"
             }`}
           >
             {isSelected && (
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => {
+                  triggerRef.current?.focus({ preventScroll: true });
+                  onClose();
+                }}
                 aria-label="Fechar imagem ampliada"
                 className="absolute right-4 top-4 z-20 flex min-h-11 items-center gap-2 rounded-full bg-white px-4 font-bold text-[#111111] shadow-xl"
               >
@@ -52,6 +58,7 @@ export function ProjectGallery({
 
             <button
               type="button"
+              ref={isSelected ? triggerRef : undefined}
               onClick={() => (isSelected ? onClose() : onSelect(project))}
               className="group relative block w-full overflow-hidden text-left"
               aria-label={isSelected ? `Fechar ${project.title}` : `Ampliar ${project.title}`}
@@ -66,7 +73,7 @@ export function ProjectGallery({
                 className={
                   isSelected
                     ? "max-h-[75svh] min-h-[320px] w-full bg-black object-contain"
-                    : "h-[22rem] w-full object-cover transition duration-700 group-hover:scale-[1.03] sm:h-[26rem] lg:h-[24rem]"
+                    : "aspect-[6/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.035] lg:aspect-[5/6]"
                 }
               />
               {!isSelected && <span className="absolute inset-0 bg-image-overlay" />}
@@ -74,7 +81,7 @@ export function ProjectGallery({
                 className={
                   isSelected
                     ? "flex items-center justify-between gap-4 bg-[#080a0e] px-3 py-4 sm:px-5"
-                    : "absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6"
+                    : "craft-gallery-photo__caption absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5"
                 }
               >
                 <span>
