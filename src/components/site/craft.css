@@ -1059,3 +1059,61 @@
     flex-direction: column;
   }
 }
+
+.craft-skip-link {
+  position: fixed;
+  z-index: 80;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1rem;
+  transform: translateY(-150%);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.craft-skip-link:focus {
+  transform: none;
+}
+.craft-site main:focus,
+.craft-site section[tabindex]:focus {
+  outline: none;
+}
+
+.craft-header .craft-header__menu {
+  max-height: calc(100vh - 4.5rem);
+  max-height: calc(100dvh - 4.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.craft-gallery-reference {
+  margin: 0 0.3rem 0.3rem;
+}
+
+.quote-form__reference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border-block-end: 1px solid var(--rule);
+  padding-block-end: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.quote-form__reference strong {
+  display: block;
+}
+.quote-form__reference button {
+  min-height: 2.75rem;
+  padding-inline: 0.4rem;
+  color: var(--oxide);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.quote-form__hint {
+  color: var(--dim);
+  font-size: 0.825rem;
+  line-height: 1.5;
+}

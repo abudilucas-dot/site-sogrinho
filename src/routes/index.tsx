@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useRef, useState } from "react";
 import {
-  ArrowRight,
   Check,
   CircleCheck,
   Flame,
@@ -18,22 +17,24 @@ import {
   ArrowUpRight,
   Play,
 } from "lucide-react";
-import heroImage from "../assets/churrasqueira-hero.jpg";
-import churrasqueiraAbertaImage from "../assets/churrasqueira-aberta.jpeg";
-import churrasqueiraLateralImage from "../assets/churrasqueira-lateral.jpeg";
-import conjuntoPortasImage from "../assets/conjunto-portas-inox.jpeg";
-import grelhaAmplaImage from "../assets/grelha-ampla-inox.jpeg";
-import grelhaEspetosImage from "../assets/grelha-espetos-inox.jpeg";
-import grelhaFrontalImage from "../assets/grelha-frontal-inox.jpeg";
-import logoImage from "../assets/logo-churrasgril-clean.png";
-import portaDuplaImage from "../assets/porta-dupla-inox.jpeg";
-import portaInferiorImage from "../assets/porta-inferior-inox.jpeg";
-import portaSuperiorImage from "../assets/porta-superior-inox.jpeg";
+import heroImage from "../assets/churrasqueira-hero-800.webp";
+import heroSmall from "../assets/churrasqueira-hero-480.webp";
+import heroLarge from "../assets/churrasqueira-hero-1440.webp";
+import churrasqueiraAbertaImage from "../assets/churrasqueira-aberta.webp";
+import churrasqueiraLateralImage from "../assets/churrasqueira-lateral.webp";
+import conjuntoPortasImage from "../assets/conjunto-portas-inox.webp";
+import grelhaAmplaImage from "../assets/grelha-ampla-inox.webp";
+import grelhaEspetosImage from "../assets/grelha-espetos-inox.webp";
+import grelhaFrontalImage from "../assets/grelha-frontal-inox.webp";
+import logoImage from "../assets/logo-churrasgril-440.webp";
+import portaDuplaImage from "../assets/porta-dupla-inox.webp";
+import portaInferiorImage from "../assets/porta-inferior-inox.webp";
+import portaSuperiorImage from "../assets/porta-superior-inox.webp";
 import videoChurrasqueira from "../assets/video-churrasqueira-inox.mp4";
 import videoDetalhePorta from "../assets/video-detalhe-porta.mp4";
 import videoGrelha from "../assets/video-grelha-inox.mp4";
 import videoPortas from "../assets/video-portas-inox.mp4";
-import workshopImage from "../assets/oficina-inox.jpg";
+import workshopImage from "../assets/oficina-inox.webp";
 import posterPortas from "../assets/poster-portas.webp";
 import posterDetalhe from "../assets/poster-detalhe.webp";
 import posterChurrasqueira from "../assets/poster-churrasqueira.webp";
@@ -45,11 +46,13 @@ import { useCraftScroll } from "../components/site/useCraftScroll";
 import "../components/site/craft.css";
 
 const COMPANY_NAME = "Churrasgril";
+const SITE_URL = "https://churrasgril.vercel.app/";
 const PRIMARY_WHATSAPP = "5544998899776";
 const SECONDARY_WHATSAPP = "5544997013253";
 const WHATSAPP_MESSAGE =
   "Olá! Vi o site e gostaria de solicitar um orçamento para um serviço em inox para minha churrasqueira.";
-const whatsappUrl = `https://wa.me/${PRIMARY_WHATSAPP}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+const primaryContact = `https://wa.me/${PRIMARY_WHATSAPP}`;
+const whatsappUrl = `${primaryContact}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 const secondaryWhatsappUrl = `https://wa.me/${SECONDARY_WHATSAPP}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
 const services = [
@@ -125,54 +128,72 @@ const benefits = [
 const projects: Project[] = [
   {
     image: portaDuplaImage,
+    width: 720,
+    height: 1280,
     title: "Conjunto de portas em inox",
     category: "Portas em inox",
     alt: "Conjunto de duas portas em aço inox instalado em espaço gourmet",
   },
   {
     image: churrasqueiraAbertaImage,
+    width: 1280,
+    height: 720,
     title: "Estrutura interna sob medida",
     category: "Churrasqueiras",
     alt: "Churrasqueira revestida em granito com estrutura interna em aço inox",
   },
   {
     image: grelhaEspetosImage,
+    width: 1080,
+    height: 1080,
     title: "Grelha e conjunto de espetos",
     category: "Grelhas",
     alt: "Churrasqueira com grelha e suportes para espetos em aço inox",
   },
   {
     image: portaInferiorImage,
+    width: 1280,
+    height: 720,
     title: "Porta inferior com acabamento espelhado",
     category: "Portas em inox",
     alt: "Porta inferior em aço inox com acabamento espelhado",
   },
   {
     image: grelhaFrontalImage,
+    width: 720,
+    height: 1280,
     title: "Grelha frontal em inox",
     category: "Grelhas",
     alt: "Grelha frontal e suporte em aço inox instalados em churrasqueira",
   },
   {
     image: conjuntoPortasImage,
+    width: 720,
+    height: 1280,
     title: "Acabamento completo para área gourmet",
     category: "Portas em inox",
     alt: "Conjunto vertical com nicho superior e porta inferior em aço inox",
   },
   {
     image: churrasqueiraLateralImage,
+    width: 720,
+    height: 1280,
     title: "Churrasqueira integrada ao granito",
     category: "Churrasqueiras",
     alt: "Churrasqueira com peças em aço inox integrada à bancada de granito",
   },
   {
     image: portaSuperiorImage,
+    width: 1280,
+    height: 720,
     title: "Porta superior sob medida",
     category: "Portas em inox",
     alt: "Porta superior de aço inox instalada em parede de área gourmet",
   },
   {
     image: grelhaAmplaImage,
+    width: 720,
+    height: 1280,
     title: "Conjunto amplo de grelha e suporte",
     category: "Grelhas",
     alt: "Grelha ampla com estrutura de suporte em aço inox",
@@ -210,6 +231,7 @@ type ProjectCategory = "Todos" | "Portas em inox" | "Churrasqueiras" | "Grelhas"
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "canonical", href: SITE_URL }],
     meta: [
       { title: "Acessórios em Inox para Churrasqueiras em Maringá | Churrasgril" },
       {
@@ -224,6 +246,17 @@ export const Route = createFileRoute("/")({
           "Fabricação sob medida de acessórios em inox para churrasqueiras em Maringá e região.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:site_name", content: COMPANY_NAME },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:image", content: `${SITE_URL}churrasgril-social.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Churrasqueira com acabamento em inox em espaço gourmet",
+      },
+      { name: "theme-color", content: "#181614" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -259,35 +292,58 @@ const questions = [
 function QuoteForm({
   service,
   onService,
+  reference,
+  onClearReference,
 }: {
   service: string;
   onService: (service: string) => void;
+  reference: string;
+  onClearReference: () => void;
 }) {
-  function openQuote(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const city = String(fields.get("cidade") ?? "").trim();
-    const details = String(fields.get("medidas") ?? "").trim();
-    const message = [
-      "Olá! Vi o site da Churrasgril e gostaria de pedir um orçamento.",
+  const cityRef = useRef<HTMLInputElement>(null);
+  const detailsRef = useRef<HTMLTextAreaElement>(null);
+  const messageRef = useRef<HTMLInputElement>(null);
+
+  function prepareQuote() {
+    const field = messageRef.current;
+    if (!field) return;
+
+    const city = cityRef.current?.value.trim();
+    const details = detailsRef.current?.value.trim();
+    field.value = [
+      WHATSAPP_MESSAGE,
       service && `Peça: ${service}`,
+      reference && `Projeto de referência: ${reference}`,
       city && `Cidade: ${city}`,
       details && `Medidas e detalhes: ${details}`,
     ]
       .filter(Boolean)
       .join("\n");
-    window.open(
-      `https://wa.me/${PRIMARY_WHATSAPP}?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
   }
 
   return (
-    <form className="quote-form" onSubmit={openQuote}>
+    <form
+      className="quote-form"
+      onSubmit={prepareQuote}
+      action={primaryContact}
+      method="get"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <input ref={messageRef} type="hidden" name="text" defaultValue={WHATSAPP_MESSAGE} />
+      {reference && (
+        <div className="quote-form__reference">
+          <p>
+            <strong>Projeto de referência</strong> {reference}
+          </p>
+          <button type="button" onClick={onClearReference}>
+            Remover
+          </button>
+        </div>
+      )}
       <label>
         Qual peça você precisa?
-        <select name="peca" value={service} onChange={(event) => onService(event.target.value)}>
+        <select value={service} onChange={(event) => onService(event.target.value)}>
           <option value="">Ainda estou decidindo</option>
           {services.map((item) => (
             <option key={item.title}>{item.title}</option>
@@ -299,7 +355,7 @@ function QuoteForm({
           Cidade <small>(opcional)</small>
         </span>
         <input
-          name="cidade"
+          ref={cityRef}
           autoComplete="address-level2"
           placeholder="Ex. Maringá"
           maxLength={90}
@@ -310,7 +366,7 @@ function QuoteForm({
           Medidas e detalhes <small>(opcional)</small>
         </span>
         <textarea
-          name="medidas"
+          ref={detailsRef}
           rows={3}
           placeholder="Ex. abertura de 70 × 50 cm"
           maxLength={600}
@@ -319,6 +375,7 @@ function QuoteForm({
       <button className="craft-button craft-button--ink" type="submit">
         <MessageCircle aria-hidden="true" /> Continuar no WhatsApp
       </button>
+      <p className="quote-form__hint">A mensagem abre pronta para você revisar e enviar.</p>
     </form>
   );
 }
@@ -327,6 +384,7 @@ export function ChurrasgrilPage() {
   const pageRef = useCraftScroll();
   const [selectedPart, setSelectedPart] = useState(0);
   const [service, setService] = useState("");
+  const [reference, setReference] = useState("");
   const [category, setCategory] = useState<ProjectCategory>("Todos");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedVideo, setSelectedVideo] = useState(0);
@@ -337,9 +395,12 @@ export function ChurrasgrilPage() {
 
   return (
     <div className="craft-site" ref={pageRef}>
+      <a className="craft-skip-link" href="#conteudo">
+        Pular para o conteúdo
+      </a>
       <SiteHeader whatsappUrl={whatsappUrl} companyName={COMPANY_NAME} logoSrc={logoImage} />
-      <main>
-        <section id="inicio" className="forge-hero" data-craft>
+      <main id="conteudo" tabIndex={-1}>
+        <section id="inicio" tabIndex={-1} className="forge-hero" data-craft>
           <div className="craft-shell forge-hero__layout">
             <div className="forge-hero__copy">
               <p className="craft-kicker">
@@ -362,6 +423,8 @@ export function ChurrasgrilPage() {
               <div className="forge-hero__frame">
                 <img
                   src={heroImage}
+                  srcSet={`${heroSmall} 480w, ${heroImage} 800w, ${heroLarge} 1440w`}
+                  sizes="(max-width: 42rem) calc(100vw - 2.15rem), (max-width: 83rem) 55vw, 720px"
                   alt="Área gourmet com churrasqueira e acabamentos em aço inox"
                   width={1536}
                   height={1024}
@@ -378,7 +441,7 @@ export function ChurrasgrilPage() {
           </div>
         </section>
 
-        <section id="servicos" className="forge-workbench craft-paper" data-craft>
+        <section id="servicos" tabIndex={-1} className="forge-workbench craft-paper" data-craft>
           <div className="craft-shell">
             <div className="craft-section-head">
               <div>
@@ -392,7 +455,7 @@ export function ChurrasgrilPage() {
               <p>Selecione uma peça para explorar as opções para a sua churrasqueira.</p>
             </div>
             <div className="part-explorer" id="produtos">
-              <div className="part-explorer__choices" aria-label="Escolha uma peça">
+              <div className="part-explorer__choices" role="group" aria-label="Escolha uma peça">
                 {services.map(({ icon: Icon, title }, index) => (
                   <button
                     key={title}
@@ -441,7 +504,7 @@ export function ChurrasgrilPage() {
           </div>
         </section>
 
-        <section id="projetos" className="forge-gallery craft-dark" data-craft>
+        <section id="projetos" tabIndex={-1} className="forge-gallery craft-dark" data-craft>
           <div className="craft-shell">
             <div className="craft-section-head">
               <div>
@@ -453,7 +516,8 @@ export function ChurrasgrilPage() {
                 </h2>
               </div>
               <p>
-                Grelhas, portas e estruturas internas instaladas. Toque nas fotos para ver de perto.
+                Grelhas, portas e estruturas internas instaladas. Abra uma foto para ver o
+                acabamento de perto.
               </p>
             </div>
             <div className="forge-gallery__filters" role="group" aria-label="Filtrar projetos">
@@ -476,6 +540,7 @@ export function ChurrasgrilPage() {
               selectedProject={selectedProject}
               onSelect={setSelectedProject}
               onClose={() => setSelectedProject(null)}
+              onUseReference={(project) => setReference(project.title)}
             />
           </div>
         </section>
@@ -515,15 +580,16 @@ export function ChurrasgrilPage() {
           </div>
         </section>
 
-        <section id="sobre" className="forge-workshop craft-paper" data-craft>
+        <section id="sobre" tabIndex={-1} className="forge-workshop craft-paper" data-craft>
           <div className="craft-shell forge-workshop__layout">
             <figure className="forge-workshop__photo" data-craft>
               <img
                 src={workshopImage}
                 alt="Profissional trabalhando em uma peça de aço inox"
-                width={1024}
-                height={1024}
+                width={860}
+                height={860}
                 loading="lazy"
+                decoding="async"
               />
             </figure>
             <div>
@@ -584,7 +650,7 @@ export function ChurrasgrilPage() {
           </div>
         </section>
 
-        <section id="contato" className="forge-contact" data-craft>
+        <section id="contato" tabIndex={-1} className="forge-contact" data-craft>
           <div className="craft-shell forge-contact__layout">
             <div>
               <p className="craft-kicker">Orçamento sob medida</p>
@@ -615,16 +681,38 @@ export function ChurrasgrilPage() {
                 </li>
               </ul>
             </div>
-            <QuoteForm service={service} onService={setService} />
+            <QuoteForm
+              service={service}
+              onService={setService}
+              reference={reference}
+              onClearReference={() => setReference("")}
+            />
           </div>
         </section>
+
+        <a
+          className="forge-whatsapp"
+          href={whatsappUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Solicitar orçamento pelo WhatsApp"
+        >
+          <MessageCircle aria-hidden="true" />
+        </a>
       </main>
 
       <footer className="forge-footer craft-dark" data-craft>
         <div className="craft-shell">
           <div className="forge-footer__main">
             <a href="#inicio">
-              <img src={logoImage} width={2048} height={683} loading="lazy" alt={COMPANY_NAME} />
+              <img
+                src={logoImage}
+                width={440}
+                height={148}
+                loading="lazy"
+                decoding="async"
+                alt={COMPANY_NAME}
+              />
             </a>
             <nav aria-label="Navegação no rodapé">
               <a href="#servicos">Peças</a>
@@ -636,15 +724,6 @@ export function ChurrasgrilPage() {
           <p>© 2026 {COMPANY_NAME}. Todos os direitos reservados.</p>
         </div>
       </footer>
-      <a
-        className="forge-whatsapp"
-        href={whatsappUrl}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Solicitar orçamento pelo WhatsApp"
-      >
-        <MessageCircle aria-hidden="true" />
-      </a>
     </div>
   );
 }

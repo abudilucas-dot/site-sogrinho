@@ -6,6 +6,8 @@ export type Project = {
   title: string;
   category: string;
   alt: string;
+  width: number;
+  height: number;
 };
 
 export function ProjectGallery({
@@ -13,11 +15,13 @@ export function ProjectGallery({
   selectedProject,
   onSelect,
   onClose,
+  onUseReference,
 }: {
   projects: Project[];
   selectedProject: Project | null;
   onSelect: (project: Project) => void;
   onClose: () => void;
+  onUseReference: (project: Project) => void;
 }) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const gridColumns =
@@ -36,6 +40,11 @@ export function ProjectGallery({
           <article
             key={project.title}
             data-craft
+            onKeyDown={(event) => {
+              if (!isSelected || event.key !== "Escape") return;
+              triggerRef.current?.focus({ preventScroll: true });
+              onClose();
+            }}
             className={`relative overflow-hidden ${
               isSelected
                 ? "col-span-full border border-flame bg-[#080a0e] p-2 sm:p-3"
@@ -61,14 +70,15 @@ export function ProjectGallery({
               ref={isSelected ? triggerRef : undefined}
               onClick={() => (isSelected ? onClose() : onSelect(project))}
               className="group relative block w-full overflow-hidden text-left"
-              aria-label={isSelected ? `Fechar ${project.title}` : `Ampliar ${project.title}`}
               aria-expanded={isSelected}
             >
+              <span className="sr-only">{isSelected ? "Fechar foto" : "Ampliar foto"}</span>
               <img
                 src={project.image}
                 alt={project.alt}
-                width={1024}
-                height={1024}
+                width={project.width}
+                height={project.height}
+                decoding="async"
                 loading={isSelected ? "eager" : "lazy"}
                 className={
                   isSelected
@@ -99,6 +109,13 @@ export function ProjectGallery({
                 )}
               </span>
             </button>
+            {isSelected && (
+              <div className="craft-gallery-reference">
+                <a href="#contato" className="craft-button" onClick={() => onUseReference(project)}>
+                  Usar como referência no orçamento
+                </a>
+              </div>
+            )}
           </article>
         );
       })}

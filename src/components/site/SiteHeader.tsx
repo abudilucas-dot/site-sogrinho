@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Menu, MessageCircle, X } from "lucide-react";
 
 const links = [
@@ -19,9 +19,16 @@ export function SiteHeader({
   logoSrc: string;
 }) {
   const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
 
   return (
     <header
+      onKeyDown={(event) => {
+        if (!open || event.key !== "Escape") return;
+        setOpen(false);
+        trigger.current?.focus();
+      }}
       className="craft-header sticky inset-x-0 top-0 z-50 isolate border-b"
       style={{
         color: "#ffffff",
@@ -33,8 +40,8 @@ export function SiteHeader({
           <img
             src={logoSrc}
             alt={`${companyName} — Acessórios para churrasqueiras`}
-            width={2048}
-            height={683}
+            width={440}
+            height={148}
             className="h-[3.25rem] w-auto max-w-[180px] object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-14 sm:max-w-[200px]"
           />
         </a>
@@ -65,6 +72,8 @@ export function SiteHeader({
 
         <button
           type="button"
+          ref={trigger}
+          aria-controls={menuId}
           onClick={() => setOpen((value) => !value)}
           className="flex size-11 shrink-0 items-center justify-center border transition-colors hover:border-flame hover:text-flame lg:hidden"
           style={{ borderColor: "rgba(255,255,255,0.18)", color: "#ffffff" }}
@@ -75,33 +84,33 @@ export function SiteHeader({
         </button>
       </div>
 
-      {open && (
-        <nav
-          className="craft-header__menu border-t px-5 py-5 lg:hidden"
-          aria-label="Navegação para celular"
-        >
-          <div className="mx-auto flex max-w-7xl flex-col">
-            {links.map(([label, href]) => (
-              <a
-                key={href}
-                href={href}
-                onClick={() => setOpen(false)}
-                className="border-b border-dark-border py-4 font-display text-lg text-dark-foreground"
-              >
-                {label}
-              </a>
-            ))}
+      <nav
+        id={menuId}
+        hidden={!open}
+        className="craft-header__menu border-t px-5 py-5 lg:hidden"
+        aria-label="Navegação para celular"
+      >
+        <div className="mx-auto flex max-w-7xl flex-col">
+          {links.map(([label, href]) => (
             <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 flex items-center justify-center gap-2 bg-flame px-5 py-4 font-bold text-flame-foreground"
+              key={href}
+              href={href}
+              onClick={() => setOpen(false)}
+              className="border-b border-dark-border py-4 font-display text-lg text-dark-foreground"
             >
-              <MessageCircle className="size-5" /> Solicitar orçamento
+              {label}
             </a>
-          </div>
-        </nav>
-      )}
+          ))}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-5 flex items-center justify-center gap-2 bg-flame px-5 py-4 font-bold text-flame-foreground"
+          >
+            <MessageCircle className="size-5" /> Solicitar orçamento
+          </a>
+        </div>
+      </nav>
     </header>
   );
 }
