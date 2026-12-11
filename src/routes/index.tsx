@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   Check,
   CircleCheck,
@@ -39,6 +40,7 @@ import posterPortas from "../assets/poster-portas.webp";
 import posterDetalhe from "../assets/poster-detalhe.webp";
 import posterChurrasqueira from "../assets/poster-churrasqueira.webp";
 import posterGrelha from "../assets/poster-grelha.webp";
+import { FloatingQuote } from "../components/site/FloatingQuote";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { ProjectGallery, type Project } from "../components/site/ProjectGallery";
 
@@ -68,21 +70,21 @@ const services = [
     part: "frame",
     title: "Molduras",
     description:
-      "Molduras produzidas sob medida para proporcionar um acabamento moderno e um encaixe preciso.",
+      "Moldura em inox que contorna a abertura da churrasqueira, feita sob medida para encaixar no seu espaço.",
   },
   {
     icon: ShieldCheck,
-    part: "grate",
+    part: "back-support",
     title: "Suporte do fundo",
     description:
       "Suportes fabricados de acordo com as medidas e características de cada churrasqueira.",
   },
   {
     icon: Sparkles,
-    part: "frame",
+    part: "granite",
     title: "Kit granito",
     description:
-      "Kits personalizados para complementar projetos de churrasqueira com acabamento em granito.",
+      "Kit sob medida para complementar projetos com acabamento em granito. As peças e o encaixe são definidos para cada churrasqueira.",
   },
   {
     icon: Flame,
@@ -92,13 +94,13 @@ const services = [
   },
   {
     icon: Hammer,
-    part: "base",
+    part: "wood-storage",
     title: "Lenheiro",
     description: "Lenheiro em inox sob medida para organizar a lenha e valorizar o espaço gourmet.",
   },
   {
     icon: CircleCheck,
-    part: "base",
+    part: "drawer",
     title: "Gaveta",
     description:
       "Gavetas em inox fabricadas sob medida para oferecer praticidade e um acabamento uniforme.",
@@ -324,6 +326,7 @@ function QuoteForm({
   return (
     <form
       className="quote-form"
+      data-clear-floating-quote
       onSubmit={prepareQuote}
       action={primaryContact}
       method="get"
@@ -380,6 +383,98 @@ function QuoteForm({
   );
 }
 
+function ProjectVideos() {
+  const [selected, setSelected] = useState(0);
+  const [playbackIssue, setPlaybackIssue] = useState<"permission" | "media" | null>(null);
+  const playerRef = useRef<HTMLVideoElement>(null);
+  const figureRef = useRef<HTMLElement>(null);
+  const video = projectVideos[selected] ?? projectVideos[0]!;
+
+  function playVideo(index: number) {
+    if (index !== selected) playerRef.current?.pause();
+
+    // Mount the new video before calling play so Safari treats it as part of the tap.
+    flushSync(() => {
+      setSelected(index);
+      setPlaybackIssue(null);
+    });
+
+    const player = playerRef.current;
+    if (!player) return;
+    void player.play().catch((error: DOMException) => {
+      if (playerRef.current !== player || error.name === "AbortError") return;
+      setPlaybackIssue(error.name === "NotAllowedError" ? "permission" : "media");
+    });
+
+    if (window.matchMedia("(max-width: 42rem)").matches) {
+      figureRef.current?.scrollIntoView({
+        block: "nearest",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    }
+  }
+
+  return (
+    <section className="forge-video craft-dark" data-craft>
+      <div className="craft-shell forge-video__layout">
+        <div className="forge-video__intro">
+          <p className="craft-kicker">Vídeos dos projetos</p>
+          <h2>Em movimento.</h2>
+          <p>
+            Escolha um vídeo para conferir a abertura das portas, o encaixe e os detalhes das
+            grelhas.
+          </p>
+        </div>
+        <div className="forge-video__choices" role="group" aria-label="Escolher vídeo">
+          {projectVideos.map((entry, index) => (
+            <button
+              type="button"
+              key={entry.title}
+              aria-pressed={index === selected}
+              aria-controls="churrasgril-video"
+              onClick={() => playVideo(index)}
+            >
+              <Play aria-hidden="true" /> {entry.title}
+            </button>
+          ))}
+        </div>
+        <figure
+          ref={figureRef}
+          className="forge-video__player"
+          data-craft
+          data-clear-floating-quote
+        >
+          <video
+            key={video.src}
+            ref={playerRef}
+            id="churrasgril-video"
+            src={video.src}
+            controls
+            playsInline
+            preload="none"
+            poster={video.poster}
+            aria-label={video.title}
+            onPlaying={() => setPlaybackIssue(null)}
+            onError={() => setPlaybackIssue("media")}
+          />
+          <figcaption>{video.description}</figcaption>
+          {playbackIssue && (
+            <div className="forge-video__status" role="status">
+              {playbackIssue === "permission" ? (
+                "Toque no play do vídeo para assistir."
+              ) : (
+                <a href={video.src}>Abrir vídeo diretamente</a>
+              )}
+            </div>
+          )}
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 export function ChurrasgrilPage() {
   const pageRef = useCraftScroll();
   const [selectedPart, setSelectedPart] = useState(0);
@@ -387,9 +482,7 @@ export function ChurrasgrilPage() {
   const [reference, setReference] = useState("");
   const [category, setCategory] = useState<ProjectCategory>("Todos");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [selectedVideo, setSelectedVideo] = useState(0);
   const currentPart = services[selectedPart] ?? services[0]!;
-  const currentVideo = projectVideos[selectedVideo] ?? projectVideos[0]!;
   const artwork =
     category === "Todos" ? projects : projects.filter((project) => project.category === category);
 
@@ -454,7 +547,7 @@ export function ChurrasgrilPage() {
               </div>
               <p>Selecione uma peça para explorar as opções para a sua churrasqueira.</p>
             </div>
-            <div className="part-explorer" id="produtos">
+            <div className="part-explorer" id="produtos" data-clear-floating-quote>
               <div className="part-explorer__choices" role="group" aria-label="Escolha uma peça">
                 {services.map(({ icon: Icon, title }, index) => (
                   <button
@@ -475,14 +568,17 @@ export function ChurrasgrilPage() {
                   <i className="metal-drawing__caliper metal-drawing__caliper--side" />
                   <div className="metal-drawing__assembly">
                     <div className="metal-drawing__part metal-drawing__back" />
+                    <div className="metal-drawing__part metal-drawing__support" />
                     <div className="metal-drawing__part metal-drawing__grate" />
                     <div className="metal-drawing__part metal-drawing__frame" />
+                    <div className="metal-drawing__granite" />
                     <div className="metal-drawing__part metal-drawing__door">
                       <i />
                     </div>
                     <div className="metal-drawing__part metal-drawing__base">
                       <i />
                     </div>
+                    <div className="metal-drawing__part metal-drawing__wood" />
                   </div>
                   <span>Vista ilustrativa</span>
                 </div>
@@ -545,40 +641,7 @@ export function ChurrasgrilPage() {
           </div>
         </section>
 
-        <section className="forge-video craft-dark" data-craft>
-          <div className="craft-shell forge-video__layout">
-            <div>
-              <p className="craft-kicker">Vídeos dos projetos</p>
-              <h2>Em movimento.</h2>
-              <p>Veja a abertura das portas, o encaixe e os detalhes das grelhas instaladas.</p>
-              <div className="forge-video__choices" role="group" aria-label="Escolher vídeo">
-                {projectVideos.map((video, index) => (
-                  <button
-                    type="button"
-                    key={video.title}
-                    aria-pressed={index === selectedVideo}
-                    onClick={() => setSelectedVideo(index)}
-                  >
-                    <Play aria-hidden="true" /> {video.title}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <figure className="forge-video__player" data-craft>
-              <video
-                key={currentVideo.src}
-                controls
-                playsInline
-                preload="none"
-                poster={currentVideo.poster}
-                aria-label={currentVideo.title}
-              >
-                <source src={currentVideo.src} type="video/mp4" />
-              </video>
-              <figcaption>{currentVideo.description}</figcaption>
-            </figure>
-          </div>
-        </section>
+        <ProjectVideos />
 
         <section id="sobre" tabIndex={-1} className="forge-workshop craft-paper" data-craft>
           <div className="craft-shell forge-workshop__layout">
@@ -690,15 +753,7 @@ export function ChurrasgrilPage() {
           </div>
         </section>
 
-        <a
-          className="forge-whatsapp"
-          href={whatsappUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Solicitar orçamento pelo WhatsApp"
-        >
-          <MessageCircle aria-hidden="true" />
-        </a>
+        <FloatingQuote url={whatsappUrl} />
       </main>
 
       <footer className="forge-footer craft-dark" data-craft>

@@ -341,9 +341,6 @@
 .part-explorer__choices button:last-child {
   border-bottom: 0;
 }
-.part-explorer__choices button:hover {
-  background: #fff8ef;
-}
 .part-explorer__choices button[aria-pressed="true"] {
   background: var(--ember);
   color: #24170f;
@@ -497,13 +494,88 @@
   inset: 44% 12% auto auto;
   width: 20%;
 }
+.metal-drawing__granite {
+  position: absolute;
+  inset: -3% -5% 14% -1%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(calc(var(--assembly-gap) * -3.1rem));
+  transition: opacity 210ms;
+  filter: drop-shadow(0 0 0.5rem #e9a78866);
+}
+
+.metal-drawing__granite::before,
+.metal-drawing__granite::after {
+  position: absolute;
+  content: "";
+  background:
+    radial-gradient(ellipse at 2px 3px, #e1d9d0a8 0 0.45px, transparent 0.95px) 0 0 / 5px 7px,
+    radial-gradient(ellipse at 4px 2px, #292623b3 0 1px, transparent 1.75px) 4px 1px / 11px 7px,
+    radial-gradient(ellipse at 2px 2px, #b9b6afa8 0 0.75px, transparent 1.6px) 1px 3px / 7px 6px,
+    linear-gradient(142deg, #a19b92, #6e6862 55%, #aaa198);
+}
+
+.metal-drawing__granite::before {
+  inset: 0;
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    10% 11%,
+    10% 89%,
+    90% 89%,
+    90% 11%,
+    10% 11%
+  );
+}
+
+.metal-drawing__granite::after {
+  inset: 96% -5% -3% -5%;
+  border-top: 1px solid #edd7c1;
+  border-bottom: 2px solid #64514a;
+}
+
+.metal-drawing__support {
+  inset: 18% 17% 42% 23%;
+  opacity: 0;
+  background:
+    linear-gradient(90deg, #ba9a82 0 6%, transparent 6% 94%, #ba9a82 94%),
+    repeating-linear-gradient(to bottom, #e1bf9a 0 3px, #8b6550 3px 6px, transparent 6px 28%);
+  transform: translate(calc(var(--assembly-gap) * 2.2rem), calc(var(--assembly-gap) * -0.85rem));
+  border: 0;
+}
+
+.metal-drawing__wood {
+  inset: 78% 3% -7% 8%;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 24% 60%, #62432d 0 5%, #bd8350 6% 12%, transparent 13%),
+    radial-gradient(ellipse at 47% 59%, #69452c 0 6%, #a66f45 7% 14%, transparent 15%),
+    radial-gradient(ellipse at 68% 62%, #573927 0 5%, #cc8c58 6% 12%, transparent 13%),
+    radial-gradient(ellipse at 56% 28%, #765137 0 5%, #a77b55 6% 11%, transparent 12%), #201710;
+  border: 4px solid #ba8e67;
+  transform: translateY(calc(var(--assembly-gap) * 3.4rem));
+}
+
+.metal-drawing[data-part="granite"] .metal-drawing__granite,
+.metal-drawing[data-part="back-support"] .metal-drawing__support,
+.metal-drawing[data-part="wood-storage"] .metal-drawing__wood,
 .metal-drawing[data-part="door"] .metal-drawing__door {
   opacity: 1;
 }
+
+.metal-drawing[data-part="wood-storage"] .metal-drawing__base {
+  opacity: 0;
+}
+
 .metal-drawing[data-part="grate"] .metal-drawing__grate,
 .metal-drawing[data-part="frame"] .metal-drawing__frame,
 .metal-drawing[data-part="door"] .metal-drawing__door,
-.metal-drawing[data-part="base"] .metal-drawing__base {
+.metal-drawing[data-part="drawer"] .metal-drawing__base,
+.metal-drawing[data-part="wood-storage"] .metal-drawing__wood {
   border-color: #ffaa78;
   box-shadow:
     0 0 0 1px #f38958,
@@ -599,19 +671,24 @@
 .forge-video__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.7fr);
-  gap: clamp(2rem, 7vw, 7rem);
-  align-items: center;
+  grid-template-areas: "intro player" "choices player";
+  gap: 1.8rem clamp(2rem, 7vw, 7rem);
+  align-items: start;
 }
-.forge-video__layout > div > p:not(.craft-kicker) {
+.forge-video__intro {
+  grid-area: intro;
+  align-self: end;
+}
+.forge-video__intro > p:not(.craft-kicker) {
   color: #d2c6b8;
   margin-top: 1.4rem;
   max-width: 28rem;
   line-height: 1.65;
 }
 .forge-video__choices {
+  grid-area: choices;
   display: grid;
   gap: 0.3rem;
-  margin-top: 1.8rem;
 }
 .forge-video__choices button {
   min-height: 2.9rem;
@@ -625,10 +702,19 @@
   color: #e7d9cb;
   font-size: 0.86rem;
 }
-.forge-video__choices button:hover,
 .forge-video__choices button[aria-pressed="true"] {
   color: var(--ember);
 }
+@media (hover: hover) and (pointer: fine) {
+  .part-explorer__choices button:not([aria-pressed="true"]):hover {
+    background: #fff8ef;
+  }
+
+  .forge-video__choices button:hover {
+    color: var(--ember);
+  }
+}
+
 .forge-video__choices svg {
   width: 0.8rem;
   height: 0.8rem;
@@ -638,23 +724,38 @@
   fill: currentColor;
 }
 .forge-video__player {
+  grid-area: player;
   position: relative;
   isolation: isolate;
   width: min(100%, 24rem);
   margin-inline: auto;
   padding: 0.55rem;
-  outline: 1px solid #976350;
+  border: 1px solid #976350;
   background: #100d0b;
-  transform: rotate(calc(var(--assembly-gap) * -2deg));
+  scroll-margin-block: 5rem 1rem;
 }
+
 .forge-video__player::before {
   position: absolute;
-  z-index: -1;
-  inset: 3.5% -3.5%;
+  inset: -1px;
   border: 1px solid #cb9276;
+  clip-path: inset(0 calc(var(--assembly-gap) * 90%) 0 0);
+  pointer-events: none;
   content: "";
-  transform: rotate(calc(2deg + var(--assembly-gap) * -9deg))
-    scaleX(calc(1 - var(--assembly-gap) * 0.09));
+}
+
+.forge-video__status {
+  margin: 0.35rem;
+  color: #ffe5cf;
+  font-size: 0.81rem;
+}
+
+.forge-video__status a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
 }
 
 .forge-video__player video {
@@ -960,6 +1061,9 @@
   border-radius: 50%;
   box-shadow: 0 0.35rem 1.3rem #21161249;
 }
+.forge-whatsapp[data-over-content]:not(:focus-visible) {
+  visibility: hidden;
+}
 .forge-whatsapp svg {
   width: 1.22rem;
   height: 1.22rem;
@@ -1037,11 +1141,32 @@
     border-right: 1px solid var(--rule);
   }
   .part-explorer__choices button:last-child {
+    grid-column: 1 / -1;
+    border-right: 0;
     border-bottom: 1px solid var(--rule);
   }
   .part-explorer__choices svg:last-child {
     display: none;
   }
+  .forge-video__layout {
+    grid-template-areas: "intro" "choices" "player";
+    gap: 1rem;
+  }
+
+  .forge-video__choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.3rem 0.65rem;
+  }
+
+  .forge-video__choices button {
+    padding-inline: 0.35rem;
+    font-size: 0.8rem;
+  }
+
+  .forge-video__player video {
+    max-height: min(55svh, 28rem);
+  }
+
   .metal-drawing__assembly {
     width: 52%;
   }
