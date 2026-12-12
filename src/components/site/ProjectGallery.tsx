@@ -85,7 +85,7 @@ export function ProjectGallery({
                 srcSet={
                   isSelected
                     ? undefined
-                    : `${project.thumbnail} 640w, ${project.image} ${project.width}w`
+                    : `${project.thumbnail} 700w, ${project.image} ${project.width}w`
                 }
                 sizes={isSelected ? undefined : thumbnailSizes}
                 alt={project.alt}
