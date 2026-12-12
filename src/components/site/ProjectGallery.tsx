@@ -29,7 +29,9 @@ export function ProjectGallery({
       ? "grid-cols-1"
       : projects.length === 2
         ? "grid-cols-1 md:grid-cols-2"
-        : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+        : projects.length === 4
+          ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+          : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
 
   return (
     <div className={`craft-gallery grid items-start gap-4 ${gridColumns}`}>

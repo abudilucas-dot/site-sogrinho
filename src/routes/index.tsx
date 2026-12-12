@@ -22,9 +22,6 @@ import heroImage from "../assets/churrasqueira-hero-800.webp";
 import heroSmall from "../assets/churrasqueira-hero-480.webp";
 import heroLarge from "../assets/churrasqueira-hero-1440.webp";
 import churrasqueiraAbertaImage from "../assets/churrasqueira-aberta.webp";
-import churrasqueiraLateralImage from "../assets/churrasqueira-lateral.webp";
-import conjuntoPortasImage from "../assets/conjunto-portas-inox.webp";
-import grelhaAmplaImage from "../assets/grelha-ampla-inox.webp";
 import grelhaEspetosImage from "../assets/grelha-espetos-inox.webp";
 import grelhaFrontalImage from "../assets/grelha-frontal-inox.webp";
 import logoImage from "../assets/logo-churrasgril-440.webp";
@@ -36,10 +33,13 @@ import videoDetalhePorta from "../assets/video-detalhe-porta.mp4";
 import videoGrelha from "../assets/video-grelha-inox.mp4";
 import videoPortas from "../assets/video-portas-inox.mp4";
 import workshopImage from "../assets/oficina-inox.webp";
+import openingSequence from "../assets/portas-abertura-sequencia.webp";
+import portasAbertas from "../assets/portas-abertas.webp";
 import posterPortas from "../assets/poster-portas.webp";
 import posterDetalhe from "../assets/poster-detalhe.webp";
 import posterChurrasqueira from "../assets/poster-churrasqueira.webp";
 import posterGrelha from "../assets/poster-grelha.webp";
+import { FeaturedProject } from "../components/site/FeaturedProject";
 import { FloatingQuote } from "../components/site/FloatingQuote";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { ProjectGallery, type Project } from "../components/site/ProjectGallery";
@@ -127,15 +127,46 @@ const benefits = [
   },
 ];
 
+const featuredProject = {
+  title: "Portas espelhadas para churrasqueira",
+  summary:
+    "A churrasqueira e o nicho inferior dividem a mesma parede da varanda. O conjunto em inox espelhado dá o mesmo acabamento aos dois acessos.",
+  openingSequence,
+  views: [
+    {
+      label: "Frente",
+      title: "O conjunto na varanda",
+      description:
+        "De frente, dá pra ver como a porta da churrasqueira e a do nicho inferior se alinham no revestimento claro.",
+      image: portaDuplaImage,
+      alt: "Porta superior espelhada e nicho inferior aberto na mesma parede da varanda",
+      width: 720,
+      height: 1280,
+    },
+    {
+      label: "Aberta",
+      title: "A porta em movimento",
+      description:
+        "A porta superior abre para o lado e deixa à vista as grelhas e os apoios internos da churrasqueira.",
+      image: portasAbertas,
+      alt: "Porta superior aberta, mostrando a grelha e os apoios dentro da churrasqueira",
+      width: 360,
+      height: 450,
+    },
+    {
+      label: "Detalhe",
+      title: "O encontro com a parede",
+      description:
+        "No close, o acabamento espelhado revela o contorno da moldura, o puxador e o encaixe da porta inferior.",
+      image: portaInferiorImage,
+      alt: "Detalhe da moldura e do puxador da porta inferior em inox espelhado",
+      width: 1280,
+      height: 720,
+    },
+  ],
+} as const;
+
 const projects: Project[] = [
-  {
-    image: portaDuplaImage,
-    width: 720,
-    height: 1280,
-    title: "Conjunto de portas em inox",
-    category: "Portas em inox",
-    alt: "Conjunto de duas portas em aço inox instalado em espaço gourmet",
-  },
   {
     image: churrasqueiraAbertaImage,
     width: 1280,
@@ -153,12 +184,12 @@ const projects: Project[] = [
     alt: "Churrasqueira com grelha e suportes para espetos em aço inox",
   },
   {
-    image: portaInferiorImage,
+    image: portaSuperiorImage,
     width: 1280,
     height: 720,
-    title: "Porta inferior com acabamento espelhado",
+    title: "Porta superior em inox espelhado",
     category: "Portas em inox",
-    alt: "Porta inferior em aço inox com acabamento espelhado",
+    alt: "Porta superior de aço inox instalada em parede de varanda",
   },
   {
     image: grelhaFrontalImage,
@@ -167,38 +198,6 @@ const projects: Project[] = [
     title: "Grelha frontal em inox",
     category: "Grelhas",
     alt: "Grelha frontal e suporte em aço inox instalados em churrasqueira",
-  },
-  {
-    image: conjuntoPortasImage,
-    width: 720,
-    height: 1280,
-    title: "Acabamento completo para área gourmet",
-    category: "Portas em inox",
-    alt: "Conjunto vertical com nicho superior e porta inferior em aço inox",
-  },
-  {
-    image: churrasqueiraLateralImage,
-    width: 720,
-    height: 1280,
-    title: "Churrasqueira integrada ao granito",
-    category: "Churrasqueiras",
-    alt: "Churrasqueira com peças em aço inox integrada à bancada de granito",
-  },
-  {
-    image: portaSuperiorImage,
-    width: 1280,
-    height: 720,
-    title: "Porta superior sob medida",
-    category: "Portas em inox",
-    alt: "Porta superior de aço inox instalada em parede de área gourmet",
-  },
-  {
-    image: grelhaAmplaImage,
-    width: 720,
-    height: 1280,
-    title: "Conjunto amplo de grelha e suporte",
-    category: "Grelhas",
-    alt: "Grelha ampla com estrutura de suporte em aço inox",
   },
 ];
 
@@ -507,8 +506,8 @@ export function ChurrasgrilPage() {
                 <a className="craft-button" href="#contato">
                   Pedir orçamento <ArrowUpRight aria-hidden="true" />
                 </a>
-                <a className="craft-text-link" href="#projetos">
-                  Ver projetos <ArrowDown aria-hidden="true" />
+                <a className="craft-text-link" href="#destaque">
+                  Ver um projeto <ArrowDown aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -599,6 +598,14 @@ export function ChurrasgrilPage() {
             </div>
           </div>
         </section>
+
+        <FeaturedProject
+          project={featuredProject}
+          onQuote={() => {
+            setReference(featuredProject.title);
+            setService("");
+          }}
+        />
 
         <section id="projetos" tabIndex={-1} className="forge-gallery craft-dark" data-craft>
           <div className="craft-shell">
