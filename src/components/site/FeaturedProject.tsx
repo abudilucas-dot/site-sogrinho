@@ -25,51 +25,67 @@ type FeaturedProjectProps = {
 const columns = 4;
 const rows = 3;
 const lastFrame = columns * rows - 1;
+const openingStart = 0.16;
+const detailStart = 0.72;
 
 export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
   const [active, setActive] = useState(0);
+  const panel = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const chapters = useRef<HTMLOListElement>(null);
   const opening = useRef<HTMLImageElement>(null);
   const manualScroll = useRef<number | null>(null);
 
   useEffect(() => {
+    const showcase = panel.current;
+    const layout = showcase?.parentElement;
     const media = stage.current;
     const list = chapters.current;
     const film = opening.current;
-    if (!media || !list || !film) return;
+    if (!showcase || !layout || !media || !list || !film) return;
 
     if (film.complete && film.naturalWidth) film.setAttribute("data-loaded", "");
 
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const stacked = window.matchMedia("(max-width: 48rem)");
+    const roomToPin = window.matchMedia("(min-height: 33rem)");
     const steps = Array.from(list.children);
     let frame = 0;
     let still = -1;
 
     function update() {
       frame = 0;
-      if (!media || !list || !film || preference.matches) return;
-      const bounds = media.getBoundingClientRect();
-      const section = list.getBoundingClientRect();
-      if (bounds.top > innerHeight || section.bottom < 0) return;
+      if (!showcase || !layout || !media || !film || preference.matches) return;
+      const bounds = layout.getBoundingClientRect();
+      if (bounds.top > innerHeight || bounds.bottom < 0) return;
+      if (stacked.matches && !roomToPin.matches) return;
       if (manualScroll.current !== null && Math.abs(scrollY - manualScroll.current) < 56) return;
       manualScroll.current = null;
       media.removeAttribute("data-manual-view");
 
-      const marker = stacked.matches
-        ? Math.min(innerHeight - 32, Math.max(innerHeight * 0.57, bounds.bottom + 42))
-        : innerHeight * 0.53;
-      const positions = steps.map((step) => step.getBoundingClientRect());
-      const current = positions.reduce(
-        (match, position, index) => (position.top <= marker ? index : match),
-        0,
-      );
+      let current = 0;
+      let openingProgress = 0;
+      if (stacked.matches) {
+        const panelBounds = showcase.getBoundingClientRect();
+        const distance = bounds.height - panelBounds.height;
+        if (distance <= 0) return;
+        const progress = (panelBounds.top - bounds.top) / distance;
+        current = progress >= detailStart ? 2 : progress >= openingStart ? 1 : 0;
+        openingProgress = (progress - openingStart) / (detailStart - openingStart);
+      } else {
+        const marker = innerHeight * 0.53;
+        const positions = steps.map((step) => step.getBoundingClientRect());
+        current = positions.reduce(
+          (match, position, index) => (position.top <= marker ? index : match),
+          0,
+        );
+        const shot = positions[1];
+        if (shot) openingProgress = (marker - shot.top) / (shot.height * 0.86);
+      }
       setActive(current);
 
-      const shot = positions[1];
-      if (current !== 1 || !shot) return;
-      const progress = Math.min(1, Math.max(0, (marker - shot.top) / (shot.height * 0.86)));
+      if (current !== 1) return;
+      const progress = Math.min(1, Math.max(0, openingProgress));
       const next = Math.round(progress * lastFrame);
       if (next === still) return;
       still = next;
@@ -120,66 +136,72 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
         </div>
 
         <div className="featured-project__layout">
-          <div className="featured-project__stage" ref={stage} data-view={active}>
-            <div id="vistas-do-projeto" className="featured-project__views">
-              {project.views.map(({ label, image, alt, width, height }, index) => (
-                <div
-                  className="featured-project__view"
-                  key={label}
-                  data-visible={index === active}
-                  aria-hidden={index !== active}
-                >
-                  <img
-                    className="featured-project__photo"
-                    src={image}
-                    alt={alt}
-                    width={width}
-                    height={height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  {index === 1 && (
+          <div className="featured-project__panel" ref={panel}>
+            <div className="featured-project__stage" ref={stage} data-view={active}>
+              <div id="vistas-do-projeto" className="featured-project__views">
+                {project.views.map(({ label, image, alt, width, height }, index) => (
+                  <div
+                    className="featured-project__view"
+                    key={label}
+                    data-visible={index === active}
+                    aria-hidden={index !== active}
+                  >
                     <img
-                      ref={opening}
-                      className="featured-project__film"
+                      className="featured-project__photo"
+                      src={image}
+                      alt={alt}
+                      width={width}
+                      height={height}
                       loading="lazy"
-                      src={project.openingSequence}
-                      alt=""
-                      width={1440}
-                      height={1350}
                       decoding="async"
-                      onLoad={(event) => event.currentTarget.setAttribute("data-loaded", "")}
                     />
-                  )}
-                </div>
-              ))}
+                    {index === 1 && (
+                      <img
+                        ref={opening}
+                        className="featured-project__film"
+                        loading="lazy"
+                        src={project.openingSequence}
+                        alt=""
+                        width={1440}
+                        height={1350}
+                        decoding="async"
+                        onLoad={(event) => event.currentTarget.setAttribute("data-loaded", "")}
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div
+                className="featured-project__controls"
+                role="group"
+                aria-label="Vistas do projeto"
+              >
+                {project.views.map(({ label }, index) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-controls="vistas-do-projeto descricoes-do-projeto"
+                    aria-pressed={index === active}
+                    onClick={() => chooseView(index)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="featured-project__controls" role="group" aria-label="Vistas do projeto">
-              {project.views.map(({ label }, index) => (
-                <button
-                  key={label}
-                  type="button"
-                  aria-controls="vistas-do-projeto"
-                  aria-pressed={index === active}
-                  onClick={() => chooseView(index)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
 
-          <ol className="featured-project__chapters" ref={chapters}>
-            {project.views.map(({ label, title, description }, index) => (
-              <li key={label} data-current={active === index}>
-                <div>
-                  <p className="craft-kicker">{label}</p>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+            <ol id="descricoes-do-projeto" className="featured-project__chapters" ref={chapters}>
+              {project.views.map(({ label, title, description }, index) => (
+                <li key={label} data-current={active === index}>
+                  <div>
+                    <p className="craft-kicker">{label}</p>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
 
         <div className="featured-project__actions">
