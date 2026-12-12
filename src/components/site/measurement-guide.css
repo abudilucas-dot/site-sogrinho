@@ -1,0 +1,263 @@
+.craft-site #orcamento {
+  scroll-margin-top: 5.65rem;
+}
+
+.quote-form__title {
+  font: 700 clamp(2rem, 4vw, 2.7rem) / 1 var(--display);
+}
+
+.measurement-guide {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.measurement-guide legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.measurement-guide legend small {
+  color: var(--dim);
+  font-weight: 500;
+}
+
+.measurement-guide__instructions {
+  color: var(--dim);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.measurement-guide__board {
+  --measure-accent: #ffbe92;
+  --measure-rule: #b68162;
+  --diagram-right: clamp(5.8rem, 25%, 7.3rem);
+  min-width: 0;
+  border: 1px solid #7d5d4d;
+  color: #fff3e7;
+  background:
+    linear-gradient(#f3d7c014 1px, transparent 1px) 50% 50% / 1.25rem 1.25rem,
+    linear-gradient(90deg, #f3d7c014 1px, transparent 1px) 50% 50% / 1.25rem 1.25rem,
+    radial-gradient(ellipse at 25% 0%, #51392d, #251d18 72%);
+}
+
+.measurement-guide__view {
+  display: block;
+  padding: 0.65rem 0.75rem 0;
+  color: #e6c1a7;
+  font:
+    700 0.65rem / 1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.measurement-guide__diagram {
+  position: relative;
+  min-height: 10.25rem;
+  isolation: isolate;
+}
+
+.measurement-guide__shape {
+  position: absolute;
+  z-index: -1;
+  inset: 0.66rem var(--diagram-right) 3.75rem 1.05rem;
+  border: 2px solid var(--measure-accent);
+  background: repeating-linear-gradient(
+    0deg,
+    #392a22 0 15px,
+    #5b413211 15px 17px,
+    #5d473a 17px 18px
+  );
+  box-shadow:
+    inset 0 0 1rem #271912,
+    0 0 0.7rem #ff935434;
+}
+
+.measurement-guide__board[data-part="frame"] .measurement-guide__shape {
+  outline: 3px solid #b8a294;
+  outline-offset: 3px;
+}
+
+.measurement-guide__board[data-part="granite"] .measurement-guide__shape {
+  outline: 5px solid #958478;
+  outline-offset: 1px;
+  box-shadow:
+    0 0 0 1px #302721,
+    inset 0 0 1rem #271912;
+}
+
+.measurement-guide__board[data-part="grate"] .measurement-guide__shape {
+  background: repeating-linear-gradient(90deg, #3e3936 0 6px, #ae9a8d 7px 8px, #292321 9px 12px);
+}
+
+.measurement-guide__board[data-part="back-support"] .measurement-guide__shape {
+  background: repeating-linear-gradient(0deg, #35291f 0 15px, #987460 15px 18px, #c2a08a 18px 19px);
+}
+
+.measurement-guide__board[data-part="drawer"] .measurement-guide__shape {
+  top: 2.6rem;
+}
+
+.measurement-guide__board[data-view="perspective"] .measurement-guide__diagram {
+  min-height: 13rem;
+}
+
+.measurement-guide__board[data-view="perspective"] .measurement-guide__shape {
+  top: 3.2rem;
+}
+
+.measurement-guide__board[data-view="perspective"][data-part="drawer"] .measurement-guide__shape {
+  top: 4.65rem;
+}
+
+.measurement-guide__board[data-view="perspective"] .measurement-guide__shape::before {
+  position: absolute;
+  content: "";
+  inset: auto -2px 100%;
+  height: 1.45rem;
+  border: 1px solid var(--measure-rule);
+  border-bottom: 0;
+  transform: skewX(-48deg);
+  transform-origin: bottom left;
+  background: repeating-linear-gradient(145deg, #654c3e 0 2px, #4c372c 2px 7px);
+}
+
+.measurement-guide__axis {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  color: var(--measure-accent);
+}
+
+.measurement-guide__axis[data-axis="width"] {
+  inset: auto var(--diagram-right) 0.35rem 1.05rem;
+}
+
+.measurement-guide__axis[data-axis="height"],
+.measurement-guide__board[data-view="top"] .measurement-guide__axis[data-axis="depth"] {
+  inset: 0.66rem 0.35rem 3.75rem auto;
+  width: calc(var(--diagram-right) - 0.6rem);
+  grid-template-columns: 0.35rem minmax(0, 1fr);
+  align-items: center;
+}
+
+.measurement-guide__board[data-view="perspective"] .measurement-guide__axis[data-axis="height"] {
+  top: 3.2rem;
+}
+
+.measurement-guide__board[data-view="perspective"][data-part="drawer"]
+  .measurement-guide__axis[data-axis="height"] {
+  top: 4.65rem;
+}
+
+.measurement-guide__board[data-view="perspective"] .measurement-guide__axis[data-axis="depth"] {
+  inset: 0.05rem 0.4rem auto auto;
+  grid-template-columns: 1.35rem auto;
+  align-items: end;
+}
+
+.measurement-guide__line {
+  justify-self: stretch;
+  height: 0.48rem;
+  border: solid var(--measure-rule);
+  border-width: 0 1px 1px;
+}
+
+.measurement-guide__axis:is([data-axis="height"], [data-axis="depth"]) .measurement-guide__line {
+  width: 0.35rem;
+  height: 100%;
+  border-width: 1px 0 1px 1px;
+}
+
+.measurement-guide__board[data-view="perspective"]
+  .measurement-guide__axis[data-axis="depth"]
+  .measurement-guide__line {
+  width: 0.45rem;
+  height: 1.9rem;
+  margin: 0 0 0.25rem 0.45rem;
+  transform: skewX(-40deg);
+}
+
+.measurement-guide__axis button {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.18rem 0.3rem;
+  margin: 0;
+  border: 1px solid #9b7057;
+  background: #2a201b;
+  color: #ffe4ce;
+  font-size: 0.65rem;
+  line-height: 1.1;
+}
+
+.measurement-guide__axis strong {
+  color: #fff4e9;
+  font:
+    700 0.75rem / 1.15 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+
+.measurement-guide__axis button:hover,
+.measurement-guide__axis button:focus-visible,
+.measurement-guide__axis button[data-filled="true"] {
+  border-color: var(--measure-accent);
+  background-color: #572e21;
+}
+
+.measurement-guide:has(input[data-axis="width"]:focus) [data-axis="width"] .measurement-guide__line,
+.measurement-guide:has(input[data-axis="height"]:focus)
+  [data-axis="height"]
+  .measurement-guide__line,
+.measurement-guide:has(input[data-axis="depth"]:focus)
+  [data-axis="depth"]
+  .measurement-guide__line {
+  border-color: var(--measure-accent);
+}
+
+.measurement-guide__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.05rem), 1fr));
+  gap: 0.55rem;
+  align-items: end;
+}
+
+.measurement-guide__photo {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin: 0;
+  color: var(--oxide);
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-align: left;
+}
+
+.measurement-guide__photo:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.measurement-guide__photo svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .measurement-guide__shape,
+  .measurement-guide__axis button {
+    transition:
+      background-color 160ms,
+      border-color 160ms;
+  }
+}

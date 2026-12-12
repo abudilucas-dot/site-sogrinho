@@ -41,6 +41,12 @@ import posterChurrasqueira from "../assets/poster-churrasqueira.webp";
 import posterGrelha from "../assets/poster-grelha.webp";
 import { FeaturedProject } from "../components/site/FeaturedProject";
 import { FloatingQuote } from "../components/site/FloatingQuote";
+import { MeasurementGuide } from "../components/site/MeasurementGuide";
+import {
+  formatMeasurements,
+  type MeasurementDraft,
+  type MeasurementGuideSpec,
+} from "../components/site/measurements";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { ProjectGallery, type Project } from "../components/site/ProjectGallery";
 
@@ -106,6 +112,55 @@ const services = [
       "Gavetas em inox fabricadas sob medida para oferecer praticidade e um acabamento uniforme.",
   },
 ];
+
+const doorService = { title: "Porta em inox", part: "inox-door" };
+const quoteServices = [...services, doorService];
+const measurementGuides: Record<string, MeasurementGuideSpec> = {
+  grate: {
+    part: "grate",
+    view: "top",
+    instructions:
+      "Para grelhas, meça entre as laterais e da frente até o fundo, na altura dos apoios. Para outro acessório, descreva o que precisa ou envie uma foto.",
+  },
+  frame: {
+    part: "frame",
+    view: "front",
+    instructions: "Meça a largura entre as bordas internas e a altura livre da abertura.",
+  },
+  "back-support": {
+    part: "back-support",
+    view: "front",
+    instructions: "Meça a largura e a altura da área do fundo onde o suporte ficará.",
+  },
+  granite: {
+    part: "granite",
+    view: "front",
+    instructions:
+      "Meça a abertura por dentro. Uma foto de frente mostrando o entorno ajuda a avaliar o encaixe do kit.",
+  },
+  door: {
+    part: "oven",
+    view: "perspective",
+    instructions:
+      "Meça a largura e a altura do vão do forno. Para a profundidade, meça da frente até o fundo livre.",
+  },
+  "wood-storage": {
+    part: "wood-storage",
+    view: "perspective",
+    instructions: "Meça a largura, a altura e a profundidade livres do nicho para a lenha.",
+  },
+  drawer: {
+    part: "drawer",
+    view: "perspective",
+    instructions:
+      "Meça a abertura do nicho da gaveta de borda a borda e a profundidade livre até o fundo.",
+  },
+  "inox-door": {
+    part: "inox-door",
+    view: "front",
+    instructions: "Meça a largura e a altura internas do vão que a porta vai fechar.",
+  },
+};
 
 const benefits = [
   {
@@ -301,9 +356,13 @@ function QuoteForm({
   reference: string;
   onClearReference: () => void;
 }) {
+  const [drafts, setDrafts] = useState<Record<string, MeasurementDraft>>({});
   const cityRef = useRef<HTMLInputElement>(null);
   const detailsRef = useRef<HTMLTextAreaElement>(null);
   const messageRef = useRef<HTMLInputElement>(null);
+  const selected = quoteServices.find((item) => item.title === service);
+  const guide = selected && measurementGuides[selected.part];
+  const draft = drafts[service] ?? { values: {}, photo: false };
 
   function prepareQuote() {
     const field = messageRef.current;
@@ -316,7 +375,8 @@ function QuoteForm({
       service && `Peça: ${service}`,
       reference && `Projeto de referência: ${reference}`,
       city && `Cidade: ${city}`,
-      details && `Medidas e detalhes: ${details}`,
+      guide && formatMeasurements(guide, draft),
+      details && `${guide ? "Detalhes" : "Medidas e detalhes"}: ${details}`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -324,6 +384,9 @@ function QuoteForm({
 
   return (
     <form
+      id="orcamento"
+      tabIndex={-1}
+      aria-labelledby="titulo-orcamento"
       className="quote-form"
       data-clear-floating-quote
       onSubmit={prepareQuote}
@@ -333,6 +396,9 @@ function QuoteForm({
       rel="noopener noreferrer"
     >
       <input ref={messageRef} type="hidden" name="text" defaultValue={WHATSAPP_MESSAGE} />
+      <h3 id="titulo-orcamento" className="quote-form__title">
+        Monte seu orçamento
+      </h3>
       {reference && (
         <div className="quote-form__reference">
           <p>
@@ -347,11 +413,19 @@ function QuoteForm({
         Qual peça você precisa?
         <select value={service} onChange={(event) => onService(event.target.value)}>
           <option value="">Ainda estou decidindo</option>
-          {services.map((item) => (
+          {quoteServices.map((item) => (
             <option key={item.title}>{item.title}</option>
           ))}
         </select>
       </label>
+      {guide && (
+        <MeasurementGuide
+          key={service}
+          guide={guide}
+          draft={draft}
+          onChange={(nextDraft) => setDrafts((current) => ({ ...current, [service]: nextDraft }))}
+        />
+      )}
       <label>
         <span>
           Cidade <small>(opcional)</small>
@@ -365,12 +439,12 @@ function QuoteForm({
       </label>
       <label>
         <span>
-          Medidas e detalhes <small>(opcional)</small>
+          {guide ? "Detalhes" : "Medidas e detalhes"} <small>(opcional)</small>
         </span>
         <textarea
           ref={detailsRef}
           rows={3}
-          placeholder="Ex. abertura de 70 × 50 cm"
+          placeholder={guide ? "Ex. quero substituir a peça atual" : "Ex. abertura de 70 × 50 cm"}
           maxLength={600}
         />
       </label>
@@ -588,7 +662,7 @@ export function ChurrasgrilPage() {
                   </div>
                   <a
                     className="craft-text-link"
-                    href="#contato"
+                    href="#orcamento"
                     onClick={() => setService(currentPart.title)}
                   >
                     Orçar esta peça <ArrowUpRight aria-hidden="true" />
@@ -603,7 +677,7 @@ export function ChurrasgrilPage() {
           project={featuredProject}
           onQuote={() => {
             setReference(featuredProject.title);
-            setService("");
+            setService(doorService.title);
           }}
         />
 
