@@ -33,7 +33,7 @@ import videoDetalhePorta from "../assets/video-detalhe-porta.mp4";
 import videoGrelha from "../assets/video-grelha-inox.mp4";
 import videoPortas from "../assets/video-portas-inox.mp4";
 import workshopImage from "../assets/oficina-inox.webp";
-import openingSequence from "../assets/portas-abertura-sequencia.webp";
+import openingVideo from "../assets/porta-abertura-destaque.mp4";
 import portasAbertas from "../assets/portas-abertas.webp";
 import posterPortas from "../assets/poster-portas.webp";
 import posterDetalhe from "../assets/poster-detalhe.webp";
@@ -131,7 +131,6 @@ const featuredProject = {
   title: "Portas espelhadas para churrasqueira",
   summary:
     "A churrasqueira e o nicho inferior dividem a mesma parede da varanda. O conjunto em inox espelhado dá o mesmo acabamento aos dois acessos.",
-  openingSequence,
   views: [
     {
       label: "Frente",
@@ -144,11 +143,12 @@ const featuredProject = {
       height: 1280,
     },
     {
-      label: "Aberta",
+      label: "Abertura",
       title: "A porta em movimento",
       description:
         "A porta superior abre para o lado e deixa à vista as grelhas e os apoios internos da churrasqueira.",
       image: portasAbertas,
+      video: openingVideo,
       alt: "Porta superior aberta, mostrando a grelha e os apoios dentro da churrasqueira",
       width: 360,
       height: 450,

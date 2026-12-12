@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { ArrowDown, ArrowUpRight, Play } from "lucide-react";
 import "./featured-project.css";
 
 type ProjectView = {
@@ -10,109 +11,45 @@ type ProjectView = {
   alt: string;
   width: number;
   height: number;
+  video?: string;
 };
 
 type FeaturedProjectProps = {
   project: {
     title: string;
     summary: string;
-    openingSequence: string;
     views: readonly [ProjectView, ProjectView, ProjectView];
   };
   onQuote: () => void;
 };
 
-const columns = 4;
-const rows = 3;
-const lastFrame = columns * rows - 1;
-const openingStart = 0.16;
-const detailStart = 0.72;
-
 export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
   const [active, setActive] = useState(0);
-  const panel = useRef<HTMLDivElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const chapters = useRef<HTMLOListElement>(null);
-  const opening = useRef<HTMLImageElement>(null);
-  const manualScroll = useRef<number | null>(null);
+  const [videoUnavailable, setVideoUnavailable] = useState(false);
+  const playerRef = useRef<HTMLVideoElement>(null);
+  const view = project.views[active] ?? project.views[0];
+  const showVideo = Boolean(view.video && !videoUnavailable);
 
-  useEffect(() => {
-    const showcase = panel.current;
-    const layout = showcase?.parentElement;
-    const media = stage.current;
-    const list = chapters.current;
-    const film = opening.current;
-    if (!showcase || !layout || !media || !list || !film) return;
-
-    if (film.complete && film.naturalWidth) film.setAttribute("data-loaded", "");
-
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const stacked = window.matchMedia("(max-width: 48rem)");
-    const roomToPin = window.matchMedia("(min-height: 33rem)");
-    const steps = Array.from(list.children);
-    let frame = 0;
-    let still = -1;
-
-    function update() {
-      frame = 0;
-      if (!showcase || !layout || !media || !film || preference.matches) return;
-      const bounds = layout.getBoundingClientRect();
-      if (bounds.top > innerHeight || bounds.bottom < 0) return;
-      if (stacked.matches && !roomToPin.matches) return;
-      if (manualScroll.current !== null && Math.abs(scrollY - manualScroll.current) < 56) return;
-      manualScroll.current = null;
-      media.removeAttribute("data-manual-view");
-
-      let current = 0;
-      let openingProgress = 0;
-      if (stacked.matches) {
-        const panelBounds = showcase.getBoundingClientRect();
-        const distance = bounds.height - panelBounds.height;
-        if (distance <= 0) return;
-        const progress = (panelBounds.top - bounds.top) / distance;
-        current = progress >= detailStart ? 2 : progress >= openingStart ? 1 : 0;
-        openingProgress = (progress - openingStart) / (detailStart - openingStart);
-      } else {
-        const marker = innerHeight * 0.53;
-        const positions = steps.map((step) => step.getBoundingClientRect());
-        current = positions.reduce(
-          (match, position, index) => (position.top <= marker ? index : match),
-          0,
-        );
-        const shot = positions[1];
-        if (shot) openingProgress = (marker - shot.top) / (shot.height * 0.86);
-      }
-      setActive(current);
-
-      if (current !== 1) return;
-      const progress = Math.min(1, Math.max(0, openingProgress));
-      const next = Math.round(progress * lastFrame);
-      if (next === still) return;
-      still = next;
-      film.style.setProperty("--film-x", `${(-(next % columns) * 100) / columns}%`);
-      film.style.setProperty("--film-y", `${(-Math.floor(next / columns) * 100) / rows}%`);
+  function chooseView(index: number, nextView: ProjectView) {
+    if (!nextView.video) {
+      playerRef.current?.pause();
+      setActive(index);
+      return;
     }
 
-    function schedule() {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    }
+    // Mount the inline player while Safari still recognizes the tap as a user gesture.
+    flushSync(() => {
+      setActive(index);
+      setVideoUnavailable(false);
+    });
 
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    preference.addEventListener("change", schedule);
-    schedule();
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      preference.removeEventListener("change", schedule);
-    };
-  }, []);
-
-  function chooseView(index: number) {
-    manualScroll.current = window.scrollY;
-    stage.current?.setAttribute("data-manual-view", "");
-    setActive(index);
+    const player = playerRef.current;
+    if (!player) return;
+    void player.play().catch((error: DOMException) => {
+      if (playerRef.current !== player || error.name === "AbortError") return;
+      // The native play button remains available if automatic playback is blocked.
+      if (error.name !== "NotAllowedError") setVideoUnavailable(true);
+    });
   }
 
   return (
@@ -135,73 +72,76 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
           </div>
         </div>
 
-        <div className="featured-project__layout">
-          <div className="featured-project__panel" ref={panel}>
-            <div className="featured-project__stage" ref={stage} data-view={active}>
-              <div id="vistas-do-projeto" className="featured-project__views">
-                {project.views.map(({ label, image, alt, width, height }, index) => (
-                  <div
-                    className="featured-project__view"
-                    key={label}
-                    data-visible={index === active}
-                    aria-hidden={index !== active}
-                  >
-                    <img
-                      className="featured-project__photo"
-                      src={image}
-                      alt={alt}
-                      width={width}
-                      height={height}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    {index === 1 && (
-                      <img
-                        ref={opening}
-                        className="featured-project__film"
-                        loading="lazy"
-                        src={project.openingSequence}
-                        alt=""
-                        width={1440}
-                        height={1350}
-                        decoding="async"
-                        onLoad={(event) => event.currentTarget.setAttribute("data-loaded", "")}
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-              <div
-                className="featured-project__controls"
-                role="group"
-                aria-label="Vistas do projeto"
-              >
-                {project.views.map(({ label }, index) => (
-                  <button
-                    key={label}
-                    type="button"
-                    aria-controls="vistas-do-projeto descricoes-do-projeto"
-                    aria-pressed={index === active}
-                    onClick={() => chooseView(index)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <ol id="descricoes-do-projeto" className="featured-project__chapters" ref={chapters}>
-              {project.views.map(({ label, title, description }, index) => (
-                <li key={label} data-current={active === index}>
-                  <div>
-                    <p className="craft-kicker">{label}</p>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                  </div>
-                </li>
+        <div className="featured-project__panel" data-craft>
+          <div className="featured-project__stage">
+            <div className="featured-project__controls" role="group" aria-label="Vistas do projeto">
+              {project.views.map((entry, index) => (
+                <button
+                  key={entry.label}
+                  type="button"
+                  aria-controls="vistas-do-projeto descricoes-do-projeto"
+                  aria-pressed={index === active}
+                  onClick={() => chooseView(index, entry)}
+                >
+                  {entry.video ? (
+                    <>
+                      <Play aria-hidden="true" /> Ver abrir
+                    </>
+                  ) : (
+                    entry.label
+                  )}
+                </button>
               ))}
-            </ol>
+            </div>
+            <div id="vistas-do-projeto" className="featured-project__views">
+              {project.views.map(({ label, image, alt, width, height }, index) => (
+                <img
+                  key={label}
+                  className="featured-project__photo"
+                  data-visible={index === active}
+                  aria-hidden={index !== active || showVideo}
+                  src={image}
+                  alt={alt}
+                  width={width}
+                  height={height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
+              {showVideo && (
+                <video
+                  key={view.video}
+                  ref={playerRef}
+                  className="featured-project__video"
+                  src={view.video}
+                  poster={view.image}
+                  aria-label={view.title}
+                  width={view.width}
+                  height={view.height}
+                  controls
+                  muted
+                  playsInline
+                  preload="none"
+                  onError={() => setVideoUnavailable(true)}
+                />
+              )}
+            </div>
           </div>
+
+          <ul id="descricoes-do-projeto" className="featured-project__chapters">
+            {project.views.map(({ label, title, description }, index) => (
+              <li key={label} data-current={active === index}>
+                <p className="craft-kicker">{label}</p>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                {index === active && view.video && videoUnavailable && (
+                  <p className="featured-project__status" role="status">
+                    O vídeo não carregou. Toque em Ver abrir para tentar de novo.
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="featured-project__actions">
