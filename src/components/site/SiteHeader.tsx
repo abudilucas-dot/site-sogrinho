@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from "react";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, MessageCircle, RotateCw, X } from "lucide-react";
 
 const links = [
   ["Início", "#inicio"],
@@ -101,6 +101,13 @@ export function SiteHeader({
               {label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="flex items-center gap-2 border-b border-dark-border py-4 text-left font-display text-lg text-dark-foreground"
+          >
+            <RotateCw aria-hidden="true" className="size-4" /> Atualizar página
+          </button>
           <a
             href={whatsappUrl}
             target="_blank"

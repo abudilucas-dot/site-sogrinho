@@ -14,6 +14,21 @@ import appCss from "../styles.css?url";
 import logoImage from "../assets/logo-churrasgril-clean.png";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+// On a reload, let the opening page or its URL anchor determine the initial view.
+// Keep native restoration available for back and forward navigation.
+const reloadScrollPolicy = `(() => {
+  const navigation = performance.getEntriesByType("navigation")[0];
+  if (location.pathname !== "/" || navigation?.type !== "reload" || !("scrollRestoration" in history)) return;
+  history.scrollRestoration = "manual";
+  addEventListener("DOMContentLoaded", () => {
+    const section = document.getElementById(location.hash.slice(1));
+    section?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, { once: true });
+  addEventListener("pageshow", () => {
+    setTimeout(() => { history.scrollRestoration = "auto"; }, 0);
+  }, { once: true });
+})();`;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -109,6 +124,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: reloadScrollPolicy }} />
         <HeadContent />
       </head>
       <body>
