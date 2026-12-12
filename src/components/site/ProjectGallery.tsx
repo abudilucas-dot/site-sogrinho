@@ -108,9 +108,21 @@ function ProjectCase({
             )}
           </>
         )}
-        <a className="craft-button" href="#orcamento" onClick={onUseReference}>
-          Usar como referência no orçamento
-        </a>
+        <div className="project-case__actions">
+          <a className="craft-button" href="#orcamento" onClick={onUseReference}>
+            Usar como referência no orçamento
+          </a>
+          {(!showVideo || mediaFailed) && (
+            <a
+              className="project-case__original"
+              href={project.image}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Abrir foto original
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );

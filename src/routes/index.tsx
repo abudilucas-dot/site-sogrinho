@@ -18,23 +18,23 @@ import {
   ArrowDown,
   ArrowUpRight,
 } from "lucide-react";
-import churrasqueiraAbertaImage from "../assets/churrasqueira-aberta.webp";
+import churrasqueiraAbertaImage from "../assets/churrasqueira-aberta.jpeg";
 import churrasqueiraAbertaThumbnail from "../assets/churrasqueira-aberta-700.webp";
-import conjuntoPortasImage from "../assets/conjunto-portas-inox.webp";
-import grelhaEspetosImage from "../assets/grelha-espetos-inox.webp";
+import conjuntoPortasImage from "../assets/conjunto-portas-inox.jpeg";
+import grelhaEspetosImage from "../assets/grelha-espetos-inox.jpeg";
 import grelhaEspetosThumbnail from "../assets/grelha-espetos-inox-700.webp";
-import grelhaFrontalImage from "../assets/grelha-frontal-inox.webp";
+import grelhaFrontalImage from "../assets/grelha-frontal-inox.jpeg";
 import grelhaFrontalThumbnail from "../assets/grelha-frontal-inox-700.webp";
 import logoImage from "../assets/logo-churrasgril-440.webp";
-import portaDuplaImage from "../assets/porta-dupla-inox.webp";
-import portaInferiorImage from "../assets/porta-inferior-inox.webp";
-import portaSuperiorImage from "../assets/porta-superior-inox.webp";
+import portaDuplaImage from "../assets/porta-dupla-inox.jpeg";
+import portaInferiorImage from "../assets/porta-inferior-inox.jpeg";
+import portaSuperiorImage from "../assets/porta-superior-inox.jpeg";
 import portaSuperiorThumbnail from "../assets/porta-superior-inox-700.webp";
 import videoChurrasqueira from "../assets/video-churrasqueira-inox.mp4";
 import videoDetalhePorta from "../assets/video-detalhe-porta.mp4";
 import videoGrelha from "../assets/video-grelha-inox.mp4";
 import videoGrelhaEspetos from "../assets/video-grelha-espetos-detalhe.mp4";
-import churrasqueiraLateralImage from "../assets/churrasqueira-lateral.webp";
+import churrasqueiraLateralImage from "../assets/churrasqueira-lateral.jpeg";
 import openingVideo from "../assets/porta-abertura-destaque.mp4";
 import portasAbertas from "../assets/portas-abertas.webp";
 import posterDetalhe from "../assets/poster-detalhe.webp";
@@ -288,25 +288,36 @@ const projects: Project[] = [
 
 const partExamples: Partial<Record<string, PartExample>> = {
   grate: {
-    image: grelhaEspetosThumbnail,
+    image: grelhaEspetosImage,
+    thumbnail: grelhaEspetosThumbnail,
+    width: 1080,
+    height: 1080,
     alt: "Grelha perfurada e espetos instalados em uma churrasqueira",
     caption: "Grelha perfurada e apoios para espetos em uma instalação real.",
     project: "projeto-grelha-espetos",
   },
   frame: {
     image: conjuntoPortasImage,
+    width: 720,
+    height: 1280,
     alt: "Contorno espelhado ao redor da abertura da churrasqueira",
     caption: "Veja a moldura metálica ao redor da abertura desta churrasqueira.",
     project: "destaque",
   },
   "inox-door": {
-    image: portaSuperiorThumbnail,
+    image: portaSuperiorImage,
+    thumbnail: portaSuperiorThumbnail,
+    width: 1280,
+    height: 720,
     alt: "Porta superior espelhada instalada na varanda",
     caption: "Porta superior em inox espelhado fabricada para a varanda.",
     project: "destaque",
   },
   "back-support": {
-    image: churrasqueiraAbertaThumbnail,
+    image: churrasqueiraAbertaImage,
+    thumbnail: churrasqueiraAbertaThumbnail,
+    width: 1280,
+    height: 720,
     alt: "Apoios internos visíveis na abertura da churrasqueira",
     caption: "Apoios metálicos por dentro de uma churrasqueira revestida em pedra.",
     project: "projeto-estrutura-interna",
@@ -606,9 +617,11 @@ export function ChurrasgrilPage() {
               <div className="forge-hero__detail">
                 <img
                   src={portaSuperiorThumbnail}
+                  srcSet={`${portaSuperiorThumbnail} 700w, ${portaSuperiorImage} 1280w`}
+                  sizes="(max-width: 42rem) 70vw, (max-width: 83rem) 36vw, 30rem"
                   alt="Detalhe da porta superior e do reflexo no inox espelhado"
-                  width={700}
-                  height={394}
+                  width={1280}
+                  height={720}
                   decoding="async"
                 />
               </div>

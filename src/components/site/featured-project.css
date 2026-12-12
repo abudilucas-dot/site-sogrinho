@@ -73,7 +73,8 @@
   visibility: visible;
 }
 
-.featured-project__views[data-view="0"] .featured-project__photo[data-visible="true"] {
+.featured-project__views:is([data-view="0"], [data-view="2"])
+  .featured-project__photo[data-visible="true"] {
   object-fit: contain;
 }
 

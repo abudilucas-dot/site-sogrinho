@@ -12,6 +12,9 @@ export type CatalogPart = {
 
 export type PartExample = {
   image: string;
+  thumbnail?: string;
+  width: number;
+  height: number;
   alt: string;
   caption: string;
   project: string;
@@ -115,7 +118,22 @@ export function CatalogExplorer({
             </div>
           ) : showingPhoto ? (
             <figure className="part-explorer__example" data-part={current.part} key={example.image}>
-              <img src={example.image} alt={example.alt} loading="lazy" decoding="async" />
+              <div className="part-explorer__example-photo">
+                <img
+                  src={example.thumbnail ?? example.image}
+                  srcSet={
+                    example.thumbnail
+                      ? `${example.thumbnail} 700w, ${example.image} ${example.width}w`
+                      : undefined
+                  }
+                  sizes="(max-width: 42rem) calc(100vw - 2.15rem), (max-width: 83rem) 64vw, 52rem"
+                  width={example.width}
+                  height={example.height}
+                  alt={example.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
               <figcaption>{example.caption}</figcaption>
             </figure>
           ) : (
