@@ -20,12 +20,17 @@ const reloadScrollPolicy = `(() => {
   const navigation = performance.getEntriesByType("navigation")[0];
   if (location.pathname !== "/" || navigation?.type !== "reload" || !("scrollRestoration" in history)) return;
   history.scrollRestoration = "manual";
-  addEventListener("DOMContentLoaded", () => {
+  const alignInitialView = () => {
     const section = document.getElementById(location.hash.slice(1));
-    section?.scrollIntoView({ behavior: "instant", block: "start" });
-  }, { once: true });
+    if (section) section.scrollIntoView({ behavior: "instant", block: "start" });
+    else scrollTo({ top: 0, left: 0, behavior: "instant" });
+  };
+  addEventListener("DOMContentLoaded", alignInitialView, { once: true });
   addEventListener("pageshow", () => {
-    setTimeout(() => { history.scrollRestoration = "auto"; }, 0);
+    requestAnimationFrame(() => {
+      alignInitialView();
+      history.scrollRestoration = "auto";
+    });
   }, { once: true });
 })();`;
 
