@@ -35,11 +35,10 @@ import portaSuperiorThumbnail from "../assets/porta-superior-inox-700.webp";
 import videoChurrasqueira from "../assets/video-churrasqueira-inox.mp4";
 import videoDetalhePorta from "../assets/video-detalhe-porta.mp4";
 import videoGrelha from "../assets/video-grelha-inox.mp4";
-import videoPortas from "../assets/video-portas-inox.mp4";
+import videoGrelhaEspetos from "../assets/video-grelha-espetos-detalhe.mp4";
 import workshopImage from "../assets/oficina-inox.webp";
 import openingVideo from "../assets/porta-abertura-destaque.mp4";
 import portasAbertas from "../assets/portas-abertas.webp";
-import posterPortas from "../assets/poster-portas.webp";
 import posterDetalhe from "../assets/poster-detalhe.webp";
 import posterChurrasqueira from "../assets/poster-churrasqueira.webp";
 import posterGrelha from "../assets/poster-grelha.webp";
@@ -266,10 +265,11 @@ const projects: Project[] = [
 
 const projectVideos = [
   {
-    src: videoPortas,
-    poster: posterPortas,
-    title: "Portas em inox instaladas",
-    description: "Veja a abertura, o encaixe e o acabamento das portas produzidas sob medida.",
+    src: videoGrelhaEspetos,
+    poster: grelhaEspetosThumbnail,
+    title: "Grelha e espetos de perto",
+    description:
+      "Uma aproximação da foto da instalação mostra a grelha perfurada e os apoios para espetos.",
   },
   {
     src: videoDetalhePorta,
@@ -511,14 +511,20 @@ function ProjectVideos() {
   }
 
   return (
-    <section className="forge-video craft-dark" data-craft>
+    <section
+      id="videos"
+      tabIndex={-1}
+      aria-labelledby="videos-titulo"
+      className="forge-video craft-dark"
+      data-craft
+    >
       <div className="craft-shell forge-video__layout">
         <div className="forge-video__intro">
           <p className="craft-kicker">Vídeos dos projetos</p>
-          <h2>Em movimento.</h2>
+          <h2 id="videos-titulo">Em movimento.</h2>
           <p>
-            Escolha um vídeo para conferir a abertura das portas, o encaixe e os detalhes das
-            grelhas.
+            Veja as instalações de perto, do encaixe das portas aos detalhes das grelhas e dos
+            suportes.
           </p>
         </div>
         <div className="forge-video__choices" role="group" aria-label="Escolher vídeo">
