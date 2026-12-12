@@ -138,6 +138,7 @@
     border-color: var(--color-border);
   }
   html {
+    color-scheme: only light;
     scroll-behavior: smooth;
   }
   body {
