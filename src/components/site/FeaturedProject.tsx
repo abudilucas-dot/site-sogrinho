@@ -56,7 +56,7 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
     <section
       id="destaque"
       tabIndex={-1}
-      className="featured-project craft-dark"
+      className="featured-project craft-paper"
       data-craft
       aria-labelledby="destaque-titulo"
     >
@@ -73,27 +73,26 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
         </div>
 
         <div className="featured-project__panel" data-craft>
+          <div className="featured-project__controls" role="group" aria-label="Vistas do projeto">
+            {project.views.map((entry, index) => (
+              <button
+                key={entry.label}
+                type="button"
+                aria-controls="vistas-do-projeto descricoes-do-projeto"
+                aria-pressed={index === active}
+                onClick={() => chooseView(index, entry)}
+              >
+                <span className="featured-project__thumbnail" aria-hidden="true">
+                  <img src={entry.image} alt="" loading="lazy" decoding="async" />
+                  {entry.video && <Play />}
+                </span>
+                {entry.video ? "Ver abrir" : entry.label}
+              </button>
+            ))}
+          </div>
+
           <div className="featured-project__stage">
-            <div className="featured-project__controls" role="group" aria-label="Vistas do projeto">
-              {project.views.map((entry, index) => (
-                <button
-                  key={entry.label}
-                  type="button"
-                  aria-controls="vistas-do-projeto descricoes-do-projeto"
-                  aria-pressed={index === active}
-                  onClick={() => chooseView(index, entry)}
-                >
-                  {entry.video ? (
-                    <>
-                      <Play aria-hidden="true" /> Ver abrir
-                    </>
-                  ) : (
-                    entry.label
-                  )}
-                </button>
-              ))}
-            </div>
-            <div id="vistas-do-projeto" className="featured-project__views">
+            <div id="vistas-do-projeto" className="featured-project__views" data-view={active}>
               {project.views.map(({ label, image, alt, width, height }, index) => (
                 <img
                   key={label}
@@ -128,29 +127,30 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
             </div>
           </div>
 
-          <ul id="descricoes-do-projeto" className="featured-project__chapters">
-            {project.views.map(({ label, title, description }, index) => (
-              <li key={label} data-current={active === index}>
-                <p className="craft-kicker">{label}</p>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                {index === active && view.video && videoUnavailable && (
-                  <p className="featured-project__status" role="status">
-                    O vídeo não carregou. Toque em Ver abrir para tentar de novo.
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
+          <div className="featured-project__context">
+            <ul id="descricoes-do-projeto" className="featured-project__chapters">
+              {project.views.map(({ label, title, description }, index) => (
+                <li key={label} data-current={active === index}>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  {index === active && view.video && videoUnavailable && (
+                    <p className="featured-project__status" role="status">
+                      O vídeo não carregou. Toque em Ver abrir para tentar de novo.
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
 
-        <div className="featured-project__actions">
-          <a className="craft-button" href="#contato" onClick={onQuote}>
-            Quero algo parecido <ArrowUpRight aria-hidden="true" />
-          </a>
-          <a className="craft-text-link" href="#projetos">
-            Ver mais trabalhos <ArrowDown aria-hidden="true" />
-          </a>
+            <div className="featured-project__actions">
+              <a className="craft-button craft-button--ink" href="#orcamento" onClick={onQuote}>
+                Quero algo parecido <ArrowUpRight aria-hidden="true" />
+              </a>
+              <a className="craft-text-link" href="#projetos">
+                Ver mais trabalhos <ArrowDown aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

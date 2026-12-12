@@ -18,11 +18,9 @@ import {
   ArrowUpRight,
   Play,
 } from "lucide-react";
-import heroImage from "../assets/churrasqueira-hero-800.webp";
-import heroSmall from "../assets/churrasqueira-hero-480.webp";
-import heroLarge from "../assets/churrasqueira-hero-1440.webp";
 import churrasqueiraAbertaImage from "../assets/churrasqueira-aberta.webp";
 import churrasqueiraAbertaThumbnail from "../assets/churrasqueira-aberta-700.webp";
+import conjuntoPortasImage from "../assets/conjunto-portas-inox.webp";
 import grelhaEspetosImage from "../assets/grelha-espetos-inox.webp";
 import grelhaEspetosThumbnail from "../assets/grelha-espetos-inox-700.webp";
 import grelhaFrontalImage from "../assets/grelha-frontal-inox.webp";
@@ -188,15 +186,15 @@ const benefits = [
 const featuredProject = {
   title: "Portas espelhadas para churrasqueira",
   summary:
-    "A churrasqueira e o nicho inferior dividem a mesma parede da varanda. O conjunto em inox espelhado dá o mesmo acabamento aos dois acessos.",
+    "Na varanda, a churrasqueira e o nicho inferior ficam na mesma parede. As duas portas sob medida dão ao conjunto um acabamento em inox espelhado.",
   views: [
     {
-      label: "Frente",
-      title: "O conjunto na varanda",
+      label: "Vista geral",
+      title: "Dois vãos, o mesmo acabamento",
       description:
-        "De frente, dá pra ver como a porta da churrasqueira e a do nicho inferior se alinham no revestimento claro.",
-      image: portaDuplaImage,
-      alt: "Porta superior espelhada e nicho inferior aberto na mesma parede da varanda",
+        "A churrasqueira fica na parte superior, e a porta inferior fecha o nicho. Nesta vista dá para comparar o contorno espelhado dos dois vãos.",
+      image: conjuntoPortasImage,
+      alt: "Churrasqueira aberta na parte superior e porta espelhada do nicho inferior fechada",
       width: 720,
       height: 1280,
     },
@@ -212,10 +210,10 @@ const featuredProject = {
       height: 450,
     },
     {
-      label: "Detalhe",
-      title: "O encontro com a parede",
+      label: "Nicho inferior",
+      title: "O puxador e o encaixe",
       description:
-        "No close, o acabamento espelhado revela o contorno da moldura, o puxador e o encaixe da porta inferior.",
+        "De perto, dá para ver o puxador e o contorno onde a porta inferior encontra o revestimento da varanda.",
       image: portaInferiorImage,
       alt: "Detalhe da moldura e do puxador da porta inferior em inox espelhado",
       width: 1280,
@@ -607,37 +605,47 @@ export function ChurrasgrilPage() {
               <h1>
                 Inox que <em>encaixa.</em>
               </h1>
-              <p>Peças e acabamentos sob medida para churrasqueiras, feitos para o seu espaço.</p>
+              <p>Portas, grelhas e molduras sob medida para a sua churrasqueira.</p>
               <div className="forge-hero__actions">
                 <a className="craft-button" href="#contato">
                   Pedir orçamento <ArrowUpRight aria-hidden="true" />
                 </a>
                 <a className="craft-text-link" href="#destaque">
-                  Ver um projeto <ArrowDown aria-hidden="true" />
+                  Ver uma instalação <ArrowDown aria-hidden="true" />
                 </a>
               </div>
             </div>
-            <figure className="forge-hero__photo">
+            <figure className="forge-hero__photo" data-clear-floating-quote>
               <div className="forge-hero__frame">
                 <img
-                  src={heroImage}
-                  srcSet={`${heroSmall} 480w, ${heroImage} 800w, ${heroLarge} 1440w`}
-                  sizes="(max-width: 42rem) calc(100vw - 2.15rem), (max-width: 83rem) 55vw, 720px"
-                  alt="Área gourmet com churrasqueira e acabamentos em aço inox"
-                  width={1536}
-                  height={1024}
+                  src={portaDuplaImage}
+                  alt="Porta da churrasqueira fechada e nicho inferior aberto em uma varanda"
+                  width={720}
+                  height={1280}
                   fetchPriority="high"
                 />
-                <span className="forge-hero__corner" aria-hidden="true" />
-                <span className="forge-hero__measure" aria-hidden="true" />
+              </div>
+              <div className="forge-hero__detail">
+                <img
+                  src={portaSuperiorThumbnail}
+                  alt="Detalhe da porta superior e do reflexo no inox espelhado"
+                  width={700}
+                  height={394}
+                  decoding="async"
+                />
               </div>
               <figcaption>
-                <span>Aço inox</span>
-                <span>Fabricação sob medida</span>
+                <span>Portas espelhadas</span>
+                <span>Instalação em varanda</span>
               </figcaption>
             </figure>
           </div>
         </section>
+
+        <FeaturedProject
+          project={featuredProject}
+          onQuote={() => startQuote(doorService.title, featuredProject.title)}
+        />
 
         <section id="servicos" tabIndex={-1} className="forge-workbench craft-paper" data-craft>
           <div className="craft-shell">
@@ -704,11 +712,6 @@ export function ChurrasgrilPage() {
             </div>
           </div>
         </section>
-
-        <FeaturedProject
-          project={featuredProject}
-          onQuote={() => startQuote(doorService.title, featuredProject.title)}
-        />
 
         <section id="projetos" tabIndex={-1} className="forge-gallery craft-dark" data-craft>
           <div className="craft-shell">
