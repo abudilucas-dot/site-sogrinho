@@ -22,12 +22,16 @@ import heroImage from "../assets/churrasqueira-hero-800.webp";
 import heroSmall from "../assets/churrasqueira-hero-480.webp";
 import heroLarge from "../assets/churrasqueira-hero-1440.webp";
 import churrasqueiraAbertaImage from "../assets/churrasqueira-aberta.webp";
+import churrasqueiraAbertaThumbnail from "../assets/churrasqueira-aberta-640.webp";
 import grelhaEspetosImage from "../assets/grelha-espetos-inox.webp";
+import grelhaEspetosThumbnail from "../assets/grelha-espetos-inox-640.webp";
 import grelhaFrontalImage from "../assets/grelha-frontal-inox.webp";
+import grelhaFrontalThumbnail from "../assets/grelha-frontal-inox-640.webp";
 import logoImage from "../assets/logo-churrasgril-440.webp";
 import portaDuplaImage from "../assets/porta-dupla-inox.webp";
 import portaInferiorImage from "../assets/porta-inferior-inox.webp";
 import portaSuperiorImage from "../assets/porta-superior-inox.webp";
+import portaSuperiorThumbnail from "../assets/porta-superior-inox-640.webp";
 import videoChurrasqueira from "../assets/video-churrasqueira-inox.mp4";
 import videoDetalhePorta from "../assets/video-detalhe-porta.mp4";
 import videoGrelha from "../assets/video-grelha-inox.mp4";
@@ -111,7 +115,7 @@ const services = [
     description:
       "Gavetas em inox fabricadas sob medida para oferecer praticidade e um acabamento uniforme.",
   },
-];
+] as const;
 
 const doorService = { title: "Porta em inox", part: "inox-door" };
 const quoteServices = [...services, doorService];
@@ -224,6 +228,7 @@ const featuredProject = {
 const projects: Project[] = [
   {
     image: churrasqueiraAbertaImage,
+    thumbnail: churrasqueiraAbertaThumbnail,
     width: 1280,
     height: 720,
     title: "Estrutura interna sob medida",
@@ -232,6 +237,7 @@ const projects: Project[] = [
   },
   {
     image: grelhaEspetosImage,
+    thumbnail: grelhaEspetosThumbnail,
     width: 1080,
     height: 1080,
     title: "Grelha e conjunto de espetos",
@@ -240,6 +246,7 @@ const projects: Project[] = [
   },
   {
     image: portaSuperiorImage,
+    thumbnail: portaSuperiorThumbnail,
     width: 1280,
     height: 720,
     title: "Porta superior em inox espelhado",
@@ -248,6 +255,7 @@ const projects: Project[] = [
   },
   {
     image: grelhaFrontalImage,
+    thumbnail: grelhaFrontalThumbnail,
     width: 720,
     height: 1280,
     title: "Grelha frontal em inox",
@@ -341,7 +349,7 @@ const questions = [
   ],
   [
     "Quais produtos vocês fabricam?",
-    "Acessórios em inox, molduras, suporte do fundo, kit granito, forno, lenheiro e gaveta.",
+    "Acessórios, portas e molduras em inox, suporte do fundo, kit granito, forno, lenheiro e gaveta.",
   ],
 ];
 
@@ -399,6 +407,19 @@ function QuoteForm({
       <h3 id="titulo-orcamento" className="quote-form__title">
         Monte seu orçamento
       </h3>
+      <noscript>
+        <div className="quote-form__fallback">
+          <p>Conte qual peça você precisa na conversa. Se tiver, envie também fotos e medidas.</p>
+          <a
+            className="craft-button craft-button--ink"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <MessageCircle aria-hidden="true" /> Pedir orçamento pelo WhatsApp
+          </a>
+        </div>
+      </noscript>
       {reference && (
         <div className="quote-form__reference">
           <p>
@@ -559,6 +580,11 @@ export function ChurrasgrilPage() {
   const artwork =
     category === "Todos" ? projects : projects.filter((project) => project.category === category);
 
+  function startQuote(piece: string, projectReference = "") {
+    setService(piece);
+    setReference(projectReference);
+  }
+
   return (
     <div className="craft-site" ref={pageRef}>
       <a className="craft-skip-link" href="#conteudo">
@@ -663,7 +689,7 @@ export function ChurrasgrilPage() {
                   <a
                     className="craft-text-link"
                     href="#orcamento"
-                    onClick={() => setService(currentPart.title)}
+                    onClick={() => startQuote(currentPart.title)}
                   >
                     Orçar esta peça <ArrowUpRight aria-hidden="true" />
                   </a>
@@ -675,10 +701,7 @@ export function ChurrasgrilPage() {
 
         <FeaturedProject
           project={featuredProject}
-          onQuote={() => {
-            setReference(featuredProject.title);
-            setService(doorService.title);
-          }}
+          onQuote={() => startQuote(doorService.title, featuredProject.title)}
         />
 
         <section id="projetos" tabIndex={-1} className="forge-gallery craft-dark" data-craft>
@@ -717,7 +740,15 @@ export function ChurrasgrilPage() {
               selectedProject={selectedProject}
               onSelect={setSelectedProject}
               onClose={() => setSelectedProject(null)}
-              onUseReference={(project) => setReference(project.title)}
+              onUseReference={(project) => {
+                const piece =
+                  project.category === "Portas em inox"
+                    ? doorService.title
+                    : project.category === "Grelhas"
+                      ? services[0].title
+                      : "";
+                startQuote(piece, project.title);
+              }}
             />
           </div>
         </section>

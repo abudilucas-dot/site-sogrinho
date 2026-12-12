@@ -1012,6 +1012,14 @@
 .quote-form textarea {
   resize: vertical;
 }
+.quote-form:has(.quote-form__fallback) > :not(h3, noscript) {
+  display: none;
+}
+.quote-form__fallback {
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
 .quote-form button {
   margin-top: 0.35rem;
 }

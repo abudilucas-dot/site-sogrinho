@@ -3,6 +3,7 @@ import { useRef } from "react";
 
 export type Project = {
   image: string;
+  thumbnail: string;
   title: string;
   category: string;
   alt: string;
@@ -32,6 +33,10 @@ export function ProjectGallery({
         : projects.length === 4
           ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
           : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+  const thumbnailSizes =
+    projects.length === 1
+      ? "auto, min(calc(100vw - 3rem), 80rem)"
+      : "auto, (min-width: 48rem) 50vw, calc(100vw - 3rem)";
 
   return (
     <div className={`craft-gallery grid items-start gap-4 ${gridColumns}`}>
@@ -76,7 +81,13 @@ export function ProjectGallery({
             >
               <span className="sr-only">{isSelected ? "Fechar foto" : "Ampliar foto"}</span>
               <img
-                src={project.image}
+                src={isSelected ? project.image : project.thumbnail}
+                srcSet={
+                  isSelected
+                    ? undefined
+                    : `${project.thumbnail} 640w, ${project.image} ${project.width}w`
+                }
+                sizes={isSelected ? undefined : thumbnailSizes}
                 alt={project.alt}
                 width={project.width}
                 height={project.height}

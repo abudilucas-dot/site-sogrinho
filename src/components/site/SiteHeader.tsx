@@ -36,7 +36,12 @@ export function SiteHeader({
       }}
     >
       <div className="mx-auto flex h-[4.5rem] max-w-[83rem] items-center justify-between px-5 lg:px-8">
-        <a href="#inicio" className="group flex min-w-0 items-center" aria-label="Ir para o início">
+        <a
+          href="#inicio"
+          onClick={() => setOpen(false)}
+          className="group flex min-w-0 items-center"
+          aria-label="Ir para o início"
+        >
           <img
             src={logoSrc}
             alt={`${companyName} — Acessórios para churrasqueiras`}
