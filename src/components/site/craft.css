@@ -270,8 +270,6 @@
 
 .forge-workbench,
 .forge-gallery,
-.forge-video,
-.forge-workshop,
 .forge-process,
 .forge-faq,
 .forge-contact {
@@ -671,210 +669,6 @@
   translate: none;
 }
 
-.forge-video {
-  border-top: 1px solid #6e5143;
-  background: #251d18;
-}
-.forge-video__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.7fr);
-  grid-template-areas: "intro player" "choices player";
-  gap: 1.8rem clamp(2rem, 7vw, 7rem);
-  align-items: start;
-}
-.forge-video__intro {
-  grid-area: intro;
-  align-self: end;
-}
-.forge-video__intro > p:not(.craft-kicker) {
-  color: #d2c6b8;
-  margin-top: 1.4rem;
-  max-width: 28rem;
-  line-height: 1.65;
-}
-.forge-video__choices {
-  grid-area: choices;
-  display: grid;
-  gap: 0.3rem;
-}
-.forge-video__choices button {
-  min-height: 2.9rem;
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  text-align: left;
-  padding: 0.4rem 0.7rem;
-  border: solid #6e5143;
-  border-width: 0 0 1px;
-  color: #e7d9cb;
-  font-size: 0.86rem;
-}
-.forge-video__choices button[aria-pressed="true"] {
-  color: var(--ember);
-}
-@media (hover: hover) and (pointer: fine) {
-  .part-explorer__choices button:not([aria-pressed="true"]):hover {
-    background: #fff8ef;
-  }
-
-  .forge-video__choices button:hover {
-    color: var(--ember);
-  }
-}
-
-.forge-video__choices svg {
-  width: 0.8rem;
-  height: 0.8rem;
-  flex: none;
-}
-.forge-video__choices button[aria-pressed="true"] svg {
-  fill: currentColor;
-}
-.forge-video__player {
-  grid-area: player;
-  position: relative;
-  isolation: isolate;
-  width: min(100%, 24rem);
-  margin-inline: auto;
-  padding: 0.55rem;
-  border: 1px solid #976350;
-  background: #100d0b;
-  scroll-margin-block: 5rem 1rem;
-}
-
-.forge-video__player::before {
-  position: absolute;
-  inset: -1px;
-  border: 1px solid #cb9276;
-  clip-path: inset(0 calc(var(--assembly-gap) * 90%) 0 0);
-  pointer-events: none;
-  content: "";
-}
-
-.forge-video__status {
-  margin: 0.35rem;
-  color: #ffe5cf;
-  font-size: 0.81rem;
-}
-
-.forge-video__status a {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  text-decoration: underline;
-  text-underline-offset: 0.2rem;
-}
-
-.forge-video__player video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 9 / 14;
-  background: #100d0b;
-  object-fit: contain;
-}
-.forge-video__player figcaption {
-  padding: 0.7rem 0.35rem 0.35rem;
-  font-size: 0.81rem;
-  color: #dfcfc3;
-  line-height: 1.5;
-}
-
-.forge-workshop__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  align-items: center;
-  gap: clamp(1.65rem, 5.8vw, 5.5rem);
-}
-.forge-workshop__photo {
-  position: relative;
-  overflow: hidden;
-  background: #433934;
-}
-.forge-workshop__photo img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 0.95;
-  object-fit: cover;
-  scale: calc(1 + var(--assembly-gap) * 0.16);
-}
-.forge-workshop__photo::after {
-  position: absolute;
-  content: "";
-  inset: 5%;
-  border: solid #ffe7cd;
-  border-width: 1px 0 0 1px;
-  width: calc(3rem + var(--assembly-gap) * 26%);
-  height: calc(3rem + var(--assembly-gap) * 35%);
-  pointer-events: none;
-}
-.forge-workshop__benefits {
-  display: grid;
-  gap: 0;
-  margin-top: 1.4rem;
-}
-.forge-workshop__benefits li {
-  display: flex;
-  gap: 0.7rem;
-  padding: 0.8rem 0;
-  border-top: 1px solid var(--rule);
-  line-height: 1.52;
-}
-.forge-workshop__benefits svg {
-  flex: none;
-  color: var(--oxide);
-  width: 1rem;
-  height: 1rem;
-  margin-top: 0.25rem;
-}
-.forge-workshop__benefits h3 {
-  font-weight: 800;
-}
-.forge-workshop__benefits p {
-  color: var(--dim);
-  font-size: 0.86rem;
-}
-
-.forge-process {
-  border-top: 1px solid var(--rule);
-  background: #e8dfd2;
-}
-.forge-steps {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: clamp(2rem, 5vw, 4.25rem);
-  border-top: 1px solid #a89788;
-}
-.forge-steps::before {
-  position: absolute;
-  inset: -2px 0 auto;
-  height: 0.16rem;
-  content: "";
-  background: var(--oxide);
-  transform: scaleX(var(--craft));
-  transform-origin: left;
-}
-.forge-steps li {
-  position: relative;
-  padding: 1.1rem clamp(0.75rem, 2vw, 1.8rem) 0.8rem 0;
-}
-.forge-steps li > span {
-  display: block;
-  font: 700 3.1rem/1 var(--display);
-  color: var(--oxide);
-  translate: 0 calc(var(--assembly-gap) * 0.5rem);
-}
-.forge-steps h3 {
-  font: 700 1.55rem/1 var(--display);
-  margin: 0.6rem 0 0.4rem;
-}
-.forge-steps p {
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--dim);
-  max-width: 15rem;
-}
-
 .forge-faq {
   border-top: 1px solid var(--rule);
 }
@@ -1099,9 +893,6 @@
     align-items: start;
     gap: 0.3rem;
   }
-  .forge-workshop__layout {
-    gap: 1.8rem;
-  }
 }
 
 @media (max-width: 42rem) {
@@ -1110,8 +901,6 @@
   }
   .forge-hero__layout,
   .craft-section-head,
-  .forge-video__layout,
-  .forge-workshop__layout,
   .forge-faq__layout,
   .forge-contact__layout {
     grid-template-columns: minmax(0, 1fr);
@@ -1160,36 +949,8 @@
   .part-explorer__choices svg:last-child {
     display: none;
   }
-  .forge-video__layout {
-    grid-template-areas: "intro" "choices" "player";
-    gap: 1rem;
-  }
-
-  .forge-video__choices {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.3rem 0.65rem;
-  }
-
-  .forge-video__choices button {
-    padding-inline: 0.35rem;
-    font-size: 0.8rem;
-  }
-
-  .forge-video__player video {
-    max-height: min(55svh, 28rem);
-  }
-
   .metal-drawing__assembly {
     width: 52%;
-  }
-  .forge-workshop__photo {
-    grid-row: 2;
-  }
-  .forge-workshop__photo img {
-    aspect-ratio: 1.15;
-  }
-  .forge-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .forge-footer__main {
     align-items: start;

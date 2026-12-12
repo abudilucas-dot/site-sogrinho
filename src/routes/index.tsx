@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
-  Check,
+  Camera,
   CircleCheck,
+  DoorOpen,
   Flame,
   Hammer,
   MapPin,
@@ -16,7 +17,6 @@ import {
   Wrench,
   ArrowDown,
   ArrowUpRight,
-  Play,
 } from "lucide-react";
 import churrasqueiraAbertaImage from "../assets/churrasqueira-aberta.webp";
 import churrasqueiraAbertaThumbnail from "../assets/churrasqueira-aberta-700.webp";
@@ -34,12 +34,13 @@ import videoChurrasqueira from "../assets/video-churrasqueira-inox.mp4";
 import videoDetalhePorta from "../assets/video-detalhe-porta.mp4";
 import videoGrelha from "../assets/video-grelha-inox.mp4";
 import videoGrelhaEspetos from "../assets/video-grelha-espetos-detalhe.mp4";
-import workshopImage from "../assets/oficina-inox.webp";
+import churrasqueiraLateralImage from "../assets/churrasqueira-lateral.webp";
 import openingVideo from "../assets/porta-abertura-destaque.mp4";
 import portasAbertas from "../assets/portas-abertas.webp";
 import posterDetalhe from "../assets/poster-detalhe.webp";
 import posterChurrasqueira from "../assets/poster-churrasqueira.webp";
 import posterGrelha from "../assets/poster-grelha.webp";
+import { CatalogExplorer, type PartExample } from "../components/site/CatalogExplorer";
 import { FeaturedProject } from "../components/site/FeaturedProject";
 import { FloatingQuote } from "../components/site/FloatingQuote";
 import { MeasurementGuide } from "../components/site/MeasurementGuide";
@@ -53,6 +54,7 @@ import { ProjectGallery, type Project } from "../components/site/ProjectGallery"
 
 import { useCraftScroll } from "../components/site/useCraftScroll";
 import "../components/site/craft.css";
+import "../components/site/project-journey.css";
 
 const COMPANY_NAME = "Churrasgril";
 const SITE_URL = "https://churrasgril.vercel.app/";
@@ -64,6 +66,13 @@ const primaryContact = `https://wa.me/${PRIMARY_WHATSAPP}`;
 const whatsappUrl = `${primaryContact}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 const secondaryWhatsappUrl = `https://wa.me/${SECONDARY_WHATSAPP}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
+const doorService = {
+  icon: DoorOpen,
+  title: "Porta em inox",
+  part: "inox-door",
+  description: "Portas em inox sob medida para a churrasqueira e para nichos no espaço gourmet.",
+} as const;
+
 const services = [
   {
     icon: Wrench,
@@ -72,6 +81,7 @@ const services = [
     description:
       "Acessórios em inox para deixar a churrasqueira mais prática, resistente e bem-acabada.",
   },
+  doorService,
   {
     icon: Ruler,
     part: "frame",
@@ -114,8 +124,6 @@ const services = [
   },
 ] as const;
 
-const doorService = { title: "Porta em inox", part: "inox-door" };
-const quoteServices = [...services, doorService];
 const measurementGuides: Record<string, MeasurementGuideSpec> = {
   grate: {
     part: "grate",
@@ -163,26 +171,6 @@ const measurementGuides: Record<string, MeasurementGuideSpec> = {
   },
 };
 
-const benefits = [
-  {
-    title: "Feito sob medida",
-    description: "Cada peça é produzida conforme as medidas e necessidades de cada projeto.",
-  },
-  {
-    title: "Aço inox de qualidade",
-    description: "Material resistente, durável e ideal para ambientes gourmet e churrasqueiras.",
-  },
-  {
-    title: "Acabamento profissional",
-    description: "Atenção aos detalhes para entregar um resultado bonito e bem finalizado.",
-  },
-  {
-    title: "Atendimento personalizado",
-    description:
-      "Envie fotos, medidas e informações da churrasqueira para solicitar seu orçamento.",
-  },
-];
-
 const featuredProject = {
   title: "Portas espelhadas para churrasqueira",
   summary:
@@ -224,6 +212,7 @@ const featuredProject = {
 
 const projects: Project[] = [
   {
+    id: "projeto-estrutura-interna",
     image: churrasqueiraAbertaImage,
     thumbnail: churrasqueiraAbertaThumbnail,
     width: 1280,
@@ -231,8 +220,18 @@ const projects: Project[] = [
     title: "Estrutura interna sob medida",
     category: "Churrasqueiras",
     alt: "Churrasqueira revestida em granito com estrutura interna em aço inox",
+    detail:
+      "O revestimento em pedra delimita a abertura. Por dentro, os apoios em inox acompanham as laterais da churrasqueira.",
+    piece: "",
+    video: {
+      src: videoChurrasqueira,
+      poster: posterChurrasqueira,
+      description:
+        "Registro em vídeo dos apoios e do espaço interno de uma churrasqueira instalada.",
+    },
   },
   {
+    id: "projeto-grelha-espetos",
     image: grelhaEspetosImage,
     thumbnail: grelhaEspetosThumbnail,
     width: 1080,
@@ -240,8 +239,17 @@ const projects: Project[] = [
     title: "Grelha e conjunto de espetos",
     category: "Grelhas",
     alt: "Churrasqueira com grelha e suportes para espetos em aço inox",
+    detail:
+      "A grelha perfurada ocupa a parte de baixo. Na parte de cima, os suportes acomodam os espetos em mais de uma altura.",
+    piece: services[0].title,
+    video: {
+      src: videoGrelhaEspetos,
+      poster: grelhaEspetosThumbnail,
+      description: "O vídeo aproxima a foto da instalação para mostrar as perfurações e os apoios.",
+    },
   },
   {
+    id: "projeto-porta-espelhada",
     image: portaSuperiorImage,
     thumbnail: portaSuperiorThumbnail,
     width: 1280,
@@ -249,8 +257,17 @@ const projects: Project[] = [
     title: "Porta superior em inox espelhado",
     category: "Portas em inox",
     alt: "Porta superior de aço inox instalada em parede de varanda",
+    detail:
+      "O inox espelhado acompanha o contorno da abertura. Os puxadores ficam na frente da porta e o vídeo mostra de perto a relação com o nicho inferior.",
+    piece: doorService.title,
+    video: {
+      src: videoDetalhePorta,
+      poster: posterDetalhe,
+      description: "Veja o contorno espelhado e os detalhes das duas portas instaladas na varanda.",
+    },
   },
   {
+    id: "projeto-grelha-frontal",
     image: grelhaFrontalImage,
     thumbnail: grelhaFrontalThumbnail,
     width: 720,
@@ -258,36 +275,48 @@ const projects: Project[] = [
     title: "Grelha frontal em inox",
     category: "Grelhas",
     alt: "Grelha frontal e suporte em aço inox instalados em churrasqueira",
+    detail:
+      "A grelha ocupa o vão entre as laterais de tijolo. Os puxadores na frente facilitam o acesso à peça.",
+    piece: services[0].title,
+    video: {
+      src: videoGrelha,
+      poster: posterGrelha,
+      description: "Veja a grelha e os apoios internos pelo lado da abertura.",
+    },
   },
 ];
 
-const projectVideos = [
-  {
-    src: videoGrelhaEspetos,
-    poster: grelhaEspetosThumbnail,
-    title: "Grelha e espetos de perto",
-    description:
-      "Uma aproximação da foto da instalação mostra a grelha perfurada e os apoios para espetos.",
+const partExamples: Partial<Record<string, PartExample>> = {
+  grate: {
+    image: grelhaEspetosThumbnail,
+    alt: "Grelha perfurada e espetos instalados em uma churrasqueira",
+    caption: "Grelha perfurada e apoios para espetos em uma instalação real.",
+    project: "projeto-grelha-espetos",
   },
-  {
-    src: videoDetalhePorta,
-    poster: posterDetalhe,
-    title: "Detalhes do acabamento espelhado",
-    description: "Uma visão de perto do brilho e da precisão do conjunto instalado.",
+  frame: {
+    image: conjuntoPortasImage,
+    alt: "Contorno espelhado ao redor da abertura da churrasqueira",
+    caption: "Veja a moldura metálica ao redor da abertura desta churrasqueira.",
+    project: "destaque",
   },
-  {
-    src: videoChurrasqueira,
-    poster: posterChurrasqueira,
-    title: "Estrutura interna da churrasqueira",
-    description: "Confira a estrutura, os suportes e o espaço preparado para uso.",
+  "inox-door": {
+    image: portaSuperiorThumbnail,
+    alt: "Porta superior espelhada instalada na varanda",
+    caption: "Porta superior em inox espelhado fabricada para a varanda.",
+    project: "destaque",
   },
-  {
-    src: videoGrelha,
-    poster: posterGrelha,
-    title: "Grelha e suportes em funcionamento",
-    description: "Veja de perto o conjunto de grelha e espetos instalado na churrasqueira.",
+  "back-support": {
+    image: churrasqueiraAbertaThumbnail,
+    alt: "Apoios internos visíveis na abertura da churrasqueira",
+    caption: "Apoios metálicos por dentro de uma churrasqueira revestida em pedra.",
+    project: "projeto-estrutura-interna",
   },
-];
+};
+
+const photoQuoteMessage =
+  "Posso enviar uma foto da churrasqueira na conversa para ajudar na avaliação.";
+type QuoteMode = "measure" | "photo";
+type QuoteReference = { title: string; thumbnail: string };
 
 type ProjectCategory = "Todos" | "Portas em inox" | "Churrasqueiras" | "Grelhas";
 
@@ -327,10 +356,9 @@ export const Route = createFileRoute("/")({
 
 const categories: ProjectCategory[] = ["Todos", "Portas em inox", "Churrasqueiras", "Grelhas"];
 const steps = [
-  ["Entre em contato", "Conte o que você precisa pelo WhatsApp."],
-  ["Envie fotos e medidas", "Uma foto de frente e as dimensões ajudam a entender o encaixe."],
-  ["Receba seu orçamento", "A gente analisa o projeto e informa o valor."],
-  ["Fabricação sob medida", "Com a aprovação, produzimos a peça para a sua churrasqueira."],
+  ["Mostre o espaço", "Envie uma foto de frente e, se souber, as medidas internas do vão."],
+  ["Defina o que precisa", "A gente confere a peça e o encaixe com você e informa o valor."],
+  ["Aprove o orçamento", "Com a aprovação, fabricamos a peça para as medidas do seu projeto."],
 ];
 const questions = [
   [
@@ -356,19 +384,25 @@ function QuoteForm({
   onService,
   reference,
   onClearReference,
+  mode,
+  onMode,
+  draft,
+  onDraft,
 }: {
   service: string;
   onService: (service: string) => void;
-  reference: string;
+  reference: QuoteReference | null;
   onClearReference: () => void;
+  mode: QuoteMode;
+  onMode: (mode: QuoteMode) => void;
+  draft: MeasurementDraft;
+  onDraft: (draft: MeasurementDraft) => void;
 }) {
-  const [drafts, setDrafts] = useState<Record<string, MeasurementDraft>>({});
   const cityRef = useRef<HTMLInputElement>(null);
   const detailsRef = useRef<HTMLTextAreaElement>(null);
   const messageRef = useRef<HTMLInputElement>(null);
-  const selected = quoteServices.find((item) => item.title === service);
+  const selected = services.find((item) => item.title === service);
   const guide = selected && measurementGuides[selected.part];
-  const draft = drafts[service] ?? { values: {}, photo: false };
 
   function prepareQuote() {
     const field = messageRef.current;
@@ -379,10 +413,10 @@ function QuoteForm({
     field.value = [
       WHATSAPP_MESSAGE,
       service && `Peça: ${service}`,
-      reference && `Projeto de referência: ${reference}`,
+      reference && `Projeto de referência: ${reference.title}`,
       city && `Cidade: ${city}`,
-      guide && formatMeasurements(guide, draft),
-      details && `${guide ? "Detalhes" : "Medidas e detalhes"}: ${details}`,
+      mode === "photo" ? photoQuoteMessage : guide && formatMeasurements(guide, draft),
+      details && `${guide || mode === "photo" ? "Detalhes" : "Medidas e detalhes"}: ${details}`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -420,8 +454,16 @@ function QuoteForm({
       </noscript>
       {reference && (
         <div className="quote-form__reference">
+          <img
+            src={reference.thumbnail}
+            alt=""
+            width={96}
+            height={72}
+            loading="lazy"
+            decoding="async"
+          />
           <p>
-            <strong>Projeto de referência</strong> {reference}
+            <strong>Projeto de referência</strong> {reference.title}
           </p>
           <button type="button" onClick={onClearReference}>
             Remover
@@ -432,18 +474,30 @@ function QuoteForm({
         Qual peça você precisa?
         <select value={service} onChange={(event) => onService(event.target.value)}>
           <option value="">Ainda estou decidindo</option>
-          {quoteServices.map((item) => (
+          {services.map((item) => (
             <option key={item.title}>{item.title}</option>
           ))}
         </select>
       </label>
-      {guide && (
-        <MeasurementGuide
-          key={service}
-          guide={guide}
-          draft={draft}
-          onChange={(nextDraft) => setDrafts((current) => ({ ...current, [service]: nextDraft }))}
-        />
+      <div
+        className="quote-form__modes"
+        role="group"
+        aria-label="Como prefere passar as informações?"
+      >
+        <button type="button" aria-pressed={mode === "measure"} onClick={() => onMode("measure")}>
+          <Ruler aria-hidden="true" /> Usar medidas
+        </button>
+        <button type="button" aria-pressed={mode === "photo"} onClick={() => onMode("photo")}>
+          <Camera aria-hidden="true" /> Enviar foto
+        </button>
+      </div>
+      {mode === "measure" && guide && (
+        <MeasurementGuide key={service} guide={guide} draft={draft} onChange={onDraft} />
+      )}
+      {mode === "photo" && (
+        <p className="quote-form__photo-note">
+          Anexe uma foto de frente da sua churrasqueira quando a conversa abrir no WhatsApp.
+        </p>
       )}
       <label>
         <span>
@@ -458,12 +512,16 @@ function QuoteForm({
       </label>
       <label>
         <span>
-          {guide ? "Detalhes" : "Medidas e detalhes"} <small>(opcional)</small>
+          {guide || mode === "photo" ? "Detalhes" : "Medidas e detalhes"} <small>(opcional)</small>
         </span>
         <textarea
           ref={detailsRef}
           rows={3}
-          placeholder={guide ? "Ex. quero substituir a peça atual" : "Ex. abertura de 70 × 50 cm"}
+          placeholder={
+            guide || mode === "photo"
+              ? "Ex. quero substituir a peça atual"
+              : "Ex. abertura de 70 × 50 cm"
+          }
           maxLength={600}
         />
       </label>
@@ -475,118 +533,38 @@ function QuoteForm({
   );
 }
 
-function ProjectVideos() {
-  const [selected, setSelected] = useState(0);
-  const [playbackIssue, setPlaybackIssue] = useState<"permission" | "media" | null>(null);
-  const playerRef = useRef<HTMLVideoElement>(null);
-  const figureRef = useRef<HTMLElement>(null);
-  const video = projectVideos[selected] ?? projectVideos[0]!;
-
-  function playVideo(index: number) {
-    if (index !== selected) playerRef.current?.pause();
-
-    // Mount the new video before calling play so Safari treats it as part of the tap.
-    flushSync(() => {
-      setSelected(index);
-      setPlaybackIssue(null);
-    });
-
-    const player = playerRef.current;
-    if (!player) return;
-    void player.play().catch((error: DOMException) => {
-      if (playerRef.current !== player || error.name === "AbortError") return;
-      setPlaybackIssue(error.name === "NotAllowedError" ? "permission" : "media");
-    });
-
-    if (window.matchMedia("(max-width: 42rem)").matches) {
-      figureRef.current?.scrollIntoView({
-        block: "nearest",
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "instant"
-          : "smooth",
-      });
-    }
-  }
-
-  return (
-    <section
-      id="videos"
-      tabIndex={-1}
-      aria-labelledby="videos-titulo"
-      className="forge-video craft-dark"
-      data-craft
-    >
-      <div className="craft-shell forge-video__layout">
-        <div className="forge-video__intro">
-          <p className="craft-kicker">Vídeos dos projetos</p>
-          <h2 id="videos-titulo">Em movimento.</h2>
-          <p>
-            Veja as instalações de perto, do encaixe das portas aos detalhes das grelhas e dos
-            suportes.
-          </p>
-        </div>
-        <div className="forge-video__choices" role="group" aria-label="Escolher vídeo">
-          {projectVideos.map((entry, index) => (
-            <button
-              type="button"
-              key={entry.title}
-              aria-pressed={index === selected}
-              aria-controls="churrasgril-video"
-              onClick={() => playVideo(index)}
-            >
-              <Play aria-hidden="true" /> {entry.title}
-            </button>
-          ))}
-        </div>
-        <figure
-          ref={figureRef}
-          className="forge-video__player"
-          data-craft
-          data-clear-floating-quote
-        >
-          <video
-            key={video.src}
-            ref={playerRef}
-            id="churrasgril-video"
-            src={video.src}
-            controls
-            playsInline
-            preload="none"
-            poster={video.poster}
-            aria-label={video.title}
-            onPlaying={() => setPlaybackIssue(null)}
-            onError={() => setPlaybackIssue("media")}
-          />
-          <figcaption>{video.description}</figcaption>
-          {playbackIssue && (
-            <div className="forge-video__status" role="status">
-              {playbackIssue === "permission" ? (
-                "Toque no play do vídeo para assistir."
-              ) : (
-                <a href={video.src}>Abrir vídeo diretamente</a>
-              )}
-            </div>
-          )}
-        </figure>
-      </div>
-    </section>
-  );
-}
-
 export function ChurrasgrilPage() {
   const pageRef = useCraftScroll();
-  const [selectedPart, setSelectedPart] = useState(0);
   const [service, setService] = useState("");
-  const [reference, setReference] = useState("");
+  const [reference, setReference] = useState<QuoteReference | null>(null);
+  const [quoteMode, setQuoteMode] = useState<QuoteMode>("measure");
+  const [drafts, setDrafts] = useState<Record<string, MeasurementDraft>>({});
   const [category, setCategory] = useState<ProjectCategory>("Todos");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const currentPart = services[selectedPart] ?? services[0]!;
   const artwork =
     category === "Todos" ? projects : projects.filter((project) => project.category === category);
 
-  function startQuote(piece: string, projectReference = "") {
+  function startQuote(
+    piece: string,
+    projectReference: QuoteReference | null = null,
+    mode: QuoteMode = "measure",
+  ) {
     setService(piece);
     setReference(projectReference);
+    setQuoteMode(mode);
+  }
+
+  function openRelatedProject(id: string) {
+    const project = projects.find((entry) => entry.id === id);
+    if (!project) return;
+    flushSync(() => {
+      setCategory("Todos");
+      setSelectedProject(project);
+    });
+  }
+
+  function updateDraft(piece: string, draft: MeasurementDraft) {
+    setDrafts((current) => ({ ...current, [piece]: draft }));
   }
 
   return (
@@ -644,7 +622,12 @@ export function ChurrasgrilPage() {
 
         <FeaturedProject
           project={featuredProject}
-          onQuote={() => startQuote(doorService.title, featuredProject.title)}
+          onQuote={() =>
+            startQuote(doorService.title, {
+              title: featuredProject.title,
+              thumbnail: portaSuperiorThumbnail,
+            })
+          }
         />
 
         <section id="servicos" tabIndex={-1} className="forge-workbench craft-paper" data-craft>
@@ -658,58 +641,20 @@ export function ChurrasgrilPage() {
                   Na sua medida.
                 </h2>
               </div>
-              <p>Selecione uma peça para explorar as opções para a sua churrasqueira.</p>
+              <p>
+                Toque numa peça para ver onde ela encaixa. Quando houver uma foto, compare o desenho
+                com a instalação.
+              </p>
             </div>
-            <div className="part-explorer" id="produtos" data-clear-floating-quote>
-              <div className="part-explorer__choices" role="group" aria-label="Escolha uma peça">
-                {services.map(({ icon: Icon, title }, index) => (
-                  <button
-                    key={title}
-                    type="button"
-                    aria-pressed={selectedPart === index}
-                    onClick={() => setSelectedPart(index)}
-                  >
-                    <Icon aria-hidden="true" />
-                    <span>{title}</span>
-                    <ArrowUpRight aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-              <div className="part-explorer__presentation" data-craft>
-                <div className="metal-drawing" data-part={currentPart.part} aria-hidden="true">
-                  <i className="metal-drawing__caliper metal-drawing__caliper--top" />
-                  <i className="metal-drawing__caliper metal-drawing__caliper--side" />
-                  <div className="metal-drawing__assembly">
-                    <div className="metal-drawing__part metal-drawing__back" />
-                    <div className="metal-drawing__part metal-drawing__support" />
-                    <div className="metal-drawing__part metal-drawing__grate" />
-                    <div className="metal-drawing__part metal-drawing__frame" />
-                    <div className="metal-drawing__granite" />
-                    <div className="metal-drawing__part metal-drawing__door">
-                      <i />
-                    </div>
-                    <div className="metal-drawing__part metal-drawing__base">
-                      <i />
-                    </div>
-                    <div className="metal-drawing__part metal-drawing__wood" />
-                  </div>
-                  <span>Vista ilustrativa</span>
-                </div>
-                <div className="part-explorer__copy">
-                  <div aria-live="polite">
-                    <h3>{currentPart.title}</h3>
-                    <p>{currentPart.description}</p>
-                  </div>
-                  <a
-                    className="craft-text-link"
-                    href="#orcamento"
-                    onClick={() => startQuote(currentPart.title)}
-                  >
-                    Orçar esta peça <ArrowUpRight aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </div>
+            <CatalogExplorer
+              parts={services}
+              examples={partExamples}
+              guides={measurementGuides}
+              drafts={drafts}
+              onDraft={updateDraft}
+              onQuote={(piece) => startQuote(piece)}
+              onOpenProject={openRelatedProject}
+            />
           </div>
         </section>
 
@@ -725,11 +670,16 @@ export function ChurrasgrilPage() {
                 </h2>
               </div>
               <p>
-                Grelhas, portas e estruturas internas instaladas. Abra uma foto para ver o
-                acabamento de perto.
+                Veja como cada peça ficou instalada. Abra um projeto para comparar a foto, ver os
+                detalhes e usar a instalação como referência.
               </p>
             </div>
-            <div className="forge-gallery__filters" role="group" aria-label="Filtrar projetos">
+            <div
+              id="videos"
+              className="forge-gallery__filters"
+              role="group"
+              aria-label="Filtrar projetos"
+            >
               {categories.map((item) => (
                 <button
                   type="button"
@@ -749,68 +699,51 @@ export function ChurrasgrilPage() {
               selectedProject={selectedProject}
               onSelect={setSelectedProject}
               onClose={() => setSelectedProject(null)}
-              onUseReference={(project) => {
-                const piece =
-                  project.category === "Portas em inox"
-                    ? doorService.title
-                    : project.category === "Grelhas"
-                      ? services[0].title
-                      : "";
-                startQuote(piece, project.title);
-              }}
+              onUseReference={(project) => startQuote(project.piece, project)}
             />
           </div>
         </section>
 
-        <ProjectVideos />
-
-        <section id="sobre" tabIndex={-1} className="forge-workshop craft-paper" data-craft>
-          <div className="craft-shell forge-workshop__layout">
-            <figure className="forge-workshop__photo" data-craft>
-              <img
-                src={workshopImage}
-                alt="Profissional trabalhando em uma peça de aço inox"
-                width={860}
-                height={860}
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <div>
-              <p className="craft-kicker">Sobre a Churrasgril</p>
-              <h2>Precisão é o nosso acabamento.</h2>
-              <p className="craft-intro">
-                Fabricamos cada peça de acordo com o espaço e o uso da sua churrasqueira. Do
-                primeiro contato ao acabamento, você conversa direto com quem faz.
+        <section
+          id="sobre"
+          tabIndex={-1}
+          className="forge-process forge-installation craft-paper"
+          data-craft
+        >
+          <div className="craft-shell forge-installation__layout">
+            <div className="forge-installation__lead">
+              <p className="craft-kicker">Como a Churrasgril trabalha</p>
+              <h2>Do vão ao encaixe.</h2>
+              <p>
+                Cada churrasqueira começa com um espaço diferente. A foto e as medidas ajudam a
+                definir onde a peça vai encaixar.
               </p>
-              <ul className="forge-workshop__benefits">
-                {benefits.map(({ title, description }) => (
-                  <li key={title}>
-                    <Check aria-hidden="true" />
+              <ol className="forge-installation__steps">
+                {steps.map(([title, description], index) => (
+                  <li key={title} data-craft>
+                    <span aria-hidden="true">{index + 1}</span>
                     <div>
                       <h3>{title}</h3>
                       <p>{description}</p>
                     </div>
                   </li>
                 ))}
-              </ul>
+              </ol>
+              <a className="craft-text-link" href="#produtos">
+                Ver as peças e onde medir <ArrowDown aria-hidden="true" />
+              </a>
             </div>
-          </div>
-        </section>
-
-        <section className="forge-process craft-paper" data-craft>
-          <div className="craft-shell">
-            <p className="craft-kicker">Como funciona</p>
-            <h2>Do orçamento à peça pronta.</h2>
-            <ol className="forge-steps" data-craft>
-              {steps.map(([title, description], index) => (
-                <li key={title}>
-                  <span aria-hidden="true">{index + 1}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </li>
-              ))}
-            </ol>
+            <figure className="forge-installation__photo" data-craft>
+              <img
+                src={churrasqueiraLateralImage}
+                alt="Vista lateral de uma churrasqueira instalada com revestimento de pedra e apoios internos"
+                width={720}
+                height={1280}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Vista lateral de uma instalação com revestimento em pedra.</figcaption>
+            </figure>
           </div>
         </section>
 
@@ -869,7 +802,11 @@ export function ChurrasgrilPage() {
               service={service}
               onService={setService}
               reference={reference}
-              onClearReference={() => setReference("")}
+              onClearReference={() => setReference(null)}
+              mode={quoteMode}
+              onMode={setQuoteMode}
+              draft={drafts[service] ?? { values: {} }}
+              onDraft={(draft) => updateDraft(service, draft)}
             />
           </div>
         </section>
@@ -896,6 +833,12 @@ export function ChurrasgrilPage() {
               <a href="#sobre">Sobre</a>
               <a href="#contato">Contato</a>
             </nav>
+            <div className="forge-footer__contact">
+              <span>Maringá e região</span>
+              <a href={whatsappUrl} target="_blank" rel="noreferrer">
+                <MessageCircle aria-hidden="true" /> WhatsApp da Churrasgril
+              </a>
+            </div>
           </div>
           <p>© 2026 {COMPANY_NAME}. Todos os direitos reservados.</p>
         </div>

@@ -1,0 +1,451 @@
+.craft-site :is(#videos, .craft-gallery article[id]) {
+  scroll-margin-top: 5.6rem;
+}
+
+.forge-workbench .part-explorer__choices button {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.part-explorer__views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  background: #e8ded2;
+}
+
+.part-explorer__views button,
+.quote-form__modes button,
+.project-case__views button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  border: 1px solid #a78d7a;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.part-explorer__views button[aria-pressed="true"],
+.quote-form__modes button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.part-explorer__visual {
+  display: grid;
+  position: relative;
+  min-height: clamp(17rem, 30vw, 29rem);
+  isolation: isolate;
+  background: #2b211b;
+}
+
+.part-explorer__example {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.part-explorer__example img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+}
+
+.part-explorer__example[data-part="frame"] img {
+  object-position: center 21%;
+}
+
+.part-explorer__example figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.65rem 0.9rem;
+  background: #211916ed;
+  color: var(--cream);
+  font-size: 0.8rem;
+}
+
+.part-explorer__measure {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(0.8rem, 2.5vw, 1.6rem);
+  background: #fbf3e9;
+}
+
+.part-explorer__measure label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.87rem;
+  font-weight: 800;
+}
+
+.part-explorer__measure input {
+  min-width: 0;
+  width: 100%;
+  padding: 0.58rem;
+  border: 1px solid #ad9c8e;
+  background: #fff9f1;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.part-explorer__measure-transition {
+  display: none;
+}
+
+.metal-drawing[data-part="inox-door"] .metal-drawing__door {
+  opacity: 1;
+  border-color: #ffaa78;
+  box-shadow:
+    0 0 0 1px #f38958,
+    0 0 1.1rem #ee714963;
+  transform: perspective(20rem) rotateY(-30deg);
+}
+
+.metal-drawing__point {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #b4896d;
+  background: #261d17;
+  color: var(--cream);
+  font-size: 0.77rem;
+  font-weight: 800;
+}
+
+.metal-drawing__point svg {
+  width: 0.92rem;
+  height: 0.92rem;
+  flex: none;
+}
+
+.metal-drawing__point[data-point="frame"] {
+  inset: 17% auto auto max(0.5rem, calc(50% - 11.5rem));
+}
+
+.metal-drawing__point[data-point="inox-door"] {
+  inset: 29% max(0.5rem, calc(50% - 11.7rem)) auto auto;
+}
+
+.metal-drawing__point[data-point="grate"] {
+  inset: auto max(0.5rem, calc(50% - 10.2rem)) 24% auto;
+}
+
+.metal-drawing__point[aria-pressed="true"] {
+  border-color: var(--ember);
+  background: var(--ember);
+  color: var(--ink);
+}
+
+.forge-workbench .part-explorer__copy {
+  align-items: start;
+}
+
+.part-explorer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+}
+
+.part-explorer__actions .craft-button {
+  color: var(--cream);
+}
+
+.project-case {
+  min-width: 0;
+  padding: clamp(0.8rem, 2.6vw, 2.1rem);
+  border: 1px solid #8e6955;
+  background: #261c17;
+  scroll-margin-top: 5.6rem;
+}
+
+.project-case__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(1rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.project-case__close {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  margin: 0 0 0.9rem auto;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #9a7a65;
+  color: var(--cream);
+  font-size: 0.84rem;
+}
+
+.project-case__close svg,
+.project-case__views svg,
+.quote-form__modes svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.project-case__media {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1.26;
+  overflow: hidden;
+  background: #100e0c;
+  border: 1px solid #765744;
+  scroll-margin-top: 5.25rem;
+}
+
+.project-case__media :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.project-case__copy h3 {
+  font: 700 clamp(2rem, 4vw, 3.9rem) / 0.94 var(--display);
+  margin-bottom: 0.8rem;
+}
+
+.project-case__copy p:not(.craft-kicker) {
+  max-width: 30rem;
+  color: #e7d4c4;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.project-case__views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.9rem 0;
+}
+
+.project-case__views button[aria-pressed="true"] {
+  background: #f0e5d8;
+  color: var(--ink);
+}
+
+.project-case__copy .craft-button {
+  margin-top: 1rem;
+}
+
+.project-case__media-caption a {
+  text-decoration: underline;
+}
+
+.project-case__video-label {
+  display: block;
+  margin-top: 0.3rem;
+  color: #ffdfc8;
+  font-size: 0.7rem;
+}
+
+.forge-installation {
+  background: linear-gradient(115deg, #f6f0e7, #e7dace);
+}
+
+.forge-installation__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+  align-items: center;
+  gap: clamp(1.3rem, 6vw, 5rem);
+}
+
+.forge-installation__lead > p:not(.craft-kicker),
+.forge-installation__steps p {
+  max-width: 34rem;
+  color: var(--dim);
+  line-height: 1.55;
+}
+
+.forge-installation__lead > p:not(.craft-kicker) {
+  margin-top: 1rem;
+}
+
+.forge-installation__steps {
+  display: grid;
+  margin: 1.25rem 0 0.6rem;
+}
+
+.forge-installation__steps li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.55rem;
+  padding: 0.8rem 0;
+  border-block-start: 1px solid #bca995;
+}
+
+.forge-installation__steps li > span {
+  color: var(--oxide);
+  font: 700 1.7rem / 1 var(--display);
+}
+
+.forge-installation__steps h3 {
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+.forge-installation__photo {
+  min-width: 0;
+}
+
+.forge-installation__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.4;
+  object-fit: cover;
+  object-position: center 43%;
+  box-shadow: 0.4rem 0.4rem #a78f7e;
+}
+
+.forge-installation__photo figcaption {
+  margin-top: 0.95rem;
+  color: var(--dim);
+  font-size: 0.82rem;
+}
+
+.quote-form__reference img {
+  width: 3.65rem;
+  height: 3rem;
+  object-fit: cover;
+  flex: none;
+}
+
+.quote-form__reference p {
+  flex: 1;
+}
+
+.quote-form__modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.quote-form .quote-form__modes button {
+  margin: 0;
+}
+
+.quote-form__photo-note {
+  padding: 0.75rem;
+  border-left: 2px solid var(--oxide);
+  background: #e9ddd1;
+  color: var(--ink);
+  font-size: 0.87rem;
+}
+
+.forge-footer__contact {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  font-size: 0.87rem;
+}
+
+.forge-footer__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  color: var(--ember);
+  font-weight: 800;
+}
+
+.forge-footer__contact svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .part-explorer__measure-transition {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    animation: photo-to-measure 410ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes photo-to-measure {
+    from {
+      clip-path: inset(0);
+      opacity: 1;
+    }
+    to {
+      clip-path: inset(0 0 0 100%);
+      opacity: 0;
+    }
+  }
+
+  .part-explorer__example img {
+    animation: installation-photo-reveal 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes installation-photo-reveal {
+    from {
+      clip-path: inset(0 10% 0 0);
+      scale: 1.035;
+    }
+    to {
+      clip-path: inset(0);
+      scale: 1;
+    }
+  }
+
+  .craft-site[data-motion] .forge-installation__photo img {
+    clip-path: inset(0 calc(var(--assembly-gap) * 14%) 0 0);
+  }
+
+  .craft-site[data-motion] .forge-installation__steps li {
+    translate: 0 calc(var(--assembly-gap) * 0.6rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .craft-gallery--complete {
+    grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  .project-case__layout,
+  .forge-installation__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .forge-installation__photo img {
+    max-height: 25rem;
+  }
+
+  .part-explorer__actions {
+    margin-top: 0.5rem;
+  }
+
+  .forge-workbench .part-explorer__choices button:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 26rem) {
+  .metal-drawing__point[data-point="frame"] {
+    inset-inline-start: 0.4rem;
+  }
+
+  .metal-drawing__point[data-point="inox-door"],
+  .metal-drawing__point[data-point="grate"] {
+    inset-inline-end: 0.4rem;
+  }
+}

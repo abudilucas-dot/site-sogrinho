@@ -1,0 +1,191 @@
+import { useState } from "react";
+import { ArrowUpRight, Plus, type LucideIcon } from "lucide-react";
+import { MeasurementGuide } from "./MeasurementGuide";
+import type { MeasurementDraft, MeasurementGuideSpec } from "./measurements";
+
+export type CatalogPart = {
+  icon: LucideIcon;
+  part: string;
+  title: string;
+  description: string;
+};
+
+export type PartExample = {
+  image: string;
+  alt: string;
+  caption: string;
+  project: string;
+};
+
+const drawingPoints = [
+  { part: "frame", label: "Moldura" },
+  { part: "inox-door", label: "Porta" },
+  { part: "grate", label: "Grelha" },
+] as const;
+
+export function CatalogExplorer({
+  parts,
+  examples,
+  guides,
+  drafts,
+  onDraft,
+  onQuote,
+  onOpenProject,
+}: {
+  parts: readonly CatalogPart[];
+  examples: Partial<Record<string, PartExample>>;
+  guides: Record<string, MeasurementGuideSpec>;
+  drafts: Record<string, MeasurementDraft>;
+  onDraft: (part: string, draft: MeasurementDraft) => void;
+  onQuote: (piece: string) => void;
+  onOpenProject: (project: string) => void;
+}) {
+  const [selected, setSelected] = useState("grate");
+  const [view, setView] = useState<"drawing" | "photo" | "measure">("drawing");
+  const [photoTransition, setPhotoTransition] = useState(false);
+  const current = parts.find(({ part }) => part === selected) ?? parts[0]!;
+  const example = examples[current.part];
+  const guide = guides[current.part];
+  const showingPhoto = view === "photo" && !!example;
+  const showingMeasure = view === "measure" && !!guide;
+
+  function choosePart(part: string) {
+    setSelected(part);
+    setPhotoTransition(false);
+  }
+
+  function showMeasurements() {
+    setPhotoTransition(showingPhoto);
+    setView("measure");
+  }
+
+  return (
+    <div className="part-explorer" id="produtos" data-clear-floating-quote>
+      <div className="part-explorer__choices" role="group" aria-label="Escolha uma peça">
+        {parts.map(({ icon: Icon, part, title }) => (
+          <button
+            key={part}
+            type="button"
+            aria-pressed={current.part === part}
+            aria-controls="part-explorer-apresentacao"
+            onClick={() => choosePart(part)}
+          >
+            <Icon aria-hidden="true" />
+            <span>{title}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="part-explorer__presentation" id="part-explorer-apresentacao" data-craft>
+        <div className="part-explorer__views" role="group" aria-label="Modo de visualização">
+          <button
+            type="button"
+            aria-pressed={!showingPhoto && !showingMeasure}
+            onClick={() => setView("drawing")}
+          >
+            Desenho
+          </button>
+          {example && (
+            <button type="button" aria-pressed={showingPhoto} onClick={() => setView("photo")}>
+              Foto real
+            </button>
+          )}
+          {guide && (
+            <button type="button" aria-pressed={showingMeasure} onClick={showMeasurements}>
+              Onde medir
+            </button>
+          )}
+        </div>
+        <div className="part-explorer__visual">
+          {showingMeasure ? (
+            <div className="part-explorer__measure" key={current.part}>
+              <MeasurementGuide
+                guide={guide}
+                draft={drafts[current.title] ?? { values: {} }}
+                onChange={(draft) => onDraft(current.title, draft)}
+              />
+              {photoTransition && example && (
+                <img
+                  className="part-explorer__measure-transition"
+                  src={example.image}
+                  alt=""
+                  aria-hidden="true"
+                />
+              )}
+            </div>
+          ) : showingPhoto ? (
+            <figure className="part-explorer__example" data-part={current.part} key={example.image}>
+              <img src={example.image} alt={example.alt} loading="lazy" decoding="async" />
+              <figcaption>{example.caption}</figcaption>
+            </figure>
+          ) : (
+            <div className="metal-drawing" data-part={current.part}>
+              <i
+                className="metal-drawing__caliper metal-drawing__caliper--top"
+                aria-hidden="true"
+              />
+              <i
+                className="metal-drawing__caliper metal-drawing__caliper--side"
+                aria-hidden="true"
+              />
+              <div className="metal-drawing__assembly" aria-hidden="true">
+                <div className="metal-drawing__part metal-drawing__back" />
+                <div className="metal-drawing__part metal-drawing__support" />
+                <div className="metal-drawing__part metal-drawing__grate" />
+                <div className="metal-drawing__part metal-drawing__frame" />
+                <div className="metal-drawing__granite" />
+                <div className="metal-drawing__part metal-drawing__door">
+                  <i />
+                </div>
+                <div className="metal-drawing__part metal-drawing__base">
+                  <i />
+                </div>
+                <div className="metal-drawing__part metal-drawing__wood" />
+              </div>
+              {drawingPoints.map(({ part, label }) => (
+                <button
+                  key={part}
+                  type="button"
+                  className="metal-drawing__point"
+                  data-point={part}
+                  aria-pressed={current.part === part}
+                  aria-controls="part-explorer-texto"
+                  onClick={() => choosePart(part)}
+                >
+                  <Plus aria-hidden="true" /> {label}
+                </button>
+              ))}
+              <span>Vista ilustrativa</span>
+            </div>
+          )}
+        </div>
+
+        <div className="part-explorer__copy">
+          <div aria-live="polite" id="part-explorer-texto">
+            <h3>{current.title}</h3>
+            <p>{current.description}</p>
+          </div>
+          <div className="part-explorer__actions">
+            <a
+              className="craft-button craft-button--ink"
+              href="#orcamento"
+              onClick={() => onQuote(current.title)}
+            >
+              {showingMeasure ? "Continuar para o orçamento" : "Orçar esta peça"}{" "}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+            {example && (
+              <a
+                className="craft-text-link"
+                href={example.project === "destaque" ? "#destaque" : `#${example.project}`}
+                onClick={() => onOpenProject(example.project)}
+              >
+                Ver a instalação
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

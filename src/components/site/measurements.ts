@@ -16,7 +16,6 @@ export type MeasurementGuideSpec = {
 
 export type MeasurementDraft = {
   values: Partial<Record<Axis, string>>;
-  photo: boolean;
 };
 
 export function formatMeasure(value: string | undefined) {
@@ -24,9 +23,6 @@ export function formatMeasure(value: string | undefined) {
 }
 
 export function formatMeasurements(guide: MeasurementGuideSpec, draft: MeasurementDraft) {
-  if (draft.photo)
-    return "Posso enviar uma foto da churrasqueira na conversa para ajudar na avaliação.";
-
   const measurements = axesByView[guide.view].flatMap((axis) => {
     const measure = formatMeasure(draft.values[axis]);
     return measure ? [`${labels[axis]} ${measure}`] : [];

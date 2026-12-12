@@ -229,30 +229,6 @@
   align-items: end;
 }
 
-.measurement-guide__photo {
-  display: inline-flex;
-  width: fit-content;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  margin: 0;
-  color: var(--oxide);
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-align: left;
-}
-
-.measurement-guide__photo:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2rem;
-}
-
-.measurement-guide__photo svg {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .measurement-guide__shape,
   .measurement-guide__axis button {

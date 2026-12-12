@@ -1,7 +1,9 @@
-import { Maximize2, X } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { Maximize2, Play, X } from "lucide-react";
 
 export type Project = {
+  id: string;
   image: string;
   thumbnail: string;
   title: string;
@@ -9,7 +11,110 @@ export type Project = {
   alt: string;
   width: number;
   height: number;
+  detail: string;
+  piece: string;
+  video?: { src: string; poster: string; description: string };
 };
+
+function ProjectCase({
+  project,
+  onUseReference,
+}: {
+  project: Project;
+  onUseReference: () => void;
+}) {
+  const [showVideo, setShowVideo] = useState(false);
+  const [mediaFailed, setMediaFailed] = useState(false);
+  const player = useRef<HTMLVideoElement>(null);
+
+  function playVideo() {
+    flushSync(() => {
+      setMediaFailed(false);
+      setShowVideo(true);
+    });
+    const video = player.current;
+    if (window.matchMedia("(max-width: 48rem)").matches) {
+      video
+        ?.closest(".project-case__media")
+        ?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+    void video?.play().catch((error: DOMException) => {
+      if (
+        video !== player.current ||
+        error.name === "AbortError" ||
+        error.name === "NotAllowedError"
+      )
+        return;
+      setMediaFailed(true);
+    });
+  }
+
+  return (
+    <div className="project-case__layout">
+      <div className="project-case__media">
+        {showVideo && project.video && !mediaFailed ? (
+          <video
+            ref={player}
+            aria-label={`Vídeo de ${project.title}`}
+            src={project.video.src}
+            poster={project.video.poster}
+            controls
+            muted
+            playsInline
+            preload="none"
+            onError={() => setMediaFailed(true)}
+          />
+        ) : (
+          <img
+            src={project.image}
+            alt={project.alt}
+            width={project.width}
+            height={project.height}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+      </div>
+      <div className="project-case__copy">
+        <p className="craft-kicker">{project.category}</p>
+        <h3>{project.title}</h3>
+        <p>{project.detail}</p>
+        {project.video && (
+          <>
+            <div className="project-case__views" role="group" aria-label="Mídia da instalação">
+              <button
+                type="button"
+                aria-pressed={!showVideo || mediaFailed}
+                onClick={() => {
+                  player.current?.pause();
+                  setShowVideo(false);
+                  setMediaFailed(false);
+                }}
+              >
+                Foto
+              </button>
+              <button type="button" aria-pressed={showVideo && !mediaFailed} onClick={playVideo}>
+                <Play aria-hidden="true" /> Ver vídeo
+              </button>
+            </div>
+            {showVideo && !mediaFailed && (
+              <p className="project-case__media-caption">{project.video.description}</p>
+            )}
+            {mediaFailed && (
+              <p role="status" className="project-case__media-caption">
+                O vídeo não abriu. Toque em Ver vídeo para tentar de novo ou{" "}
+                <a href={project.video.src}>abra o arquivo</a>.
+              </p>
+            )}
+          </>
+        )}
+        <a className="craft-button" href="#orcamento" onClick={onUseReference}>
+          Usar como referência no orçamento
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export function ProjectGallery({
   projects,
@@ -24,111 +129,102 @@ export function ProjectGallery({
   onClose: () => void;
   onUseReference: (project: Project) => void;
 }) {
-  const triggerRef = useRef<HTMLButtonElement>(null);
   const gridColumns =
-    projects.length === 1
-      ? "grid-cols-1"
-      : projects.length === 2
-        ? "grid-cols-1 md:grid-cols-2"
-        : projects.length === 4
-          ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
-          : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+    projects.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
   const thumbnailSizes =
     projects.length === 1
       ? "auto, min(calc(100vw - 3rem), 80rem)"
-      : "auto, (min-width: 48rem) 50vw, calc(100vw - 3rem)";
+      : "auto, (min-width: 40rem) 50vw, calc(100vw - 3rem)";
 
   return (
-    <div className={`craft-gallery grid items-start gap-4 ${gridColumns}`}>
+    <div
+      className={`craft-gallery grid items-start gap-4 ${gridColumns} ${projects.length === 4 ? "craft-gallery--complete" : ""}`}
+    >
       {projects.map((project) => {
-        const isSelected = selectedProject?.title === project.title;
+        const isSelected = selectedProject?.id === project.id;
+        const panelId = `${project.id}-detalhes`;
+        const triggerId = `${project.id}-abrir`;
+
+        function closeProject() {
+          flushSync(onClose);
+          const trigger = document.getElementById(triggerId);
+          trigger?.focus({ preventScroll: true });
+        }
 
         return (
           <article
-            key={project.title}
+            key={project.id}
+            id={project.id}
             data-craft
             onKeyDown={(event) => {
-              if (!isSelected || event.key !== "Escape") return;
-              triggerRef.current?.focus({ preventScroll: true });
-              onClose();
+              if (isSelected && event.key === "Escape") closeProject();
             }}
-            className={`relative overflow-hidden ${
-              isSelected
-                ? "col-span-full border border-flame bg-[#080a0e] p-2 sm:p-3"
-                : "craft-gallery-photo bg-[#201915]"
-            }`}
+            className={
+              isSelected ? "project-case col-span-full" : "craft-gallery-photo bg-[#201915]"
+            }
           >
-            {isSelected && (
-              <button
-                type="button"
-                onClick={() => {
-                  triggerRef.current?.focus({ preventScroll: true });
-                  onClose();
-                }}
-                aria-label="Fechar imagem ampliada"
-                className="absolute right-4 top-4 z-20 flex min-h-11 items-center gap-2 rounded-full bg-white px-4 font-bold text-[#111111] shadow-xl"
-              >
-                <X className="size-5" /> Fechar
-              </button>
-            )}
-
             <button
+              id={triggerId}
               type="button"
-              ref={isSelected ? triggerRef : undefined}
-              onClick={() => (isSelected ? onClose() : onSelect(project))}
-              className="group relative block w-full overflow-hidden text-left"
+              hidden={isSelected}
+              onClick={() => {
+                flushSync(() => onSelect(project));
+                document.getElementById(`${panelId}-fechar`)?.focus({ preventScroll: true });
+              }}
+              className="group relative w-full overflow-hidden text-left"
               aria-expanded={isSelected}
+              aria-controls={panelId}
             >
-              <span className="sr-only">{isSelected ? "Fechar foto" : "Ampliar foto"}</span>
-              <img
-                src={isSelected ? project.image : project.thumbnail}
-                srcSet={
-                  isSelected
-                    ? undefined
-                    : `${project.thumbnail} 700w, ${project.image} ${project.width}w`
-                }
-                sizes={isSelected ? undefined : thumbnailSizes}
-                alt={project.alt}
-                width={project.width}
-                height={project.height}
-                decoding="async"
-                loading={isSelected ? "eager" : "lazy"}
-                className={
-                  isSelected
-                    ? "max-h-[75svh] min-h-[320px] w-full bg-black object-contain"
-                    : "aspect-[6/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.035] lg:aspect-[5/6]"
-                }
-              />
-              {!isSelected && <span className="absolute inset-0 bg-image-overlay" />}
-              <span
-                className={
-                  isSelected
-                    ? "flex items-center justify-between gap-4 bg-[#080a0e] px-3 py-4 sm:px-5"
-                    : "craft-gallery-photo__caption absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5"
-                }
-              >
-                <span>
-                  <small className="mb-1 block text-xs font-bold uppercase tracking-[0.18em] text-flame-soft">
-                    {project.category}
-                  </small>
-                  <strong className="font-display text-xl text-image-foreground">
-                    {project.title}
-                  </strong>
-                </span>
-                {!isSelected && (
-                  <span className="flex size-10 shrink-0 items-center justify-center border border-image-border bg-image-chip text-image-foreground backdrop-blur-sm">
-                    <Maximize2 className="size-4" />
+              {!isSelected && (
+                <>
+                  <span className="sr-only">Abrir projeto</span>
+                  <img
+                    src={project.thumbnail}
+                    srcSet={`${project.thumbnail} 700w, ${project.image} ${project.width}w`}
+                    sizes={thumbnailSizes}
+                    alt={project.alt}
+                    width={project.width}
+                    height={project.height}
+                    decoding="async"
+                    loading="lazy"
+                    className="aspect-[6/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.035] lg:aspect-[5/6]"
+                  />
+                  <span className="absolute inset-0 bg-image-overlay" />
+                  <span className="craft-gallery-photo__caption absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+                    <span>
+                      <small className="mb-1 block text-xs font-bold text-flame-soft">
+                        {project.category}
+                      </small>
+                      <strong className="block font-display text-xl leading-tight text-image-foreground">
+                        {project.title}
+                      </strong>
+                      {project.video && (
+                        <small className="project-case__video-label">Foto e vídeo</small>
+                      )}
+                    </span>
+                    <Maximize2
+                      aria-hidden="true"
+                      className="size-5 shrink-0 text-image-foreground"
+                    />
                   </span>
-                )}
-              </span>
+                </>
+              )}
             </button>
-            {isSelected && (
-              <div className="craft-gallery-reference">
-                <a href="#contato" className="craft-button" onClick={() => onUseReference(project)}>
-                  Usar como referência no orçamento
-                </a>
-              </div>
-            )}
+            <div id={panelId} hidden={!isSelected} data-clear-floating-quote>
+              {isSelected && (
+                <>
+                  <button
+                    id={`${panelId}-fechar`}
+                    type="button"
+                    onClick={closeProject}
+                    className="project-case__close"
+                  >
+                    <X aria-hidden="true" /> Fechar projeto
+                  </button>
+                  <ProjectCase project={project} onUseReference={() => onUseReference(project)} />
+                </>
+              )}
+            </div>
           </article>
         );
       })}
