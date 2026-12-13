@@ -33,7 +33,7 @@
 .measurement-guide__board {
   --measure-accent: #ffbe92;
   --measure-rule: #b68162;
-  --diagram-right: clamp(5.8rem, 25%, 7.3rem);
+  --diagram-right: clamp(5.65rem, 25%, 7.3rem);
   min-width: 0;
   border: 1px solid #7d5d4d;
   color: #fff3e7;
@@ -55,74 +55,188 @@
 }
 
 .measurement-guide__diagram {
+  --opening-left: 1.2rem;
+  --opening-top: 1rem;
+  --opening-bottom: 3.75rem;
   position: relative;
-  min-height: 10.25rem;
+  min-height: 11.5rem;
   isolation: isolate;
 }
 
 .measurement-guide__shape {
   position: absolute;
   z-index: -1;
-  inset: 0.66rem var(--diagram-right) 3.75rem 1.05rem;
+  inset: var(--opening-top) var(--diagram-right) var(--opening-bottom) var(--opening-left);
   border: 2px solid var(--measure-accent);
-  background: repeating-linear-gradient(
-    0deg,
-    #392a22 0 15px,
-    #5b413211 15px 17px,
-    #5d473a 17px 18px
-  );
-  box-shadow:
-    inset 0 0 1rem #271912,
-    0 0 0.7rem #ff935434;
+  background-color: #261b17;
 }
 
-.measurement-guide__board[data-part="frame"] .measurement-guide__shape {
-  outline: 3px solid #b8a294;
-  outline-offset: 3px;
-}
-
-.measurement-guide__board[data-part="granite"] .measurement-guide__shape {
-  outline: 5px solid #958478;
-  outline-offset: 1px;
-  box-shadow:
-    0 0 0 1px #302721,
-    inset 0 0 1rem #271912;
+.measurement-guide__shape::after {
+  position: absolute;
+  content: "";
 }
 
 .measurement-guide__board[data-part="grate"] .measurement-guide__shape {
-  background: repeating-linear-gradient(90deg, #3e3936 0 6px, #ae9a8d 7px 8px, #292321 9px 12px);
+  background:
+    linear-gradient(
+      0deg,
+      transparent 11%,
+      #a8a097 12% 15%,
+      transparent 16% 84%,
+      #a8a097 85% 88%,
+      transparent 89%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #22201e 0 7px,
+      #76706a 8px,
+      #f0e3d5 9px 10px,
+      #5e5854 11px 12px
+    );
+}
+
+.measurement-guide__board[data-part="inox-door"] .measurement-guide__shape {
+  background:
+    linear-gradient(120deg, transparent 20%, #f4e9da66 33%, transparent 43%),
+    linear-gradient(115deg, #706560, #2e2724 45%, #93877c);
+  box-shadow: inset 0 0 0 4px #27211e;
+}
+
+.measurement-guide__board[data-part="inox-door"] .measurement-guide__shape::after {
+  inset: 26% 13% 26% auto;
+  width: 0.36rem;
+  border: 1px solid #453a31;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f8e9d9, #8a7a6b);
+  box-shadow: 2px 2px 3px #1b1511;
+}
+
+.measurement-guide__board[data-part="frame"] .measurement-guide__shape {
+  border-radius: 1px;
+  background: repeating-linear-gradient(0deg, #261c18 0 15px, #4e392f 15px 16px);
+  box-shadow:
+    0 0 0 5px #b6aaa0,
+    0 0 0 6px #68594e,
+    inset 0 0 1rem #17110e;
 }
 
 .measurement-guide__board[data-part="back-support"] .measurement-guide__shape {
-  background: repeating-linear-gradient(0deg, #35291f 0 15px, #987460 15px 18px, #c2a08a 18px 19px);
+  background: repeating-linear-gradient(0deg, #533a2e 0 13px, #76584a 13px 14px);
 }
 
-.measurement-guide__board[data-part="drawer"] .measurement-guide__shape {
-  top: 2.6rem;
+.measurement-guide__board[data-part="back-support"] .measurement-guide__shape::after {
+  inset: 0.25rem 0.45rem;
+  background:
+    linear-gradient(90deg, #a19488 0.36rem, transparent 0.36rem calc(100% - 0.36rem), #a19488 0),
+    linear-gradient(
+      #2c211c 14%,
+      #d5c7b7 15% 22%,
+      #786b60 23% 28%,
+      transparent 29% 45%,
+      #d5c7b7 46% 53%,
+      #786b60 54% 59%,
+      transparent 60% 74%,
+      #d5c7b7 75% 82%,
+      #786b60 83% 88%,
+      transparent 89%
+    );
+}
+
+.measurement-guide__board[data-part="granite"] .measurement-guide__shape::after {
+  --stone-edge: 0.66rem;
+  inset: -0.79rem;
+  z-index: -1;
+  border: 1px solid #a09a92;
+  background:
+    radial-gradient(circle at 20% 35%, #b6b4af 0 0.6px, transparent 1px) 0 0 / 6px 7px,
+    radial-gradient(circle at 44% 70%, #35312f 0 1px, transparent 1.4px) 0 0 / 9px 8px,
+    radial-gradient(circle at 70% 38%, #a19b96 0 0.7px, transparent 1.1px) 0 0 / 11px 5px,
+    #5a5550;
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    var(--stone-edge) var(--stone-edge),
+    var(--stone-edge) calc(100% - var(--stone-edge)),
+    calc(100% - var(--stone-edge)) calc(100% - var(--stone-edge)),
+    calc(100% - var(--stone-edge)) var(--stone-edge),
+    var(--stone-edge) var(--stone-edge)
+  );
 }
 
 .measurement-guide__board[data-view="perspective"] .measurement-guide__diagram {
-  min-height: 13rem;
-}
-
-.measurement-guide__board[data-view="perspective"] .measurement-guide__shape {
-  top: 3.2rem;
-}
-
-.measurement-guide__board[data-view="perspective"][data-part="drawer"] .measurement-guide__shape {
-  top: 4.65rem;
+  --opening-top: 3.25rem;
+  min-height: 13.5rem;
 }
 
 .measurement-guide__board[data-view="perspective"] .measurement-guide__shape::before {
   position: absolute;
   content: "";
   inset: auto -2px 100%;
-  height: 1.45rem;
+  height: 1.85rem;
   border: 1px solid var(--measure-rule);
-  border-bottom: 0;
-  transform: skewX(-48deg);
+  transform: skewX(-43deg);
   transform-origin: bottom left;
-  background: repeating-linear-gradient(145deg, #654c3e 0 2px, #4c372c 2px 7px);
+  background: repeating-linear-gradient(145deg, #6f5241 0 2px, #4c372c 2px 7px);
+}
+
+.measurement-guide__board[data-part="oven"] .measurement-guide__shape {
+  background: linear-gradient(125deg, #9c8b80, #4e413a 39%, #827168 70%, #50413a);
+}
+
+.measurement-guide__board[data-part="oven"] .measurement-guide__shape::after {
+  inset: 15% 14% 13%;
+  border: 3px solid #d7c2ad;
+  border-radius: 55% 55% 5% 5% / 80% 80% 6% 6%;
+  background:
+    linear-gradient(0deg, #7e6048 12%, transparent 13%),
+    repeating-linear-gradient(0deg, #2f221c 0 10px, #4d362a 10px 11px);
+  box-shadow: inset 0 0 0.65rem #18110e;
+}
+
+.measurement-guide__board[data-part="wood-storage"] .measurement-guide__shape {
+  background:
+    radial-gradient(
+        circle at 50% 53%,
+        #a7774c 0 12%,
+        #68452f 13% 16%,
+        #bd905e 17% 25%,
+        #6c4630 26% 29%,
+        transparent 30%
+      ) -0.85rem
+      60% / 33.33% 64% repeat-x,
+    radial-gradient(
+        circle at 50% 55%,
+        #ad7e50 0 13%,
+        #6e4931 14% 17%,
+        #c99964 18% 26%,
+        #67422c 27% 30%,
+        transparent 31%
+      )
+      0 123% / 33.33% 71% repeat-x,
+    linear-gradient(0deg, #5a3d2b, #251b16 59%);
+  box-shadow: inset 0 0 0 3px #4c3529;
+}
+
+.measurement-guide__board[data-part="drawer"] .measurement-guide__diagram {
+  --opening-top: 5.25rem;
+}
+
+.measurement-guide__board[data-part="drawer"] .measurement-guide__shape {
+  background: linear-gradient(115deg, #9b8878, #625148 35%, #d0bca9 71%, #8a796b);
+  box-shadow: inset 0 0 0 4px #51443d;
+}
+
+.measurement-guide__board[data-part="drawer"] .measurement-guide__shape::after {
+  inset: 25% 29% auto;
+  height: 0.36rem;
+  border: 1px solid #42352d;
+  border-radius: 2px;
+  background: linear-gradient(#f2dcc7, #887362);
+  box-shadow: 0 3px 4px #2a201b;
 }
 
 .measurement-guide__axis {
@@ -134,29 +248,20 @@
 }
 
 .measurement-guide__axis[data-axis="width"] {
-  inset: auto var(--diagram-right) 0.35rem 1.05rem;
+  inset: auto var(--diagram-right) 0.35rem var(--opening-left);
 }
 
 .measurement-guide__axis[data-axis="height"],
 .measurement-guide__board[data-view="top"] .measurement-guide__axis[data-axis="depth"] {
-  inset: 0.66rem 0.35rem 3.75rem auto;
+  inset: var(--opening-top) 0.35rem var(--opening-bottom) auto;
   width: calc(var(--diagram-right) - 0.6rem);
   grid-template-columns: 0.35rem minmax(0, 1fr);
   align-items: center;
 }
 
-.measurement-guide__board[data-view="perspective"] .measurement-guide__axis[data-axis="height"] {
-  top: 3.2rem;
-}
-
-.measurement-guide__board[data-view="perspective"][data-part="drawer"]
-  .measurement-guide__axis[data-axis="height"] {
-  top: 4.65rem;
-}
-
 .measurement-guide__board[data-view="perspective"] .measurement-guide__axis[data-axis="depth"] {
-  inset: 0.05rem 0.4rem auto auto;
-  grid-template-columns: 1.35rem auto;
+  inset: calc(var(--opening-top) - 3.05rem) 0.35rem auto auto;
+  grid-template-columns: 1rem auto;
   align-items: end;
 }
 
@@ -178,8 +283,8 @@
   .measurement-guide__line {
   width: 0.45rem;
   height: 1.9rem;
-  margin: 0 0 0.25rem 0.45rem;
-  transform: skewX(-40deg);
+  margin-bottom: 0.15rem;
+  transform: skewX(-43deg);
 }
 
 .measurement-guide__axis button {
@@ -230,7 +335,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .measurement-guide__shape,
   .measurement-guide__axis button {
     transition:
       background-color 160ms,

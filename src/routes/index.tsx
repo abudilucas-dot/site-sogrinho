@@ -151,7 +151,7 @@ const measurementGuides: Record<string, MeasurementGuideSpec> = {
     part: "oven",
     view: "perspective",
     instructions:
-      "Meça a largura e a altura do vão do forno. Para a profundidade, meça da frente até o fundo livre.",
+      "Meça a largura e a altura do vão onde o forno vai entrar. Para a profundidade, meça da frente até o fundo livre.",
   },
   "wood-storage": {
     part: "wood-storage",
