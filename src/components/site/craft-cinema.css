@@ -377,19 +377,26 @@
 }
 
 .forge-contact {
-  isolation: isolate;
-  background:
-    repeating-linear-gradient(132deg, #7a2e1b1e 0 1px, transparent 1px 3rem),
-    linear-gradient(131deg, #fab082, #ec7b52 58%, #ce583b);
+  color: #fff1e5;
+  background: radial-gradient(ellipse at 0% 70%, #702f20, transparent 67%), #231612;
 }
 
-.forge-contact .craft-intro {
-  color: #472117;
+.forge-contact::before {
+  inset: 0 max(1.075rem, calc((100% - 80rem) / 2)) auto;
+  height: 2px;
+  background: linear-gradient(90deg, #df8159, #d1906e33, transparent);
+  clip-path: none;
+}
+
+.forge-contact :is(.craft-kicker, .craft-intro) {
+  color: #fbd7c2;
 }
 
 .forge-contact .quote-form {
-  border: 1px solid #71341f;
-  box-shadow: 0.55rem 0.55rem #7c3728;
+  color: var(--ink);
+  background: #fff5e9;
+  border-color: #be8669;
+  box-shadow: 0.55rem 0.55rem #a44e35;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -573,6 +580,10 @@
 
   .forge-faq__questions details[open] p {
     animation: panel-arrival 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .forge-contact .quote-form .craft-button {
+    border-bottom-color: #ff9b68;
   }
 
   .craft-site[data-motion] .forge-contact .quote-form:not(:focus-within)::after {
