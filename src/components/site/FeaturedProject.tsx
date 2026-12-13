@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { ArrowDown, ArrowUpRight, Play } from "lucide-react";
 import { MotionHeading } from "./MotionHeading";
@@ -46,6 +46,9 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
 
     const player = playerRef.current;
     if (!player) return;
+    if (window.matchMedia("(max-width: 48rem)").matches) {
+      player.parentElement?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
     void player.play().catch((error: DOMException) => {
       if (playerRef.current !== player || error.name === "AbortError") return;
       // The native play button remains available if automatic playback is blocked.
@@ -98,12 +101,22 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
           </div>
 
           <div className="featured-project__stage" data-craft>
-            <div id="vistas-do-projeto" className="featured-project__views" data-view={active}>
+            <div
+              id="vistas-do-projeto"
+              className="featured-project__views"
+              data-view={active}
+              data-video={showVideo ? "" : undefined}
+              style={
+                showVideo
+                  ? ({ "--video-ratio": view.width / view.height } as CSSProperties)
+                  : undefined
+              }
+            >
               {project.views.map(({ label, image, alt, width, height }, index) => (
                 <img
                   key={label}
                   className="featured-project__photo"
-                  data-visible={index === active}
+                  data-visible={index === active && !showVideo}
                   aria-hidden={index !== active || showVideo}
                   src={image}
                   alt={alt}

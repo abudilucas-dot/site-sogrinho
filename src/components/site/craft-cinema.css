@@ -507,15 +507,14 @@
       rotate(calc(-4deg - var(--assembly-gap) * 8deg));
   }
 
-  .craft-site[data-motion] .featured-project__views {
+  .craft-site[data-motion] .featured-project__views:not([data-video]) {
     clip-path: inset(
       calc(var(--assembly-gap) * 12%) calc(var(--assembly-gap) * 17%) calc(var(--assembly-gap) * 8%)
         calc(var(--assembly-gap) * 17%)
     );
   }
 
-  .featured-project__views
-    :is(.featured-project__photo[data-visible="true"], .featured-project__video) {
+  .featured-project__views .featured-project__photo[data-visible="true"] {
     animation: installation-arrival 530ms cubic-bezier(0.18, 1, 0.32, 1) both;
   }
 

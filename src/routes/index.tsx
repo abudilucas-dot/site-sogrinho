@@ -231,6 +231,8 @@ const projects: Project[] = [
     video: {
       src: videoChurrasqueira,
       poster: posterChurrasqueira,
+      width: 360,
+      height: 646,
       description:
         "Registro em vídeo dos apoios e do espaço interno de uma churrasqueira instalada.",
     },
@@ -250,6 +252,8 @@ const projects: Project[] = [
     video: {
       src: videoGrelhaEspetos,
       poster: grelhaEspetosThumbnail,
+      width: 576,
+      height: 576,
       description: "O vídeo amplia a foto da instalação para mostrar as perfurações e os apoios.",
     },
   },
@@ -268,6 +272,8 @@ const projects: Project[] = [
     video: {
       src: videoDetalhePorta,
       poster: posterDetalhe,
+      width: 360,
+      height: 646,
       description: "Veja o contorno espelhado e os detalhes das duas portas instaladas na varanda.",
     },
   },
@@ -286,6 +292,8 @@ const projects: Project[] = [
     video: {
       src: videoGrelha,
       poster: posterGrelha,
+      width: 360,
+      height: 646,
       description: "Veja a grelha e os apoios internos pelo lado da abertura.",
     },
   },

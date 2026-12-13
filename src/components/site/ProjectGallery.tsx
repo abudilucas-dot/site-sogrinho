@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { Maximize2, Play, X } from "lucide-react";
 
@@ -13,7 +13,7 @@ export type Project = {
   height: number;
   detail: string;
   piece: string;
-  video?: { src: string; poster: string; description: string };
+  video?: { src: string; poster: string; description: string; width: number; height: number };
 };
 
 function transitionProject(update: () => void) {
@@ -38,6 +38,7 @@ function ProjectCase({
   const [showVideo, setShowVideo] = useState(false);
   const [mediaFailed, setMediaFailed] = useState(false);
   const player = useRef<HTMLVideoElement>(null);
+  const video = showVideo && !mediaFailed ? project.video : undefined;
 
   function playVideo() {
     flushSync(() => {
@@ -48,7 +49,7 @@ function ProjectCase({
     if (window.matchMedia("(max-width: 48rem)").matches) {
       video
         ?.closest(".project-case__media")
-        ?.scrollIntoView({ block: "nearest", behavior: "instant" });
+        ?.scrollIntoView({ block: "start", behavior: "instant" });
     }
     void video?.play().catch((error: DOMException) => {
       if (
@@ -63,13 +64,24 @@ function ProjectCase({
 
   return (
     <div className="project-case__layout">
-      <div className="project-case__media" style={{ viewTransitionName: `photo-${project.id}` }}>
-        {showVideo && project.video && !mediaFailed ? (
+      <div
+        className="project-case__media"
+        data-video={video ? "" : undefined}
+        style={
+          {
+            viewTransitionName: `photo-${project.id}`,
+            "--video-ratio": video && video.width / video.height,
+          } as CSSProperties
+        }
+      >
+        {video ? (
           <video
             ref={player}
             aria-label={`Vídeo de ${project.title}`}
-            src={project.video.src}
-            poster={project.video.poster}
+            src={video.src}
+            poster={video.poster}
+            width={video.width}
+            height={video.height}
             controls
             muted
             playsInline

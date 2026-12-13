@@ -212,7 +212,7 @@
     transform-origin: left center;
   }
 
-  .craft-site[data-motion] .featured-project__views {
+  .craft-site[data-motion] .featured-project__views:not([data-video]) {
     clip-path: inset(
       calc(var(--assembly-gap) * 5%) calc(var(--assembly-gap) * 13%) calc(var(--assembly-gap) * 5%)
         calc(var(--assembly-gap) * 13%)
