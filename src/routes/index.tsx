@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import {
   Camera,
@@ -9,6 +9,7 @@ import {
   Hammer,
   MapPin,
   MessageCircle,
+  Paperclip,
   Phone,
   Plus,
   Ruler,
@@ -59,6 +60,7 @@ import "../components/site/project-journey.css";
 const COMPANY_NAME = "Churrasgril";
 const SITE_URL = "https://churrasgril.vercel.app/";
 const PRIMARY_WHATSAPP = "5544998899776";
+const PRIMARY_WHATSAPP_LABEL = "+55 (44) 99889-9776";
 const SECONDARY_WHATSAPP = "5544997013253";
 const WHATSAPP_MESSAGE =
   "Olá! Vi o site e gostaria de solicitar um orçamento para um serviço em inox para minha churrasqueira.";
@@ -180,7 +182,7 @@ const featuredProject = {
       label: "Vista geral",
       title: "Dois vãos, o mesmo acabamento",
       description:
-        "A churrasqueira fica na parte superior, e a porta inferior fecha o nicho. Nesta vista dá para comparar o contorno espelhado dos dois vãos.",
+        "A churrasqueira fica na parte superior, e a porta inferior fecha o nicho. Nesta vista, dá para comparar o contorno espelhado dos dois vãos.",
       image: conjuntoPortasImage,
       alt: "Churrasqueira aberta na parte superior e porta espelhada do nicho inferior fechada",
       width: 720,
@@ -245,7 +247,7 @@ const projects: Project[] = [
     video: {
       src: videoGrelhaEspetos,
       poster: grelhaEspetosThumbnail,
-      description: "O vídeo aproxima a foto da instalação para mostrar as perfurações e os apoios.",
+      description: "O vídeo amplia a foto da instalação para mostrar as perfurações e os apoios.",
     },
   },
   {
@@ -326,6 +328,19 @@ const partExamples: Partial<Record<string, PartExample>> = {
 
 const photoQuoteMessage =
   "Posso enviar uma foto da churrasqueira na conversa para ajudar na avaliação.";
+const photoTypes = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+  heic: "image/heic",
+  heif: "image/heif",
+} as const;
+const acceptedPhotos = [
+  ...Object.keys(photoTypes).map((extension) => `.${extension}`),
+  ...new Set(Object.values(photoTypes)),
+].join(",");
+const photoSizeLimit = 16 * 1024 * 1024;
 type QuoteMode = "measure" | "photo";
 type QuoteReference = { title: string; thumbnail: string };
 
@@ -377,7 +392,7 @@ const steps = [
 const questions = [
   [
     "Como solicito um orçamento?",
-    "Envie fotos, medidas e uma breve explicação do que você precisa pelo WhatsApp. Assim conseguimos avaliar melhor o projeto.",
+    "Escolha a peça no formulário de orçamento. Você pode informar as medidas ou selecionar uma foto da churrasqueira antes de continuar pelo WhatsApp.",
   ],
   [
     "As peças são feitas sob medida?",
@@ -415,25 +430,91 @@ function QuoteForm({
   const cityRef = useRef<HTMLInputElement>(null);
   const detailsRef = useRef<HTMLTextAreaElement>(null);
   const messageRef = useRef<HTMLInputElement>(null);
+  const photoRef = useRef<HTMLInputElement>(null);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [photoError, setPhotoError] = useState("");
+  const [shareError, setShareError] = useState("");
+  const [sharing, setSharing] = useState(false);
   const selected = services.find((item) => item.title === service);
   const guide = selected && measurementGuides[selected.part];
+  const photoSelected = mode === "photo" && photo !== null;
+  const canSharePhoto =
+    photoSelected &&
+    typeof navigator.share === "function" &&
+    navigator.canShare?.({ files: [photo] });
 
-  function prepareQuote() {
+  function selectPhoto(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    const extension = file?.name.split(".").pop()?.toLowerCase();
+    const type =
+      extension && Object.prototype.hasOwnProperty.call(photoTypes, extension)
+        ? photoTypes[extension as keyof typeof photoTypes]
+        : undefined;
+    setShareError("");
+    if (!file) {
+      setPhoto(null);
+      setPhotoError("");
+      return;
+    }
+    if (!type || (file.type && !Object.values(photoTypes).includes(file.type as typeof type))) {
+      input.value = "";
+      setPhoto(null);
+      setPhotoError("Escolha uma foto em JPG, PNG, WebP, HEIC ou HEIF.");
+      return;
+    }
+    if (file.size === 0 || file.size > photoSizeLimit) {
+      input.value = "";
+      setPhoto(null);
+      setPhotoError("Escolha uma foto com até 16 MB que abra no seu dispositivo.");
+      return;
+    }
+    setPhotoError("");
+    setPhoto(
+      file.type ? file : new File([file], file.name, { type, lastModified: file.lastModified }),
+    );
+  }
+
+  async function prepareQuote(event: FormEvent<HTMLFormElement>) {
     const field = messageRef.current;
     if (!field) return;
 
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    const sharePhoto = submitter?.getAttribute("value") === "share-photo" && canSharePhoto;
     const city = cityRef.current?.value.trim();
     const details = detailsRef.current?.value.trim();
-    field.value = [
+    const message = [
       WHATSAPP_MESSAGE,
       service && `Peça: ${service}`,
       reference && `Projeto de referência: ${reference.title}`,
       city && `Cidade: ${city}`,
-      mode === "photo" ? photoQuoteMessage : guide && formatMeasurements(guide, draft),
+      mode === "photo"
+        ? sharePhoto
+          ? "Segue uma foto da churrasqueira para ajudar na avaliação."
+          : photoQuoteMessage
+        : guide && formatMeasurements(guide, draft),
       details && `${guide || mode === "photo" ? "Detalhes" : "Medidas e detalhes"}: ${details}`,
     ]
       .filter(Boolean)
       .join("\n");
+    if (!sharePhoto || !photo) {
+      field.value = message;
+      return;
+    }
+
+    event.preventDefault();
+    setShareError("");
+    setSharing(true);
+    try {
+      await navigator.share({ files: [photo], text: message });
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "AbortError")) {
+        setShareError(
+          "Não foi possível compartilhar a foto. Abra a conversa com a mensagem e anexe a foto no WhatsApp.",
+        );
+      }
+    } finally {
+      setSharing(false);
+    }
   }
 
   return (
@@ -508,11 +589,46 @@ function QuoteForm({
       {mode === "measure" && guide && (
         <MeasurementGuide key={service} guide={guide} draft={draft} onChange={onDraft} />
       )}
-      {mode === "photo" && (
-        <p className="quote-form__photo-note">
-          Anexe uma foto de frente da sua churrasqueira quando a conversa abrir no WhatsApp.
+      <div className="quote-form__photo" hidden={mode !== "photo"}>
+        <label>
+          <span>
+            Foto da churrasqueira <small>(opcional)</small>
+          </span>
+          <input
+            ref={photoRef}
+            type="file"
+            accept={acceptedPhotos}
+            aria-describedby={
+              photoError
+                ? "foto-orcamento-instrucoes foto-orcamento-erro"
+                : "foto-orcamento-instrucoes"
+            }
+            aria-invalid={photoError ? true : undefined}
+            onChange={(event) => selectPhoto(event.currentTarget)}
+          />
+        </label>
+        <p id="foto-orcamento-instrucoes" className="quote-form__hint">
+          Selecione uma foto de frente com até 16 MB.
         </p>
-      )}
+        {photoSelected && (
+          <button
+            className="quote-form__photo-remove"
+            type="button"
+            onClick={() => {
+              const input = photoRef.current;
+              if (!input) return;
+              input.value = "";
+              selectPhoto(input);
+              input.focus();
+            }}
+          >
+            Remover foto
+          </button>
+        )}
+        <div id="foto-orcamento-erro" role="status" className="quote-form__error">
+          {photoError}
+        </div>
+      </div>
       <label>
         <span>
           Cidade <small>(opcional)</small>
@@ -539,10 +655,38 @@ function QuoteForm({
           maxLength={600}
         />
       </label>
-      <button className="craft-button craft-button--ink" type="submit">
-        <MessageCircle aria-hidden="true" /> Continuar no WhatsApp
+      {canSharePhoto && (
+        <>
+          <button
+            className="craft-button craft-button--ink"
+            type="submit"
+            value="share-photo"
+            disabled={sharing}
+          >
+            <Paperclip aria-hidden="true" /> Compartilhar foto e orçamento
+          </button>
+          <p className="quote-form__hint">
+            Escolha o WhatsApp e selecione a conversa da Churrasgril ({PRIMARY_WHATSAPP_LABEL}).
+          </p>
+          <div role="status" className="quote-form__error">
+            {shareError}
+          </div>
+        </>
+      )}
+      <button
+        className={canSharePhoto ? "quote-form__direct" : "craft-button craft-button--ink"}
+        type="submit"
+      >
+        <MessageCircle aria-hidden="true" />
+        {canSharePhoto ? "Abrir conversa com a mensagem" : "Continuar no WhatsApp"}
       </button>
-      <p className="quote-form__hint">A mensagem abre pronta para você revisar e enviar.</p>
+      <p className="quote-form__hint">
+        {canSharePhoto
+          ? "Se preferir abrir a conversa direto com a mensagem, anexe a foto pelo WhatsApp."
+          : mode === "photo"
+            ? "A mensagem abre pronta no WhatsApp. Você pode anexar a foto na conversa."
+            : "A mensagem abre pronta para você revisar e enviar."}
+      </p>
     </form>
   );
 }
@@ -658,8 +802,8 @@ export function ChurrasgrilPage() {
                 </h2>
               </div>
               <p>
-                Toque numa peça para ver onde ela encaixa. Quando houver uma foto, compare o desenho
-                com a instalação.
+                Toque numa peça para ver onde ela se encaixa. Quando houver uma foto, compare o
+                desenho com a instalação.
               </p>
             </div>
             <CatalogExplorer
@@ -686,8 +830,8 @@ export function ChurrasgrilPage() {
                 </h2>
               </div>
               <p>
-                Veja como cada peça ficou instalada. Abra um projeto para comparar a foto, ver os
-                detalhes e usar a instalação como referência.
+                Veja como cada peça ficou instalada. Abra um projeto para ver fotos e detalhes ou
+                usar a instalação como referência.
               </p>
             </div>
             <div
@@ -732,7 +876,7 @@ export function ChurrasgrilPage() {
               <h2>Do vão ao encaixe.</h2>
               <p>
                 Cada churrasqueira começa com um espaço diferente. A foto e as medidas ajudam a
-                definir onde a peça vai encaixar.
+                definir onde a peça vai se encaixar.
               </p>
               <ol className="forge-installation__steps">
                 {steps.map(([title, description], index) => (
@@ -792,14 +936,14 @@ export function ChurrasgrilPage() {
                 <br />a sua peça?
               </h2>
               <p className="craft-intro">
-                Conte o que você precisa e continue pelo WhatsApp. Você pode anexar as fotos da sua
-                churrasqueira na conversa.
+                Conte o que você precisa. Informe as medidas ou escolha uma foto da churrasqueira
+                para continuar pelo WhatsApp.
               </p>
               <ul className="forge-contact__links">
                 <li>
                   <MessageCircle aria-hidden="true" />
                   <a href={whatsappUrl} target="_blank" rel="noreferrer">
-                    +55 (44) 99889-9776
+                    {PRIMARY_WHATSAPP_LABEL}
                   </a>
                 </li>
                 <li>

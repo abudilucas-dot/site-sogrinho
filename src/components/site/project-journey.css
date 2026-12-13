@@ -360,12 +360,58 @@
   margin: 0;
 }
 
-.quote-form__photo-note {
-  padding: 0.75rem;
-  border-left: 2px solid var(--oxide);
-  background: #e9ddd1;
+.quote-form__photo {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.quote-form__photo[hidden],
+.quote-form__error:empty {
+  display: none;
+}
+
+.quote-form input[type="file"] {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.28rem;
+}
+
+.quote-form input::file-selector-button {
+  min-height: 2.75rem;
+  margin-inline-end: 0.5rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #ad9c8e;
+  background: #eadfd3;
   color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.quote-form__photo-remove,
+.quote-form__direct {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  color: var(--oxide);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
   font-size: 0.87rem;
+  font-weight: 800;
+}
+
+.quote-form__direct svg {
+  width: 1rem;
+  flex: none;
+}
+
+.quote-form__error {
+  color: var(--oxide);
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .forge-footer__contact {
