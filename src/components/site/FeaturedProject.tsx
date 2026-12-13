@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ArrowDown, ArrowUpRight, Play } from "lucide-react";
+import { MotionHeading } from "./MotionHeading";
 import "./featured-project.css";
 
 type ProjectView = {
@@ -62,18 +63,23 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
     >
       <div className="craft-shell" data-clear-floating-quote>
         <div className="featured-project__intro">
-          <div>
+          <div className="scene-intro">
             <p className="craft-kicker">Projeto em destaque</p>
-            <h2 id="destaque-titulo">Veja por dentro.</h2>
+            <MotionHeading id="destaque-titulo" lines={["Veja por dentro."]} />
           </div>
-          <div>
+          <div className="scene-copy" data-craft>
             <h3>{project.title}</h3>
             <p>{project.summary}</p>
           </div>
         </div>
 
         <div className="featured-project__panel" data-craft>
-          <div className="featured-project__controls" role="group" aria-label="Vistas do projeto">
+          <div
+            className="featured-project__controls"
+            role="group"
+            aria-label="Vistas do projeto"
+            data-craft
+          >
             {project.views.map((entry, index) => (
               <button
                 key={entry.label}
@@ -91,7 +97,7 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
             ))}
           </div>
 
-          <div className="featured-project__stage">
+          <div className="featured-project__stage" data-craft>
             <div id="vistas-do-projeto" className="featured-project__views" data-view={active}>
               {project.views.map(({ label, image, alt, width, height }, index) => (
                 <img
@@ -127,7 +133,7 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
             </div>
           </div>
 
-          <div className="featured-project__context">
+          <div className="featured-project__context" data-craft>
             <ul id="descricoes-do-projeto" className="featured-project__chapters">
               {project.views.map(({ label, title, description }, index) => (
                 <li key={label} data-current={active === index}>

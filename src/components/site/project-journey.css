@@ -477,10 +477,6 @@
   .craft-site[data-motion] .forge-installation__photo img {
     clip-path: inset(0 calc(var(--assembly-gap) * 14%) 0 0);
   }
-
-  .craft-site[data-motion] .forge-installation__steps li {
-    translate: 0 calc(var(--assembly-gap) * 0.6rem);
-  }
 }
 
 @media (min-width: 64rem) {

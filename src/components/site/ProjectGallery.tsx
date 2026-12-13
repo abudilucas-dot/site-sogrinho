@@ -16,6 +16,18 @@ export type Project = {
   video?: { src: string; poster: string; description: string };
 };
 
+function transitionProject(update: () => void) {
+  if (
+    !document.startViewTransition ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    update();
+    return;
+  }
+
+  document.startViewTransition(update);
+}
+
 function ProjectCase({
   project,
   onUseReference,
@@ -51,7 +63,7 @@ function ProjectCase({
 
   return (
     <div className="project-case__layout">
-      <div className="project-case__media">
+      <div className="project-case__media" style={{ viewTransitionName: `photo-${project.id}` }}>
         {showVideo && project.video && !mediaFailed ? (
           <video
             ref={player}
@@ -158,9 +170,11 @@ export function ProjectGallery({
         const triggerId = `${project.id}-abrir`;
 
         function closeProject() {
-          flushSync(onClose);
-          const trigger = document.getElementById(triggerId);
-          trigger?.focus({ preventScroll: true });
+          transitionProject(() => {
+            flushSync(onClose);
+            const trigger = document.getElementById(triggerId);
+            trigger?.focus({ preventScroll: true });
+          });
         }
 
         return (
@@ -180,8 +194,10 @@ export function ProjectGallery({
               type="button"
               hidden={isSelected}
               onClick={() => {
-                flushSync(() => onSelect(project));
-                document.getElementById(`${panelId}-fechar`)?.focus({ preventScroll: true });
+                transitionProject(() => {
+                  flushSync(() => onSelect(project));
+                  document.getElementById(`${panelId}-fechar`)?.focus({ preventScroll: true });
+                });
               }}
               className="group relative w-full overflow-hidden text-left"
               aria-expanded={isSelected}
@@ -199,6 +215,7 @@ export function ProjectGallery({
                     height={project.height}
                     decoding="async"
                     loading="lazy"
+                    style={{ viewTransitionName: `photo-${project.id}` }}
                     className="aspect-[6/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.035] lg:aspect-[5/6]"
                   />
                   <span className="absolute inset-0 bg-image-overlay" />

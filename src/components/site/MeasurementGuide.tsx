@@ -51,7 +51,9 @@ export function MeasurementGuide({
                   onClick={() => document.getElementById(`${id}-${axis}`)?.focus()}
                 >
                   <span>{labels[axis]}</span>
-                  <strong>{measure || "— cm"}</strong>
+                  <strong key={measure} data-measured={Boolean(measure)}>
+                    {measure || "— cm"}
+                  </strong>
                 </button>
               </div>
             );

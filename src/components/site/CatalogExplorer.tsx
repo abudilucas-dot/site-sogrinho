@@ -180,8 +180,10 @@ export function CatalogExplorer({
 
         <div className="part-explorer__copy">
           <div aria-live="polite" id="part-explorer-texto">
-            <h3>{current.title}</h3>
-            <p>{current.description}</p>
+            <div className="part-explorer__description" key={current.part}>
+              <h3>{current.title}</h3>
+              <p>{current.description}</p>
+            </div>
           </div>
           <div className="part-explorer__actions">
             <a

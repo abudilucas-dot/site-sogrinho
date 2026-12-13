@@ -45,6 +45,7 @@ import { CatalogExplorer, type PartExample } from "../components/site/CatalogExp
 import { FeaturedProject } from "../components/site/FeaturedProject";
 import { FloatingQuote } from "../components/site/FloatingQuote";
 import { MeasurementGuide } from "../components/site/MeasurementGuide";
+import { MotionHeading } from "../components/site/MotionHeading";
 import {
   formatMeasurements,
   type MeasurementDraft,
@@ -56,6 +57,7 @@ import { ProjectGallery, type Project } from "../components/site/ProjectGallery"
 import { useCraftScroll } from "../components/site/useCraftScroll";
 import "../components/site/craft.css";
 import "../components/site/project-journey.css";
+import "../components/site/craft-motion.css";
 
 const COMPANY_NAME = "Churrasgril";
 const SITE_URL = "https://churrasgril.vercel.app/";
@@ -523,6 +525,7 @@ function QuoteForm({
       tabIndex={-1}
       aria-labelledby="titulo-orcamento"
       className="quote-form"
+      data-craft
       data-clear-floating-quote
       onSubmit={prepareQuote}
       action={primaryContact}
@@ -738,9 +741,7 @@ export function ChurrasgrilPage() {
               <p className="craft-kicker">
                 <MapPin aria-hidden="true" /> Maringá e região
               </p>
-              <h1>
-                Inox que <em>encaixa.</em>
-              </h1>
+              <MotionHeading as="h1" lines={["Inox que", <em>encaixa.</em>]} />
               <p>Portas, grelhas e molduras sob medida para a sua churrasqueira.</p>
               <div className="forge-hero__actions">
                 <a className="craft-button" href="#contato">
@@ -760,12 +761,23 @@ export function ChurrasgrilPage() {
                   height={1280}
                   fetchPriority="high"
                 />
+                <img
+                  className="forge-hero__revealed"
+                  src={conjuntoPortasImage}
+                  alt=""
+                  width={720}
+                  height={1280}
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
+                />
+                <div className="forge-hero__shutters" aria-hidden="true" />
               </div>
               <div className="forge-hero__detail">
                 <img
                   src={portaSuperiorThumbnail}
                   srcSet={`${portaSuperiorThumbnail} 700w, ${portaSuperiorImage} 1280w`}
-                  sizes="(max-width: 42rem) 70vw, (max-width: 83rem) 36vw, 30rem"
+                  sizes="(max-width: 42rem) 37vw, (max-width: 83rem) 25vw, 19rem"
                   alt="Detalhe da porta superior e do reflexo no inox espelhado"
                   width={1280}
                   height={720}
@@ -778,6 +790,7 @@ export function ChurrasgrilPage() {
               </figcaption>
             </figure>
           </div>
+          <div className="forge-hero__threshold" aria-hidden="true" />
         </section>
 
         <FeaturedProject
@@ -793,15 +806,11 @@ export function ChurrasgrilPage() {
         <section id="servicos" tabIndex={-1} className="forge-workbench craft-paper" data-craft>
           <div className="craft-shell">
             <div className="craft-section-head">
-              <div>
+              <div className="scene-intro">
                 <p className="craft-kicker">Peças e acessórios</p>
-                <h2>
-                  Do seu jeito.
-                  <br />
-                  Na sua medida.
-                </h2>
+                <MotionHeading lines={["Do seu jeito.", "Na sua medida."]} />
               </div>
-              <p>
+              <p className="scene-copy" data-craft>
                 Toque numa peça para ver onde ela se encaixa. Quando houver uma foto, compare o
                 desenho com a instalação.
               </p>
@@ -821,15 +830,11 @@ export function ChurrasgrilPage() {
         <section id="projetos" tabIndex={-1} className="forge-gallery craft-dark" data-craft>
           <div className="craft-shell">
             <div className="craft-section-head">
-              <div>
+              <div className="scene-intro">
                 <p className="craft-kicker">Projetos realizados</p>
-                <h2>
-                  O inox no
-                  <br />
-                  seu lugar.
-                </h2>
+                <MotionHeading lines={["O inox no", "seu lugar."]} />
               </div>
-              <p>
+              <p className="scene-copy" data-craft>
                 Veja como cada peça ficou instalada. Abra um projeto para ver fotos e detalhes ou
                 usar a instalação como referência.
               </p>
@@ -837,6 +842,7 @@ export function ChurrasgrilPage() {
             <div
               id="videos"
               className="forge-gallery__filters"
+              data-craft
               role="group"
               aria-label="Filtrar projetos"
             >
@@ -871,10 +877,10 @@ export function ChurrasgrilPage() {
           data-craft
         >
           <div className="craft-shell forge-installation__layout">
-            <div className="forge-installation__lead">
+            <div className="forge-installation__lead scene-intro">
               <p className="craft-kicker">Como a Churrasgril trabalha</p>
-              <h2>Do vão ao encaixe.</h2>
-              <p>
+              <MotionHeading lines={["Do vão ao encaixe."]} />
+              <p className="scene-copy" data-craft>
                 Cada churrasqueira começa com um espaço diferente. A foto e as medidas ajudam a
                 definir onde a peça vai se encaixar.
               </p>
@@ -909,9 +915,9 @@ export function ChurrasgrilPage() {
 
         <section className="forge-faq craft-paper" data-craft>
           <div className="craft-shell forge-faq__layout">
-            <div>
+            <div className="scene-intro">
               <p className="craft-kicker">Perguntas frequentes</p>
-              <h2>Antes de pedir.</h2>
+              <MotionHeading lines={["Antes de pedir."]} />
             </div>
             <div className="forge-faq__questions">
               {questions.map(([question, answer]) => (
@@ -929,17 +935,14 @@ export function ChurrasgrilPage() {
 
         <section id="contato" tabIndex={-1} className="forge-contact" data-craft>
           <div className="craft-shell forge-contact__layout">
-            <div>
+            <div className="scene-intro">
               <p className="craft-kicker">Orçamento sob medida</p>
-              <h2>
-                Vamos fazer
-                <br />a sua peça?
-              </h2>
-              <p className="craft-intro">
+              <MotionHeading lines={["Vamos fazer", "a sua peça?"]} />
+              <p className="craft-intro scene-copy" data-craft>
                 Conte o que você precisa. Informe as medidas ou escolha uma foto da churrasqueira
                 para continuar pelo WhatsApp.
               </p>
-              <ul className="forge-contact__links">
+              <ul className="forge-contact__links scene-copy" data-craft>
                 <li>
                   <MessageCircle aria-hidden="true" />
                   <a href={whatsappUrl} target="_blank" rel="noreferrer">

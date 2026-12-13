@@ -189,10 +189,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .craft-site[data-motion] .featured-project__stage {
-    translate: 0 calc(var(--assembly-gap) * 0.75rem);
-  }
-
   .featured-project__photo[data-visible="true"] {
     animation: featured-photo-enter 320ms ease-out both;
   }
