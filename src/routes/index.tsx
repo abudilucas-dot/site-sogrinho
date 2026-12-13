@@ -58,6 +58,7 @@ import { useCraftScroll } from "../components/site/useCraftScroll";
 import "../components/site/craft.css";
 import "../components/site/project-journey.css";
 import "../components/site/craft-motion.css";
+import "../components/site/craft-cinema.css";
 
 const COMPANY_NAME = "Churrasgril";
 const SITE_URL = "https://churrasgril.vercel.app/";
@@ -753,40 +754,53 @@ export function ChurrasgrilPage() {
               </div>
             </div>
             <figure className="forge-hero__photo" data-clear-floating-quote>
-              <div className="forge-hero__frame">
-                <img
-                  src={portaDuplaImage}
-                  alt="Porta da churrasqueira fechada e nicho inferior aberto em uma varanda"
-                  width={720}
-                  height={1280}
-                  fetchPriority="high"
-                />
-                <img
-                  className="forge-hero__revealed"
-                  src={conjuntoPortasImage}
-                  alt=""
-                  width={720}
-                  height={1280}
-                  loading="lazy"
-                  decoding="async"
-                  fetchPriority="low"
-                />
-                <div className="forge-hero__shutters" aria-hidden="true" />
-              </div>
-              <div className="forge-hero__detail">
-                <img
-                  src={portaSuperiorThumbnail}
-                  srcSet={`${portaSuperiorThumbnail} 700w, ${portaSuperiorImage} 1280w`}
-                  sizes="(max-width: 42rem) 37vw, (max-width: 83rem) 25vw, 19rem"
-                  alt="Detalhe da porta superior e do reflexo no inox espelhado"
-                  width={1280}
-                  height={720}
-                  decoding="async"
-                />
+              <div className="forge-hero__stage">
+                <div className="forge-hero__axes" aria-hidden="true" />
+                <div className="forge-hero__frame">
+                  <img
+                    src={portaDuplaImage}
+                    alt="Porta da churrasqueira fechada e nicho inferior aberto em uma varanda"
+                    width={720}
+                    height={1280}
+                    fetchPriority="high"
+                  />
+                  <img
+                    className="forge-hero__revealed"
+                    src={conjuntoPortasImage}
+                    alt=""
+                    width={720}
+                    height={1280}
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
+                  />
+                  <div className="forge-hero__shutters" aria-hidden="true" />
+                </div>
+                <div className="forge-hero__detail">
+                  <img
+                    src={portaSuperiorThumbnail}
+                    srcSet={`${portaSuperiorThumbnail} 700w, ${portaSuperiorImage} 1280w`}
+                    sizes="(max-width: 48rem) 32vw, 17vw"
+                    alt="Detalhe da porta superior e do reflexo no inox espelhado"
+                    width={1280}
+                    height={720}
+                    decoding="async"
+                  />
+                </div>
+                <div className="forge-hero__sample">
+                  <img
+                    src={grelhaEspetosThumbnail}
+                    alt="Conjunto de espetos e grelha em aço inox"
+                    width={700}
+                    height={700}
+                    decoding="async"
+                    loading="lazy"
+                  />
+                </div>
               </div>
               <figcaption>
-                <span>Portas espelhadas</span>
-                <span>Instalação em varanda</span>
+                <span>Portas espelhadas e grelhas em inox</span>
+                <span>Projetos realizados</span>
               </figcaption>
             </figure>
           </div>
@@ -805,7 +819,7 @@ export function ChurrasgrilPage() {
 
         <section id="servicos" tabIndex={-1} className="forge-workbench craft-paper" data-craft>
           <div className="craft-shell">
-            <div className="craft-section-head">
+            <div className="craft-section-head" data-craft>
               <div className="scene-intro">
                 <p className="craft-kicker">Peças e acessórios</p>
                 <MotionHeading lines={["Do seu jeito.", "Na sua medida."]} />
@@ -829,7 +843,7 @@ export function ChurrasgrilPage() {
 
         <section id="projetos" tabIndex={-1} className="forge-gallery craft-dark" data-craft>
           <div className="craft-shell">
-            <div className="craft-section-head">
+            <div className="craft-section-head" data-craft>
               <div className="scene-intro">
                 <p className="craft-kicker">Projetos realizados</p>
                 <MotionHeading lines={["O inox no", "seu lugar."]} />

@@ -100,7 +100,7 @@ export function CatalogExplorer({
             </button>
           )}
         </div>
-        <div className="part-explorer__visual">
+        <div className="part-explorer__visual" data-craft>
           {showingMeasure ? (
             <div className="part-explorer__measure" key={current.part}>
               <MeasurementGuide
