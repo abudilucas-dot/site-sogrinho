@@ -368,8 +368,11 @@ export const Route = createFileRoute("/")({
 const categories: ProjectCategory[] = ["Todos", "Portas em inox", "Churrasqueiras", "Grelhas"];
 const steps = [
   ["Mostre o espaço", "Envie uma foto de frente e, se souber, as medidas internas do vão."],
-  ["Defina o que precisa", "A gente confere a peça e o encaixe com você e informa o valor."],
-  ["Aprove o orçamento", "Com a aprovação, fabricamos a peça para as medidas do seu projeto."],
+  ["Defina o que precisa", "Conferimos a peça e o encaixe com você e informamos o valor."],
+  [
+    "Aprove o orçamento",
+    "Com a aprovação, fabricamos a peça para as medidas do seu projeto. O prazo de entrega é de 1 a 2 dias após o pedido.",
+  ],
 ];
 const questions = [
   [
