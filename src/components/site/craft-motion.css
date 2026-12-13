@@ -64,19 +64,16 @@
   display: none;
 }
 
+.craft-site .motion-heading {
+  line-height: 1;
+}
+
 .motion-heading__line {
   display: block;
-  overflow: clip;
-  padding-block: 0.11em;
-  margin-block: -0.075em;
 }
 
 .motion-heading__line > span {
   display: block;
-}
-
-.motion-heading__line + .motion-heading__line {
-  margin-top: 0.01em;
 }
 
 :is(.forge-workbench, .forge-gallery, .forge-installation, .forge-faq, .forge-contact) {
@@ -182,11 +179,11 @@
   }
 
   .craft-site[data-motion] h2.motion-heading .motion-heading__line > span {
-    translate: 0 calc(clamp(0, var(--assembly-gap) * 1.36 - 0.2, 1) * 95%);
+    translate: 0 calc(var(--assembly-gap) * 0.28em);
   }
 
   .craft-site[data-motion] h2.motion-heading .motion-heading__line + .motion-heading__line > span {
-    translate: 0 calc(clamp(0, var(--assembly-gap) * 1.6 - 0.18, 1) * 105%);
+    translate: 0 calc(var(--assembly-gap) * 0.44em);
   }
 
   .craft-site[data-motion]
@@ -202,7 +199,7 @@
   }
 
   .craft-site[data-motion] .scene-copy:not(:focus-within) {
-    clip-path: inset(0 0 calc(var(--assembly-gap) * 26%) 0);
+    translate: 0 calc(var(--assembly-gap) * 0.65rem);
   }
 
   .craft-site[data-motion] .forge-gallery__filters button:not(:focus-visible) {
@@ -227,7 +224,8 @@
   }
 
   .featured-project__chapters li[data-current="true"] > :is(h3, p),
-  .part-explorer__description > :is(h3, p) {
+  .part-explorer__description > :is(h3, p),
+  .metal-drawing__oven {
     animation: forge-copy-entry 310ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
@@ -388,7 +386,7 @@
 
   @keyframes forge-title-entry {
     from {
-      translate: 0 70%;
+      translate: 0 0.34em;
     }
     to {
       translate: 0 0;

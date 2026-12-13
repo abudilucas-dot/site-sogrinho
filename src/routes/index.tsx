@@ -109,7 +109,7 @@ const services = [
   },
   {
     icon: Flame,
-    part: "door",
+    part: "oven",
     title: "Forno",
     description: "Forno produzido em inox de acordo com as necessidades e as medidas do projeto.",
   },
@@ -151,7 +151,7 @@ const measurementGuides: Record<string, MeasurementGuideSpec> = {
     instructions:
       "Meça a abertura por dentro. Uma foto de frente mostrando o entorno ajuda a avaliar o encaixe do kit.",
   },
-  door: {
+  oven: {
     part: "oven",
     view: "perspective",
     instructions:

@@ -51,6 +51,7 @@ export function CatalogExplorer({
   const guide = guides[current.part];
   const showingPhoto = view === "photo" && !!example;
   const showingMeasure = view === "measure" && !!guide;
+  const isOven = current.part === "oven";
 
   function choosePart(part: string) {
     setSelected(part);
@@ -147,32 +148,41 @@ export function CatalogExplorer({
                 aria-hidden="true"
               />
               <div className="metal-drawing__assembly" aria-hidden="true">
-                <div className="metal-drawing__part metal-drawing__back" />
-                <div className="metal-drawing__part metal-drawing__support" />
-                <div className="metal-drawing__part metal-drawing__grate" />
-                <div className="metal-drawing__part metal-drawing__frame" />
-                <div className="metal-drawing__granite" />
-                <div className="metal-drawing__part metal-drawing__door">
-                  <i />
-                </div>
-                <div className="metal-drawing__part metal-drawing__base">
-                  <i />
-                </div>
-                <div className="metal-drawing__part metal-drawing__wood" />
+                {isOven ? (
+                  <div className="metal-drawing__oven">
+                    <div className="metal-drawing__oven-mouth" />
+                  </div>
+                ) : (
+                  <>
+                    <div className="metal-drawing__part metal-drawing__back" />
+                    <div className="metal-drawing__part metal-drawing__support" />
+                    <div className="metal-drawing__part metal-drawing__grate" />
+                    <div className="metal-drawing__part metal-drawing__frame" />
+                    <div className="metal-drawing__granite" />
+                    <div className="metal-drawing__part metal-drawing__door">
+                      <i />
+                    </div>
+                    <div className="metal-drawing__part metal-drawing__base">
+                      <i />
+                    </div>
+                    <div className="metal-drawing__part metal-drawing__wood" />
+                  </>
+                )}
               </div>
-              {drawingPoints.map(({ part, label }) => (
-                <button
-                  key={part}
-                  type="button"
-                  className="metal-drawing__point"
-                  data-point={part}
-                  aria-pressed={current.part === part}
-                  aria-controls="part-explorer-texto"
-                  onClick={() => choosePart(part)}
-                >
-                  <Plus aria-hidden="true" /> {label}
-                </button>
-              ))}
+              {!isOven &&
+                drawingPoints.map(({ part, label }) => (
+                  <button
+                    key={part}
+                    type="button"
+                    className="metal-drawing__point"
+                    data-point={part}
+                    aria-pressed={current.part === part}
+                    aria-controls="part-explorer-texto"
+                    onClick={() => choosePart(part)}
+                  >
+                    <Plus aria-hidden="true" /> {label}
+                  </button>
+                ))}
               <span>Vista ilustrativa</span>
             </div>
           )}

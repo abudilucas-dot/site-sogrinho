@@ -107,15 +107,6 @@
   display: none;
 }
 
-.metal-drawing[data-part="inox-door"] .metal-drawing__door {
-  opacity: 1;
-  border-color: #ffaa78;
-  box-shadow:
-    0 0 0 1px #f38958,
-    0 0 1.1rem #ee714963;
-  transform: perspective(20rem) rotateY(-30deg);
-}
-
 .metal-drawing__point {
   position: absolute;
   z-index: 2;
