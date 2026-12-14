@@ -5,6 +5,7 @@ const links = [
   ["Início", "#inicio"],
   ["Peças e acessórios", "#servicos"],
   ["Projetos", "#projetos"],
+  ["Vídeos", "#videos"],
   ["Sobre", "#sobre"],
   ["Contato", "#contato"],
 ] as const;
