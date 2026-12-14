@@ -321,14 +321,6 @@
   background: radial-gradient(ellipse at 90% 34%, #e9cbb6, transparent 69%), #f4e9dd;
 }
 
-.forge-installation__steps li {
-  grid-template-columns: 2.6rem minmax(0, 1fr);
-  align-items: start;
-  border: 0;
-  gap: 0.75rem;
-  padding: 0.8rem 0;
-}
-
 .forge-installation__steps li::before {
   inset: 0 auto 0 1.04rem;
   width: 2px;
@@ -357,11 +349,11 @@
 .forge-installation__photo::before {
   position: absolute;
   z-index: -1;
-  inset: 4% -2% 7% 4%;
+  inset: 4% -0.3rem 1.2rem 4%;
   border: 1px solid #a3482d;
   background: repeating-linear-gradient(132deg, #904e3b 0 1px, #da8f6c 1px 12px);
   content: "";
-  transform: rotate(5deg);
+  transform: rotate(1.5deg);
 }
 
 .forge-faq {
@@ -416,6 +408,11 @@
     --reveal-edge: clamp(0%, calc((var(--opening) - 0.04) * 123%), 100%);
   }
 
+  .craft-site[data-motion] .forge-hero__frame > img {
+    scale: calc(1 + var(--opening) * 0.07);
+    transform-origin: 52% 37%;
+  }
+
   .craft-site[data-motion] .forge-hero__frame .forge-hero__revealed {
     opacity: clamp(0, var(--opening) * 8, 1);
     clip-path: polygon(
@@ -429,13 +426,20 @@
   .craft-site[data-motion] .forge-hero__frame::after {
     position: absolute;
     z-index: 1;
-    inset: -4% auto -4% calc(var(--reveal-edge) - 18%);
-    width: 21%;
+    inset: -4% auto -4% 0;
+    width: 100%;
     content: "";
     pointer-events: none;
-    opacity: min(var(--opening) * 2, (1 - var(--opening)) * 2);
-    background: linear-gradient(90deg, transparent, #ffdcc4a8, #ffd3b14d 60%, transparent);
-    transform: skewX(8deg);
+    opacity: min(var(--opening) * 3, (1 - var(--opening)) * 3, 0.85);
+    background: linear-gradient(
+      90deg,
+      transparent 43%,
+      #fff1d36b 49%,
+      #fff7e0bc 50%,
+      #ffbc7955 51%,
+      transparent 57%
+    );
+    transform: translateX(calc(var(--reveal-edge) - 50%)) skewX(7deg);
   }
 
   .forge-hero__stage::before {
@@ -493,13 +497,28 @@
   }
 
   .craft-site[data-motion] h2.motion-heading .motion-heading__line > span {
-    scale: calc(1 - var(--assembly-gap) * 0.11);
-    rotate: calc(var(--assembly-gap) * -1.3deg);
+    scale: calc(1 - var(--assembly-gap) * 0.06);
+    rotate: calc(var(--assembly-gap) * -1deg);
+    opacity: calc(1 - var(--assembly-gap) * 0.2);
     transform-origin: left center;
   }
 
   .craft-site[data-motion] h2.motion-heading .motion-heading__line + .motion-heading__line > span {
-    rotate: calc(var(--assembly-gap) * 1.3deg);
+    rotate: calc(var(--assembly-gap) * 1deg);
+    opacity: calc(1 - var(--assembly-gap) * 0.3);
+  }
+
+  .craft-site[data-motion] .featured-project__intro {
+    --intro-gap: calc(1 - var(--craft-progress, 1));
+  }
+
+  .craft-site[data-motion] .featured-project__intro h2.motion-heading .motion-heading__line > span {
+    translate: 0 calc(var(--intro-gap) * 0.38em);
+    opacity: calc(1 - var(--intro-gap) * 0.2);
+  }
+
+  .craft-site[data-motion] .featured-project__intro .scene-copy {
+    translate: 0 calc(var(--intro-gap) * 0.9rem);
   }
 
   .craft-site[data-motion] .featured-project__stage::before {
@@ -573,8 +592,8 @@
   }
 
   .craft-site[data-motion] .forge-installation__photo::before {
-    transform: translateX(calc(var(--assembly-gap) * -10%))
-      rotate(calc(5deg + var(--assembly-gap) * 8deg));
+    transform: translateX(calc(var(--assembly-gap) * -3%))
+      rotate(calc(1.5deg + var(--assembly-gap) * 2deg));
   }
 
   .forge-faq__questions details[open] p {

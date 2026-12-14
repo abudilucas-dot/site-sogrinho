@@ -35,7 +35,7 @@ import videoChurrasqueira from "../assets/video-churrasqueira-inox.mp4";
 import videoDetalhePorta from "../assets/video-detalhe-porta.mp4";
 import videoGrelha from "../assets/video-grelha-inox.mp4";
 import videoGrelhaEspetos from "../assets/video-grelha-espetos-detalhe.mp4";
-import churrasqueiraLateralImage from "../assets/churrasqueira-lateral.jpeg";
+import churrasqueiraLateralImage from "../assets/churrasqueira-lateral.webp";
 import openingVideo from "../assets/porta-abertura-destaque.mp4";
 import portasAbertas from "../assets/portas-abertas.webp";
 import posterDetalhe from "../assets/poster-detalhe.webp";
@@ -55,6 +55,7 @@ import { SiteHeader } from "../components/site/SiteHeader";
 import { ProjectGallery, type Project } from "../components/site/ProjectGallery";
 
 import { useCraftScroll } from "../components/site/useCraftScroll";
+import { useMouseWheelScroll } from "../components/site/useMouseWheelScroll";
 import "../components/site/craft.css";
 import "../components/site/project-journey.css";
 import "../components/site/craft-motion.css";
@@ -710,6 +711,7 @@ function QuoteForm({
 
 export function ChurrasgrilPage() {
   const pageRef = useCraftScroll();
+  useMouseWheelScroll();
   const [service, setService] = useState("");
   const [reference, setReference] = useState<QuoteReference | null>(null);
   const [quoteMode, setQuoteMode] = useState<QuoteMode>("measure");
@@ -911,32 +913,71 @@ export function ChurrasgrilPage() {
                 Cada churrasqueira começa com um espaço diferente. A foto e as medidas ajudam a
                 definir onde a peça vai se encaixar.
               </p>
-              <ol className="forge-installation__steps">
-                {steps.map(([title, description], index) => (
+            </div>
+            <ol className="forge-installation__steps">
+              {steps.map(([title, description], index) => {
+                const installed = index === 2;
+                const measuring = index === 1;
+                return (
                   <li key={title} data-craft>
                     <span aria-hidden="true">{index + 1}</span>
-                    <div>
+                    <div className="forge-installation__step-copy">
                       <h3>{title}</h3>
                       <p>{description}</p>
                     </div>
+                    <figure className="forge-installation__photo" data-craft>
+                      <div className="forge-installation__image">
+                        <img
+                          src={installed ? churrasqueiraAbertaThumbnail : churrasqueiraLateralImage}
+                          alt={
+                            installed
+                              ? "Apoios em inox instalados dentro da churrasqueira"
+                              : measuring
+                                ? ""
+                                : "Vista lateral da abertura da churrasqueira, com revestimento em pedra"
+                          }
+                          width={installed ? 700 : 720}
+                          height={installed ? 394 : 1280}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        {measuring && (
+                          <svg
+                            className="forge-installation__dimensions"
+                            viewBox="0 0 400 300"
+                            aria-hidden="true"
+                          >
+                            <path pathLength="1" d="M60 195v20m0-10h170m0-10v20" />
+                            <path pathLength="1" d="M247 56h20m-10 0v149m-10 0h20" />
+                            <text x="145" y="190" textAnchor="middle">
+                              Largura
+                            </text>
+                            <text
+                              x="248"
+                              y="130"
+                              textAnchor="middle"
+                              transform="rotate(-90 248 130)"
+                            >
+                              Altura
+                            </text>
+                          </svg>
+                        )}
+                      </div>
+                      <figcaption>
+                        {installed
+                          ? "Apoios em inox instalados"
+                          : measuring
+                            ? "Largura e altura internas do vão"
+                            : "Abertura da churrasqueira"}
+                      </figcaption>
+                    </figure>
                   </li>
-                ))}
-              </ol>
-              <a className="craft-text-link" href="#produtos">
-                Ver as peças e onde medir <ArrowDown aria-hidden="true" />
-              </a>
-            </div>
-            <figure className="forge-installation__photo" data-craft>
-              <img
-                src={churrasqueiraLateralImage}
-                alt="Vista lateral de uma churrasqueira instalada com revestimento de pedra e apoios internos"
-                width={720}
-                height={1280}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>Vista lateral de uma instalação com revestimento em pedra.</figcaption>
-            </figure>
+                );
+              })}
+            </ol>
+            <a className="craft-text-link" href="#produtos">
+              Ver as peças e onde medir <ArrowDown aria-hidden="true" />
+            </a>
           </div>
         </section>
 

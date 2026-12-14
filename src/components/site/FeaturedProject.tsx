@@ -65,7 +65,7 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
       aria-labelledby="destaque-titulo"
     >
       <div className="craft-shell" data-clear-floating-quote>
-        <div className="featured-project__intro">
+        <div className="featured-project__intro" data-craft>
           <div className="scene-intro">
             <p className="craft-kicker">Projeto em destaque</p>
             <MotionHeading id="destaque-titulo" lines={["Veja por dentro."]} />

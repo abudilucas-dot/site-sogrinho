@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { Maximize2, Play, X } from "lucide-react";
+import { startSiteTransition } from "./siteTransition";
 
 export type Project = {
   id: string;
@@ -15,19 +16,6 @@ export type Project = {
   piece: string;
   video?: { src: string; poster: string; description: string; width: number; height: number };
 };
-
-function transitionProject(update: () => void) {
-  if (
-    !document.startViewTransition ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    update();
-    return;
-  }
-
-  // A quick click may cancel the animation even when the project update succeeds.
-  void document.startViewTransition(update).ready.catch(() => {});
-}
 
 function ProjectCase({
   project,
@@ -183,7 +171,7 @@ export function ProjectGallery({
         const triggerId = `${project.id}-abrir`;
 
         function closeProject() {
-          transitionProject(() => {
+          startSiteTransition(() => {
             flushSync(onClose);
             const trigger = document.getElementById(triggerId);
             trigger?.focus({ preventScroll: true });
@@ -207,7 +195,7 @@ export function ProjectGallery({
               type="button"
               hidden={isSelected}
               onClick={() => {
-                transitionProject(() => {
+                startSiteTransition(() => {
                   flushSync(() => onSelect(project));
                   document.getElementById(`${panelId}-fechar`)?.focus({ preventScroll: true });
                 });

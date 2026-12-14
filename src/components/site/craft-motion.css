@@ -107,15 +107,6 @@
     --opening: var(--opening-progress, 0);
   }
 
-  .craft-site[data-motion] .forge-hero__frame > img:first-child {
-    scale: calc(1.06 - var(--opening) * 0.06);
-  }
-
-  .craft-site[data-motion] .forge-hero__frame .forge-hero__revealed {
-    opacity: clamp(0, (var(--opening) - 0.16) * 1.4, 1);
-    scale: calc(1.11 - var(--opening) * 0.11);
-  }
-
   .craft-site[data-motion] .forge-hero__shutters {
     display: block;
     position: absolute;

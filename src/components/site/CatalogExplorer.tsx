@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { ArrowUpRight, Plus, type LucideIcon } from "lucide-react";
 import { MeasurementGuide } from "./MeasurementGuide";
+import { startSiteTransition } from "./siteTransition";
 import type { MeasurementDraft, MeasurementGuideSpec } from "./measurements";
 
 export type CatalogPart = {
@@ -46,6 +48,9 @@ export function CatalogExplorer({
   const [selected, setSelected] = useState("grate");
   const [view, setView] = useState<"drawing" | "photo" | "measure">("drawing");
   const [photoTransition, setPhotoTransition] = useState(false);
+  const visual = useRef<HTMLDivElement>(null);
+  const transition = useRef<ViewTransition | undefined>(undefined);
+  const viewRequest = useRef(0);
   const current = parts.find(({ part }) => part === selected) ?? parts[0]!;
   const example = examples[current.part];
   const guide = guides[current.part];
@@ -53,12 +58,59 @@ export function CatalogExplorer({
   const showingMeasure = view === "measure" && !!guide;
   const isOven = current.part === "oven";
 
+  function cancelTransition() {
+    viewRequest.current++;
+    transition.current?.skipTransition();
+    transition.current = undefined;
+    visual.current?.removeAttribute("data-switching-view");
+  }
+
   function choosePart(part: string) {
+    cancelTransition();
     setSelected(part);
     setPhotoTransition(false);
   }
 
+  function switchView(nextView: "drawing" | "photo") {
+    const frame = visual.current;
+    if (transition.current) {
+      cancelTransition();
+      setView(nextView);
+      return;
+    }
+    if (!frame || showingMeasure || !example) {
+      setView(nextView);
+      return;
+    }
+    if ((nextView === "photo") === showingPhoto) return;
+
+    frame.setAttribute("data-switching-view", nextView);
+    const request = ++viewRequest.current;
+    const active = startSiteTransition(async () => {
+      if (request !== viewRequest.current) return;
+      flushSync(() => setView(nextView));
+      const photo = frame.querySelector("img");
+      if (transition.current && photo) {
+        // Give the photo a chance to enter the snapshot, even on the first tap.
+        await Promise.race([
+          photo.decode().catch(() => {}),
+          new Promise<void>((resolve) => window.setTimeout(resolve, 120)),
+        ]);
+      }
+    });
+    transition.current = active;
+    if (active) {
+      const cleanup = () => {
+        if (transition.current === active) cancelTransition();
+      };
+      void active.finished.then(cleanup, cleanup);
+    } else {
+      frame.removeAttribute("data-switching-view");
+    }
+  }
+
   function showMeasurements() {
+    cancelTransition();
     setPhotoTransition(showingPhoto);
     setView("measure");
   }
@@ -85,12 +137,12 @@ export function CatalogExplorer({
           <button
             type="button"
             aria-pressed={!showingPhoto && !showingMeasure}
-            onClick={() => setView("drawing")}
+            onClick={() => switchView("drawing")}
           >
             Desenho
           </button>
           {example && (
-            <button type="button" aria-pressed={showingPhoto} onClick={() => setView("photo")}>
+            <button type="button" aria-pressed={showingPhoto} onClick={() => switchView("photo")}>
               Foto real
             </button>
           )}
@@ -100,7 +152,7 @@ export function CatalogExplorer({
             </button>
           )}
         </div>
-        <div className="part-explorer__visual" data-craft>
+        <div className="part-explorer__visual" ref={visual} data-craft>
           {showingMeasure ? (
             <div className="part-explorer__measure" key={current.part}>
               <MeasurementGuide
@@ -131,7 +183,6 @@ export function CatalogExplorer({
                   width={example.width}
                   height={example.height}
                   alt={example.alt}
-                  loading="lazy"
                   decoding="async"
                 />
               </div>
