@@ -25,7 +25,8 @@ function transitionProject(update: () => void) {
     return;
   }
 
-  document.startViewTransition(update);
+  // A quick click may cancel the animation even when the project update succeeds.
+  void document.startViewTransition(update).ready.catch(() => {});
 }
 
 function ProjectCase({

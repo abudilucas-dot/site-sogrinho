@@ -91,8 +91,7 @@ const services = [
     icon: Ruler,
     part: "frame",
     title: "Molduras",
-    description:
-      "Moldura em inox que contorna a abertura da churrasqueira, feita sob medida para encaixar no seu espaço.",
+    description: "Molduras em inox feitas sob medida para contornar a abertura da churrasqueira.",
   },
   {
     icon: ShieldCheck,
@@ -134,7 +133,7 @@ const measurementGuides: Record<string, MeasurementGuideSpec> = {
     part: "grate",
     view: "top",
     instructions:
-      "Para grelhas, meça entre as laterais e da frente até o fundo, na altura dos apoios. Para outro acessório, descreva o que precisa ou envie uma foto.",
+      "Na altura dos apoios, meça a largura entre as laterais e a profundidade da frente até o fundo. Se procura outro acessório, descreva a peça desejada ou envie uma foto.",
   },
   frame: {
     part: "frame",
@@ -187,7 +186,7 @@ const featuredProject = {
       description:
         "A churrasqueira fica na parte superior, e a porta inferior fecha o nicho. Nesta vista, dá para comparar o contorno espelhado dos dois vãos.",
       image: conjuntoPortasImage,
-      alt: "Churrasqueira aberta na parte superior e porta espelhada do nicho inferior fechada",
+      alt: "Churrasqueira aberta acima do nicho inferior, cuja porta espelhada está fechada",
       width: 720,
       height: 1280,
     },
@@ -224,7 +223,7 @@ const projects: Project[] = [
     height: 720,
     title: "Estrutura interna sob medida",
     category: "Churrasqueiras",
-    alt: "Churrasqueira revestida em granito com estrutura interna em aço inox",
+    alt: "Churrasqueira revestida de granito com estrutura interna em aço inox",
     detail:
       "O revestimento em pedra delimita a abertura. Por dentro, os apoios em inox acompanham as laterais da churrasqueira.",
     piece: "",
@@ -265,9 +264,9 @@ const projects: Project[] = [
     height: 720,
     title: "Porta superior em inox espelhado",
     category: "Portas em inox",
-    alt: "Porta superior de aço inox instalada em parede de varanda",
+    alt: "Porta superior de aço inox instalada na parede da varanda",
     detail:
-      "O inox espelhado acompanha o contorno da abertura. Os puxadores ficam na frente da porta e o vídeo mostra de perto a relação com o nicho inferior.",
+      "O inox espelhado acompanha o contorno da abertura. O vídeo mostra de perto os puxadores e o nicho inferior.",
     piece: doorService.title,
     video: {
       src: videoDetalhePorta,
@@ -397,7 +396,7 @@ const steps = [
   ["Defina o que precisa", "Conferimos a peça e o encaixe com você e informamos o valor."],
   [
     "Aprove o orçamento",
-    "Com a aprovação, fabricamos a peça para as medidas do seu projeto. O prazo de entrega é de 1 a 2 dias após o pedido.",
+    "Após a aprovação, fabricamos a peça sob medida para o seu projeto. O prazo de entrega é de 1 a 2 dias após o pedido.",
   ],
 ];
 const questions = [
@@ -415,7 +414,7 @@ const questions = [
   ],
   [
     "Quais produtos vocês fabricam?",
-    "Acessórios, portas e molduras em inox, suporte do fundo, kit granito, forno, lenheiro e gaveta.",
+    "Fabricamos acessórios, portas, molduras, suportes do fundo, fornos, lenheiros e gavetas, além de kits para acabamento em granito.",
   ],
 ];
 
@@ -476,7 +475,11 @@ function QuoteForm({
     if (file.size === 0 || file.size > photoSizeLimit) {
       input.value = "";
       setPhoto(null);
-      setPhotoError("Escolha uma foto com até 16 MB que abra no seu dispositivo.");
+      setPhotoError(
+        file.size === 0
+          ? "A foto selecionada está vazia. Escolha outro arquivo."
+          : "Escolha uma foto com até 16 MB.",
+      );
       return;
     }
     setPhotoError("");
@@ -548,7 +551,9 @@ function QuoteForm({
       </h3>
       <noscript>
         <div className="quote-form__fallback">
-          <p>Conte qual peça você precisa na conversa. Se tiver, envie também fotos e medidas.</p>
+          <p>
+            Na conversa, diga de qual peça você precisa. Se tiver fotos ou medidas, envie também.
+          </p>
           <a
             className="craft-button craft-button--ink"
             href={whatsappUrl}
@@ -578,7 +583,7 @@ function QuoteForm({
         </div>
       )}
       <label>
-        Qual peça você precisa?
+        De qual peça você precisa?
         <select value={service} onChange={(event) => onService(event.target.value)}>
           <option value="">Ainda estou decidindo</option>
           {services.map((item) => (
@@ -857,8 +862,8 @@ export function ChurrasgrilPage() {
                 <MotionHeading lines={["O inox no", "seu lugar."]} />
               </div>
               <p className="scene-copy" data-craft>
-                Veja como cada peça ficou instalada. Abra um projeto para ver fotos e detalhes ou
-                usar a instalação como referência.
+                Abra um projeto para ver a foto e o vídeo da instalação. Você também pode usá-lo
+                como referência no orçamento.
               </p>
             </div>
             <div
