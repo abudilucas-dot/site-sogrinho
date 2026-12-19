@@ -22,12 +22,10 @@
 }
 .craft-site [data-craft] {
   --craft: 1;
-  --travel: 0.48;
   --assembly-gap: 0;
 }
 .craft-site[data-motion] [data-craft] {
   --craft: var(--craft-progress, 1);
-  --travel: var(--scroll-travel, 0.48);
   --assembly-gap: calc(1 - var(--craft));
 }
 

@@ -1,6 +1,8 @@
 import { useId, useRef, useState } from "react";
 import { Menu, MessageCircle, RotateCw, X } from "lucide-react";
 
+import { useActiveSection } from "./useActiveSection";
+
 const links = [
   ["Início", "#inicio"],
   ["Peças e acessórios", "#servicos"],
@@ -19,6 +21,7 @@ export function SiteHeader({
   companyName: string;
   logoSrc: string;
 }) {
+  const active = useActiveSection();
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -60,6 +63,7 @@ export function SiteHeader({
             <a
               key={href}
               href={href}
+              aria-current={active === href ? "location" : undefined}
               className="text-sm font-medium text-header-muted transition-colors hover:text-header-foreground"
             >
               {label}
@@ -101,6 +105,7 @@ export function SiteHeader({
             <a
               key={href}
               href={href}
+              aria-current={active === href ? "location" : undefined}
               onClick={() => setOpen(false)}
               className="border-b border-dark-border py-4 font-display text-lg text-dark-foreground"
             >

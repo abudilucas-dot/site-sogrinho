@@ -1,0 +1,520 @@
+/* Only missing layers; the original motion sheets remain untouched. */
+html {
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+html:is([data-brand-intro], [data-media-open]) {
+  background: #171513;
+}
+.brand-intro {
+  display: none;
+}
+html[data-brand-intro] {
+  overflow: hidden;
+}
+html[data-brand-intro] .brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: #171513;
+  color: #f8f1e7;
+  pointer-events: all;
+  animation: brand-intro-exit 360ms 1360ms ease-in-out forwards;
+}
+.brand-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(115deg, #ffffff04 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 50% 76%, #a842161a, transparent 65%);
+}
+.brand-intro::after {
+  content: "";
+  position: absolute;
+  inset: -30% auto -30% -40%;
+  width: 35%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, #ffb8780a, transparent);
+  transform: skewX(-24deg);
+  animation: brand-light-pass 1300ms 80ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.brand-intro__halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(95vw, 850px);
+  aspect-ratio: 1.8;
+  z-index: -1;
+  background: radial-gradient(ellipse, #e876292a, #d8611710 38%, transparent 68%);
+  transform: translate(-50%, -42%);
+  animation: brand-halo 1300ms ease-out both;
+}
+.brand-intro__blueprint {
+  position: absolute;
+  width: min(94vw, 850px);
+  height: auto;
+  z-index: -1;
+  stroke: #c8b7a0;
+  stroke-width: 0.7;
+  opacity: 0.18;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: brand-draft 900ms 80ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.brand-intro__blueprint path:nth-child(2) {
+  stroke: #f88253;
+}
+.brand-intro__blueprint path:nth-child(3) {
+  opacity: 0.28;
+}
+.brand-intro__content {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.85rem, 2.5vh, 1.4rem);
+  width: min(88vw, 520px);
+  padding-block: 1.5rem;
+}
+.brand-intro__grill {
+  width: clamp(130px, 28vw, 174px);
+  height: auto;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.brand-intro__metal {
+  stroke: #b6a99a;
+  stroke-width: 1.5;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: brand-metal 700ms 30ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.brand-intro__body {
+  stroke-width: 1;
+}
+.brand-intro__slats {
+  stroke: #edc6a4;
+  stroke-width: 1.2;
+}
+.brand-intro__edge {
+  stroke: #f88253;
+  stroke-width: 1.7;
+}
+.brand-intro__heat path {
+  stroke: #f88253;
+  stroke-width: 1.6;
+  stroke-dasharray: 45;
+  stroke-dashoffset: 45;
+  animation: brand-heat 850ms 120ms ease-out both;
+}
+.brand-intro__heat path:nth-child(2) {
+  animation-delay: 210ms;
+}
+.brand-intro__heat path:nth-child(3) {
+  animation-delay: 300ms;
+}
+.brand-intro__sparks circle {
+  fill: #ffb273;
+  stroke: none;
+  opacity: 0;
+  animation: brand-spark 720ms 400ms ease-out both;
+}
+.brand-intro__sparks circle:nth-child(2) {
+  animation-delay: 510ms;
+}
+.brand-intro__sparks circle:nth-child(3) {
+  animation-delay: 590ms;
+}
+.brand-intro__sparks circle:nth-child(4) {
+  animation-delay: 680ms;
+}
+.brand-intro__logo {
+  position: relative;
+  overflow: hidden;
+  animation: brand-logo 650ms 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.brand-intro__logo::after {
+  content: "";
+  position: absolute;
+  inset: -35% auto -35% -40%;
+  width: 22%;
+  background: linear-gradient(90deg, transparent, #fff5dd40, transparent);
+  transform: skewX(-20deg);
+  mix-blend-mode: screen;
+  animation: brand-logo-glint 660ms 520ms ease-in-out both;
+}
+.brand-intro img {
+  display: block;
+  width: min(72vw, 360px);
+  height: auto;
+}
+.brand-intro p {
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(1.65rem, 4.8vw, 2rem);
+  letter-spacing: 0.025em;
+  line-height: 1.2;
+}
+.brand-intro p span {
+  display: inline-block;
+  animation: brand-intro-enter 480ms 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.brand-intro p span + span {
+  color: #f89a6c;
+  animation-delay: 490ms;
+}
+@keyframes brand-intro-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes brand-logo {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes brand-intro-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@keyframes brand-metal {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 400;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transform: translateY(0);
+  }
+}
+@keyframes brand-heat {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 45;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 0.9;
+    stroke-dashoffset: 0;
+    transform: translateY(-2px);
+  }
+}
+@keyframes brand-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+@keyframes brand-draft {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 300;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 0.18;
+    stroke-dashoffset: 0;
+    transform: scale(1);
+  }
+}
+@keyframes brand-halo {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes brand-light-pass {
+  from {
+    translate: -20vw 0;
+  }
+  to {
+    translate: 180vw 0;
+  }
+}
+@keyframes brand-logo-glint {
+  from {
+    translate: -100% 0;
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.8;
+  }
+  to {
+    translate: 720% 0;
+    opacity: 0;
+  }
+}
+
+.craft-site :is(.craft-button, .craft-header__quote) {
+  border-radius: 0.55rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.craft-site :is(.craft-button, .craft-header__quote)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: currentColor;
+  opacity: 0.12;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+.craft-site :is(.craft-button, .craft-header__quote):is(:hover, :focus-visible)::before {
+  transform: scaleX(1);
+}
+.craft-button :is(.lucide-arrow-up-right, .lucide-arrow-right) {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  padding: 0.22rem;
+  box-sizing: content-box;
+}
+.craft-site button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.craft-site :is(a, button):focus-visible,
+.media-lightbox button:focus-visible {
+  outline: 3px solid #f88253;
+  outline-offset: 4px;
+}
+.craft-header__nav a {
+  position: relative;
+  padding-block: 0.5rem;
+}
+.craft-header__nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #f88253;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+.craft-header__nav a:is(:hover, [aria-current="location"])::after {
+  transform: scaleX(1);
+}
+.craft-header__menu [aria-current="location"] {
+  color: #f88253;
+}
+.copy-contact {
+  position: relative;
+  display: inline-flex;
+}
+.copy-contact button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+.copy-contact [role="status"] {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: 220px;
+  background: #171513;
+  color: #fff;
+  font-size: 0.85rem;
+  border-radius: 0.4rem;
+}
+.copy-contact [role="status"]:not(:empty) {
+  padding: 0.5rem 0.7rem;
+}
+.media-open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.project-case__copy > .media-open-button {
+  margin-top: 0.75rem;
+}
+.media-open-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+html:is([data-media-open], [data-brand-intro]) .forge-whatsapp {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.media-lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  border: 0;
+  color: #faf5ef;
+  background: #0b0b0bf5;
+  overscroll-behavior: contain;
+  overflow: hidden;
+}
+.media-lightbox::backdrop {
+  background: #080808e8;
+}
+.media-lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  animation: media-arrival 180ms ease-out;
+}
+.media-lightbox__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.media-lightbox__toolbar p {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.media-lightbox__toolbar small {
+  display: block;
+  opacity: 0.6;
+  font-weight: 400;
+}
+.media-lightbox__toolbar > div {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.media-lightbox button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6rem;
+  border: 1px solid #ffffff50;
+  border-radius: 0.5rem;
+  transition:
+    background-color 160ms,
+    border-color 160ms;
+}
+.media-lightbox button:hover {
+  background: #ffffff1a;
+  border-color: #f88253;
+}
+.media-lightbox svg {
+  width: 20px;
+  height: 20px;
+}
+.media-lightbox__stage {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.media-lightbox__stage :is(img, video) {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.media-lightbox__stage video {
+  max-width: 1440px;
+}
+.media-lightbox__stage [role="status"] {
+  text-align: center;
+}
+.media-lightbox__stage [role="status"] :is(a, button) {
+  display: block;
+  margin: 0.75rem auto;
+  text-decoration: underline;
+}
+.media-lightbox__navigation {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+@keyframes media-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 48rem) {
+  .craft-site :is(input, textarea, select) {
+    font-size: max(1rem, 16px);
+  }
+  .media-lightbox__toolbar p {
+    font-size: 0.85rem;
+  }
+  .media-lightbox__toolbar button span {
+    display: none;
+  }
+  .forge-footer {
+    padding-bottom: max(5rem, env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-brand-intro] .brand-intro {
+    display: none;
+  }
+  .brand-intro *,
+  .media-lightbox[open] {
+    animation: none;
+  }
+  .craft-site :is(.craft-button, .craft-header__quote)::before,
+  .craft-header__nav a::after {
+    transition: none;
+  }
+}

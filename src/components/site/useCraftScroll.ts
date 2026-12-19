@@ -10,6 +10,12 @@ export function useCraftScroll() {
   useEffect(() => {
     const page = ref.current;
     if (!page) return;
+    const hero = page.querySelector<HTMLElement>(".forge-hero");
+    const nativeHeroScroll =
+      typeof CSS !== "undefined" &&
+      CSS.supports("animation-timeline: scroll(root block)") &&
+      CSS.supports("animation-range: 0px 1px");
+    hero?.toggleAttribute("data-native-hero", nativeHeroScroll);
 
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let elements = page.querySelectorAll<HTMLElement>("[data-craft]");
@@ -39,8 +45,10 @@ export function useCraftScroll() {
       }
 
       const doorPosition = clamp(offset / Math.min(470, viewport * 0.55)).toFixed(4);
-      if (opening !== doorPosition) {
-        page.style.setProperty("--opening-progress", doorPosition);
+      if (!nativeHeroScroll && opening !== doorPosition) {
+        // This value only drives the first scene. Keeping it here avoids
+        // invalidating inherited styles throughout the entire page per frame.
+        hero?.style.setProperty("--opening-progress", doorPosition);
         opening = doorPosition;
       }
 
@@ -48,13 +56,10 @@ export function useCraftScroll() {
         const top = scene.top - offset;
         const entry = clamp((viewport * 0.98 - top) / (viewport * 0.65));
         const craft = (entry * entry * (3 - 2 * entry)).toFixed(4);
-        const travel = clamp((viewport - top) / (viewport + scene.height)).toFixed(4);
-        const state = craft + ":" + travel;
-        if (scene.state === state) return;
+        if (scene.state === craft) return;
 
         scene.element.style.setProperty("--craft-progress", craft);
-        scene.element.style.setProperty("--scroll-travel", travel);
-        scene.state = state;
+        scene.state = craft;
       });
       if (!page.hasAttribute("data-motion")) page.setAttribute("data-motion", "");
     }
@@ -70,6 +75,14 @@ export function useCraftScroll() {
 
     const resize = new ResizeObserver(invalidateLayout);
     resize.observe(page);
+    const heroVisibility =
+      typeof IntersectionObserver === "undefined"
+        ? undefined
+        : new IntersectionObserver(
+            ([entry]) => hero?.toggleAttribute("data-hero-active", entry?.isIntersecting ?? false),
+            { rootMargin: "160px 0px" },
+          );
+    if (hero) heroVisibility?.observe(hero);
     const renderedContent = new MutationObserver(() => {
       elements = page.querySelectorAll<HTMLElement>("[data-craft]");
       invalidateLayout();
@@ -85,6 +98,9 @@ export function useCraftScroll() {
     return () => {
       stopped = true;
       resize.disconnect();
+      heroVisibility?.disconnect();
+      hero?.removeAttribute("data-hero-active");
+      hero?.removeAttribute("data-native-hero");
       renderedContent.disconnect();
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);

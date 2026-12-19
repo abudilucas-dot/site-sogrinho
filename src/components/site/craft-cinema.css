@@ -413,14 +413,34 @@
     transform-origin: 52% 37%;
   }
 
+  .craft-site[data-motion] .forge-hero__reveal-window {
+    opacity: 1;
+    transform: translate3d(calc(var(--reveal-edge) - 100%), 0, 0);
+  }
+
   .craft-site[data-motion] .forge-hero__frame .forge-hero__revealed {
-    opacity: clamp(0, var(--opening) * 8, 1);
-    clip-path: polygon(
-      0 0,
-      max(0%, calc(var(--reveal-edge) - (1 - var(--opening)) * 13%)) 0,
-      var(--reveal-edge) 100%,
-      0 100%
-    );
+    opacity: 1;
+    transform: translate3d(calc(100% - var(--reveal-edge)), 0, 0)
+      scale(calc(1 + var(--opening) * 0.07));
+    transform-origin: 52% 37%;
+  }
+
+  /* Rasterize only the visible first scene, then composite its transforms.
+     Release these layers when it leaves the viewport. */
+  .forge-hero[data-hero-active]
+    :is(
+      .forge-hero__frame,
+      .forge-hero__detail,
+      .forge-hero__sample,
+      .forge-hero__axes,
+      .forge-hero__reveal-window,
+      .forge-hero__revealed
+    ),
+  .forge-hero[data-hero-active] .forge-hero__stage::before,
+  .forge-hero[data-hero-active] .forge-hero__frame::after,
+  .forge-hero[data-hero-active] .forge-hero__shutters::before,
+  .forge-hero[data-hero-active] .forge-hero__shutters::after {
+    will-change: transform;
   }
 
   .craft-site[data-motion] .forge-hero__frame::after {
@@ -745,5 +765,196 @@
 
   .forge-gallery .craft-gallery--complete .craft-gallery-photo:nth-child(odd) {
     margin-inline-end: 0.8rem;
+  }
+}
+
+/* Native scroll timelines keep the first photo's transforms off the JS/style
+   update loop. The existing transform controller remains the fallback. */
+@supports (animation-timeline: scroll(root block)) and (animation-range: 0px 1px) {
+  @media (prefers-reduced-motion: no-preference) {
+    .forge-hero[data-native-hero] {
+      --hero-scroll-range: min(470px, 55vh);
+    }
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__stage::before {
+      animation: hero-plate-scroll 1s linear both;
+    }
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__axes {
+      animation: hero-axes-scroll 1s linear both;
+    }
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__frame {
+      animation: hero-frame-scroll 1s linear both;
+    }
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__frame > img {
+      animation: hero-image-scroll 1s linear both;
+    }
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__detail {
+      translate: none;
+      animation: hero-detail-scroll 1s linear both;
+    }
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__sample {
+      animation: hero-sample-scroll 1s linear both;
+    }
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__reveal-window {
+      animation: hero-window-scroll 1s linear both;
+    }
+    .craft-site[data-motion]
+      .forge-hero[data-native-hero]
+      .forge-hero__frame
+      .forge-hero__revealed {
+      animation: hero-reveal-scroll 1s linear both;
+    }
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__frame::after {
+      animation: hero-sheen-scroll 1s linear both;
+    }
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__shutters::before {
+      animation: hero-left-scroll 1s linear both;
+    }
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__shutters::after {
+      animation: hero-right-scroll 1s linear both;
+    }
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__threshold {
+      animation: hero-threshold-scroll 1s linear both;
+    }
+    .craft-site[data-motion]
+      .forge-hero[data-native-hero]
+      :is(
+        .forge-hero__axes,
+        .forge-hero__frame,
+        .forge-hero__detail,
+        .forge-hero__sample,
+        .forge-hero__reveal-window,
+        .forge-hero__revealed,
+        .forge-hero__threshold
+      ),
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__frame > img,
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__stage::before,
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__frame::after,
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__shutters::before,
+    .craft-site[data-motion] .forge-hero[data-native-hero] .forge-hero__shutters::after {
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--hero-scroll-range);
+    }
+    @keyframes hero-plate-scroll {
+      from {
+        transform: translateY(0) scale(1) rotate(-8deg);
+      }
+      to {
+        transform: translateY(-9%) scale(1.2) rotate(7deg);
+      }
+    }
+    @keyframes hero-axes-scroll {
+      from {
+        transform: translateY(0) scale(1) rotate(8deg);
+      }
+      to {
+        transform: translateY(11%) scale(1.13) rotate(-8deg);
+      }
+    }
+    @keyframes hero-frame-scroll {
+      from {
+        transform: translateY(0) scale(1) rotate(-4deg);
+      }
+      to {
+        transform: translateY(-4%) scale(1.18) rotate(0deg);
+      }
+    }
+    @keyframes hero-image-scroll {
+      from {
+        scale: 1;
+      }
+      to {
+        scale: 1.07;
+      }
+    }
+    @keyframes hero-detail-scroll {
+      from {
+        transform: translate(0, 0) rotate(11deg);
+      }
+      to {
+        transform: translate(24%, -47%) rotate(-9deg);
+      }
+    }
+    @keyframes hero-sample-scroll {
+      from {
+        transform: translate(0, 0) rotate(-11deg);
+      }
+      to {
+        transform: translate(-18%, 19%) rotate(8deg);
+      }
+    }
+    @keyframes hero-window-scroll {
+      0%,
+      4% {
+        transform: translate3d(-100%, 0, 0);
+      }
+      85.3%,
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    @keyframes hero-reveal-scroll {
+      0% {
+        transform: translate3d(100%, 0, 0) scale(1);
+      }
+      4% {
+        transform: translate3d(100%, 0, 0) scale(1.0028);
+      }
+      85.3% {
+        transform: translate3d(0, 0, 0) scale(1.0597);
+      }
+      100% {
+        transform: translate3d(0, 0, 0) scale(1.07);
+      }
+    }
+    @keyframes hero-sheen-scroll {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) skewX(7deg);
+      }
+      4% {
+        opacity: 0.12;
+        transform: translateX(-50%) skewX(7deg);
+      }
+      28.3% {
+        opacity: 0.85;
+      }
+      71.7% {
+        opacity: 0.85;
+      }
+      85.3% {
+        opacity: 0.44;
+        transform: translateX(50%) skewX(7deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(50%) skewX(7deg);
+      }
+    }
+    @keyframes hero-left-scroll {
+      from {
+        translate: 0 0;
+      }
+      to {
+        translate: -130% 0;
+      }
+    }
+    @keyframes hero-right-scroll {
+      from {
+        translate: 0 0;
+      }
+      to {
+        translate: 130% 0;
+      }
+    }
+    @keyframes hero-threshold-scroll {
+      from {
+        opacity: 0;
+        scale: 0.38 1;
+      }
+      to {
+        opacity: 1;
+        scale: 1 1;
+      }
+    }
   }
 }

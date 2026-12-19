@@ -6,12 +6,10 @@ function isDiscreteWheel(event: WheelEvent) {
   if (mode === WheelEvent.DOM_DELTA_LINE)
     return Number.isInteger(amount) && amount > 0 && amount <= 12;
 
-  // The web exposes deltas, not the device. Only ease common discrete mouse steps.
-  return (
-    mode === WheelEvent.DOM_DELTA_PIXEL &&
-    amount >= 40 &&
-    [40, 50, 53, 120].some((step) => amount % step === 0)
-  );
+  // Windows mice also emit coarse steps such as 125px. Do not switch
+  // between native and eased scrolling based on a list of exact multiples.
+  // Fractional/small precision-trackpad deltas keep their native inertia.
+  return mode === WheelEvent.DOM_DELTA_PIXEL && amount >= 40 && Number.isInteger(amount);
 }
 
 function usesNativeScrolling(target: EventTarget | null) {
@@ -64,7 +62,7 @@ export function useMouseWheelScroll() {
 
       const delta = target - current;
       const elapsed = previousTime ? Math.min(40, time - previousTime) : 16;
-      const step = delta * (1 - Math.exp(-elapsed / 65));
+      const step = delta * (1 - Math.pow(1 - 0.16, elapsed / (1000 / 60)));
       const done = Math.abs(delta) < 2;
       window.scrollTo({
         top: done ? target : current + Math.sign(step) * Math.max(1, Math.abs(step)),
@@ -78,6 +76,8 @@ export function useMouseWheelScroll() {
 
     function onWheel(event: WheelEvent) {
       if (
+        document.documentElement.hasAttribute("data-brand-intro") ||
+        document.documentElement.hasAttribute("data-media-open") ||
         !event.cancelable ||
         event.defaultPrevented ||
         event.ctrlKey ||
@@ -123,6 +123,7 @@ export function useMouseWheelScroll() {
     window.addEventListener("keydown", stop, true);
     window.addEventListener("resize", stop);
     window.addEventListener("blur", stop);
+    window.addEventListener("churrasgril:scroll-lock", stop);
     sync();
 
     return () => {
@@ -132,6 +133,7 @@ export function useMouseWheelScroll() {
       window.removeEventListener("keydown", stop, true);
       window.removeEventListener("resize", stop);
       window.removeEventListener("blur", stop);
+      window.removeEventListener("churrasgril:scroll-lock", stop);
       stop();
     };
   }, []);

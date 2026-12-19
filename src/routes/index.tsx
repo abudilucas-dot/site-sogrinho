@@ -43,6 +43,9 @@ import posterChurrasqueira from "../assets/poster-churrasqueira.webp";
 import posterGrelha from "../assets/poster-grelha.webp";
 import { CatalogExplorer, type PartExample } from "../components/site/CatalogExplorer";
 import { FeaturedProject } from "../components/site/FeaturedProject";
+import { BrandIntro } from "../components/site/BrandIntro";
+import { CopyContact } from "../components/site/CopyContact";
+import "../components/site/experience.css";
 import { FloatingQuote } from "../components/site/FloatingQuote";
 import { MeasurementGuide } from "../components/site/MeasurementGuide";
 import { MotionHeading } from "../components/site/MotionHeading";
@@ -746,6 +749,7 @@ export function ChurrasgrilPage() {
 
   return (
     <div className="craft-site" ref={pageRef}>
+      <BrandIntro />
       <a className="craft-skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
@@ -779,16 +783,18 @@ export function ChurrasgrilPage() {
                     height={1280}
                     fetchPriority="high"
                   />
-                  <img
-                    className="forge-hero__revealed"
-                    src={conjuntoPortasImage}
-                    alt=""
-                    width={720}
-                    height={1280}
-                    loading="lazy"
-                    decoding="async"
-                    fetchPriority="low"
-                  />
+                  <div className="forge-hero__reveal-window" aria-hidden="true">
+                    <img
+                      className="forge-hero__revealed"
+                      src={conjuntoPortasImage}
+                      alt=""
+                      width={720}
+                      height={1280}
+                      loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
+                    />
+                  </div>
                   <div className="forge-hero__shutters" aria-hidden="true" />
                 </div>
                 <div className="forge-hero__detail">
@@ -1016,12 +1022,14 @@ export function ChurrasgrilPage() {
                   <a href={whatsappUrl} target="_blank" rel="noreferrer">
                     {PRIMARY_WHATSAPP_LABEL}
                   </a>
+                  <CopyContact number={PRIMARY_WHATSAPP_LABEL} />
                 </li>
                 <li>
                   <Phone aria-hidden="true" />
                   <a href={secondaryWhatsappUrl} target="_blank" rel="noreferrer">
                     +55 (44) 99701-3253
                   </a>
+                  <CopyContact number="+55 (44) 99701-3253" />
                 </li>
                 <li>
                   <MapPin aria-hidden="true" />
@@ -1042,7 +1050,13 @@ export function ChurrasgrilPage() {
           </div>
         </section>
 
-        <FloatingQuote url={whatsappUrl} />
+        <FloatingQuote
+          url={
+            service || reference
+              ? `${primaryContact}?text=${encodeURIComponent([WHATSAPP_MESSAGE, service && `Peça: ${service}`, reference && `Projeto de referência: ${reference.title}`].filter(Boolean).join("\n"))}`
+              : whatsappUrl
+          }
+        />
       </main>
 
       <footer className="forge-footer craft-dark" data-craft>

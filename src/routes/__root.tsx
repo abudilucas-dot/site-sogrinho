@@ -12,27 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import logoImage from "../assets/logo-churrasgril-clean.png";
+import { experienceBoot } from "../components/site/experienceBoot";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-
-// On a reload, let the opening page or its URL anchor determine the initial view.
-// Keep native restoration available for back and forward navigation.
-const reloadScrollPolicy = `(() => {
-  const navigation = performance.getEntriesByType("navigation")[0];
-  if (location.pathname !== "/" || navigation?.type !== "reload" || !("scrollRestoration" in history)) return;
-  history.scrollRestoration = "manual";
-  const alignInitialView = () => {
-    const section = document.getElementById(location.hash.slice(1));
-    if (section) section.scrollIntoView({ behavior: "instant", block: "start" });
-    else scrollTo({ top: 0, left: 0, behavior: "instant" });
-  };
-  addEventListener("DOMContentLoaded", alignInitialView, { once: true });
-  addEventListener("pageshow", () => {
-    requestAnimationFrame(() => {
-      alignInitialView();
-      history.scrollRestoration = "auto";
-    });
-  }, { once: true });
-})();`;
 
 function NotFoundComponent() {
   return (
@@ -130,7 +111,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: reloadScrollPolicy }} />
+        <script dangerouslySetInnerHTML={{ __html: experienceBoot }} />
         <HeadContent />
       </head>
       <body>

@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
-import { ArrowDown, ArrowUpRight, Play } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Maximize2, Play } from "lucide-react";
+import { MediaLightbox } from "./MediaLightbox";
 import { MotionHeading } from "./MotionHeading";
 import "./featured-project.css";
 
@@ -25,6 +26,7 @@ type FeaturedProjectProps = {
 };
 
 export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
+  const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState(0);
   const [videoUnavailable, setVideoUnavailable] = useState(false);
   const playerRef = useRef<HTMLVideoElement>(null);
@@ -147,6 +149,18 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
           </div>
 
           <div className="featured-project__context" data-craft>
+            <button
+              type="button"
+              className="media-open-button"
+              onClick={() => {
+                playerRef.current?.pause();
+                setExpanded(true);
+              }}
+            >
+              <Maximize2 aria-hidden="true" />{" "}
+              {showVideo ? "Ampliar vídeo do destaque" : "Ampliar foto do destaque"}
+            </button>
+
             <ul id="descricoes-do-projeto" className="featured-project__chapters">
               {project.views.map(({ label, title, description }, index) => (
                 <li key={label} data-current={active === index}>
@@ -172,6 +186,20 @@ export function FeaturedProject({ project, onQuote }: FeaturedProjectProps) {
           </div>
         </div>
       </div>
+      {expanded && (
+        <MediaLightbox
+          items={[
+            {
+              src: showVideo ? view.video! : view.image,
+              title: view.title,
+              alt: view.alt,
+              video: showVideo,
+              poster: view.image,
+            },
+          ]}
+          onClose={() => setExpanded(false)}
+        />
+      )}
     </section>
   );
 }

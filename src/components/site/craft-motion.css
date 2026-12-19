@@ -58,6 +58,13 @@
   animation: none;
   pointer-events: none;
 }
+.forge-hero__reveal-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
 
 .forge-hero__shutters,
 .forge-hero__threshold {
