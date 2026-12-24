@@ -46,7 +46,7 @@ try {
           : { status: 404, body: "Not found" },
       );
     });
-  await page.goto(new URL("#inicio", liveUrl || "https://churrasgril.vercel.app/").href, {
+  await page.goto(new URL("#inicio", liveUrl || "https://churrasgrill.vercel.app/").href, {
     waitUntil: "networkidle",
   });
   await page.waitForFunction(() => !document.documentElement.hasAttribute("data-brand-intro"));

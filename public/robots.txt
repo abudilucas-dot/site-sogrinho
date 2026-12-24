@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://churrasgril.vercel.app/sitemap.xml
+Sitemap: https://churrasgrill.vercel.app/sitemap.xml

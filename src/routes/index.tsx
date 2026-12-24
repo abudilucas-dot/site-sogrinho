@@ -66,7 +66,7 @@ import "../components/site/craft-cinema.css";
 import "../components/site/showcase-preview.css";
 
 const COMPANY_NAME = "Churrasgril";
-const SITE_URL = "https://churrasgril.vercel.app/";
+const SITE_URL = "https://churrasgrill.vercel.app/";
 const PRIMARY_WHATSAPP = "5544998899776";
 const PRIMARY_WHATSAPP_LABEL = "+55 (44) 99889-9776";
 const SECONDARY_WHATSAPP = "5544997013253";
