@@ -233,7 +233,6 @@ export function CatalogExplorer({
                     <Plus aria-hidden="true" /> {label}
                   </button>
                 ))}
-              <span>Vista ilustrativa</span>
             </div>
           )}
         </div>
