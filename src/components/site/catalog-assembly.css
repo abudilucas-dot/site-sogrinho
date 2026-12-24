@@ -1,0 +1,243 @@
+/* The complete drawing is the fallback. Only the hook's explicit states hide it. */
+.part-explorer[data-assembly] {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+}
+.part-explorer[data-assembly] .part-explorer__presentation {
+  display: contents;
+}
+.part-explorer[data-assembly] .part-explorer__views {
+  grid-column: 1;
+  grid-row: 1;
+}
+.part-explorer[data-assembly] .part-explorer__visual {
+  grid-column: 1;
+  grid-row: 2;
+}
+.part-explorer[data-assembly] .part-explorer__choices {
+  grid-column: 2;
+  grid-row: 1 / 4;
+}
+.part-explorer[data-assembly] .part-explorer__copy {
+  grid-column: 1;
+  grid-row: 3;
+  background: #fbf5ed;
+}
+
+.craft-site[data-motion] .part-explorer[data-assembly] .part-explorer__presentation,
+.part-explorer[data-assembly] .part-explorer__visual {
+  --assembly-gap: 0;
+  --intro-gap: 0;
+  --craft: 1;
+}
+
+.craft-site[data-motion] .forge-workbench .part-explorer[data-assembly] .metal-drawing__assembly,
+.part-explorer[data-assembly] .metal-drawing__assembly {
+  --frame-x: 0rem;
+  --frame-y: 0rem;
+  transform: none;
+}
+
+.part-explorer[data-assembly] .metal-drawing .metal-drawing__assembly > * {
+  --assembly-opacity: 1;
+  --assembly-x: -2.2rem;
+  --assembly-y: -1.4rem;
+  --assembly-delay: 0ms;
+  animation: none;
+  translate: 0 0;
+  opacity: var(--assembly-opacity);
+  transition:
+    translate 320ms ease,
+    opacity 240ms ease,
+    border-color 210ms,
+    box-shadow 210ms;
+}
+
+.part-explorer[data-assembly] .metal-drawing__assembly > .metal-drawing__support {
+  --assembly-opacity: 0;
+  --assembly-x: 2.2rem;
+  --assembly-delay: 40ms;
+}
+.part-explorer[data-assembly] .metal-drawing__assembly > .metal-drawing__grate {
+  --assembly-x: -2.8rem;
+  --assembly-y: -0.8rem;
+  --assembly-delay: 80ms;
+}
+.part-explorer[data-assembly] .metal-drawing__assembly > .metal-drawing__frame {
+  --assembly-x: -3.2rem;
+  --assembly-y: -1.8rem;
+  --assembly-delay: 120ms;
+}
+.part-explorer[data-assembly] .metal-drawing__assembly > .metal-drawing__granite {
+  --assembly-opacity: 0;
+  --assembly-x: -3rem;
+  --assembly-delay: 140ms;
+}
+.part-explorer[data-assembly] .metal-drawing__assembly > .metal-drawing__door {
+  --assembly-opacity: 0;
+  --assembly-x: 2.8rem;
+  --assembly-delay: 180ms;
+}
+.part-explorer[data-assembly] .metal-drawing__assembly > .metal-drawing__base,
+.part-explorer[data-assembly] .metal-drawing__assembly > .metal-drawing__wood {
+  --assembly-x: 0rem;
+  --assembly-y: 3.2rem;
+  --assembly-delay: 220ms;
+}
+.part-explorer[data-assembly] .metal-drawing__assembly > .metal-drawing__wood {
+  --assembly-opacity: 0;
+}
+.part-explorer[data-assembly] .metal-drawing__assembly > .metal-drawing__oven {
+  --assembly-x: -2.8rem;
+  --assembly-y: 1.5rem;
+  --assembly-delay: 100ms;
+}
+
+.part-explorer[data-assembly] .metal-drawing[data-part="granite"] .metal-drawing__granite,
+.part-explorer[data-assembly] .metal-drawing[data-part="back-support"] .metal-drawing__support,
+.part-explorer[data-assembly] .metal-drawing[data-part="wood-storage"] .metal-drawing__wood,
+.part-explorer[data-assembly] .metal-drawing[data-part="inox-door"] .metal-drawing__door {
+  --assembly-opacity: 1;
+}
+.part-explorer[data-assembly] .metal-drawing[data-part="wood-storage"] .metal-drawing__base {
+  --assembly-opacity: 0;
+}
+
+.part-explorer[data-assembly] .metal-drawing__caliper {
+  scale: 1;
+  opacity: 0.5;
+}
+
+.part-explorer[data-assembly] .part-explorer__choices button {
+  grid-template-columns: 3.8rem minmax(0, 1fr);
+  gap: 0.7rem;
+  padding: 0.65rem 0.85rem;
+}
+.part-explorer__thumbnail {
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.2rem;
+  overflow: hidden;
+  border: 1px solid #8f7765;
+  background:
+    linear-gradient(#bba18b20 1px, transparent 1px) 0 0 / 0.6rem 0.6rem,
+    #35271e;
+  color: #f1d6b9;
+}
+.part-explorer__thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.part-explorer[data-assembly] .part-explorer__thumbnail svg {
+  display: block;
+  width: 1.8rem;
+  height: 1.8rem;
+  opacity: 1;
+}
+.part-explorer__choice-label {
+  min-width: 0;
+}
+.part-explorer__choice-label small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.part-explorer[data-assembly] .part-explorer__copy {
+  flex-direction: column;
+  align-items: stretch;
+}
+.part-explorer__details {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+}
+.part-explorer__details dt {
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.part-explorer__details dd {
+  margin: 0.18rem 0 0;
+  max-width: 42rem;
+  color: var(--dim);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .part-explorer[data-assembly="assembling"] .metal-drawing .metal-drawing__assembly > * {
+    animation: catalog-piece-arrival 560ms cubic-bezier(0.18, 0.8, 0.24, 1) var(--assembly-delay)
+      both;
+  }
+
+  .part-explorer:is([data-assembly="leaving"], [data-assembly="dormant"])
+    .metal-drawing
+    .metal-drawing__assembly
+    > * {
+    opacity: 0;
+    translate: var(--assembly-x) var(--assembly-y);
+  }
+  .part-explorer[data-assembly] :is(.metal-drawing__caliper, .metal-drawing__point) {
+    transition: opacity 240ms ease;
+  }
+  .part-explorer:is([data-assembly="leaving"], [data-assembly="dormant"])
+    :is(.metal-drawing__caliper, .metal-drawing__point) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .part-explorer[data-assembly="assembling"] .metal-drawing__point {
+    animation: catalog-controls-arrival 220ms ease 560ms both;
+  }
+}
+
+@keyframes catalog-piece-arrival {
+  from {
+    opacity: 0;
+    translate: var(--assembly-x) var(--assembly-y);
+  }
+  to {
+    opacity: var(--assembly-opacity);
+    translate: 0 0;
+  }
+}
+@keyframes catalog-controls-arrival {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 42rem) {
+  /* DOM and keyboard order match the visual order in both layouts. */
+  .part-explorer[data-assembly] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part-explorer[data-assembly]
+    :is(
+      .part-explorer__views,
+      .part-explorer__visual,
+      .part-explorer__choices,
+      .part-explorer__copy
+    ) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .part-explorer[data-assembly] .part-explorer__choices button {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.6rem;
+  }
+  .part-explorer[data-assembly] .part-explorer__choices button:last-child {
+    grid-column: auto;
+  }
+  .part-explorer__thumbnail {
+    width: 2.8rem;
+    height: 2.7rem;
+  }
+}

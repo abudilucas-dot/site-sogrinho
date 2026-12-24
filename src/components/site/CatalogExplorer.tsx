@@ -4,12 +4,20 @@ import { ArrowUpRight, Plus, type LucideIcon } from "lucide-react";
 import { MeasurementGuide } from "./MeasurementGuide";
 import { startSiteTransition } from "./siteTransition";
 import type { MeasurementDraft, MeasurementGuideSpec } from "./measurements";
+import { axesByView, labels } from "./measurements";
+import { useCatalogAssembly } from "./useCatalogAssembly";
+import "./catalog-assembly.css";
 
 export type CatalogPart = {
   icon: LucideIcon;
   part: string;
   title: string;
   description: string;
+  details?: {
+    purpose?: string;
+    fit?: string;
+    send?: string;
+  };
 };
 
 export type PartExample = {
@@ -48,7 +56,7 @@ export function CatalogExplorer({
   const [selected, setSelected] = useState("grate");
   const [view, setView] = useState<"drawing" | "photo" | "measure">("drawing");
   const [photoTransition, setPhotoTransition] = useState(false);
-  const visual = useRef<HTMLDivElement>(null);
+  const { region, visual, phase } = useCatalogAssembly();
   const transition = useRef<ViewTransition | undefined>(undefined);
   const viewRequest = useRef(0);
   const current = parts.find(({ part }) => part === selected) ?? parts[0]!;
@@ -116,22 +124,13 @@ export function CatalogExplorer({
   }
 
   return (
-    <div className="part-explorer" id="produtos" data-clear-floating-quote>
-      <div className="part-explorer__choices" role="group" aria-label="Escolha uma peça">
-        {parts.map(({ icon: Icon, part, title }) => (
-          <button
-            key={part}
-            type="button"
-            aria-pressed={current.part === part}
-            aria-controls="part-explorer-apresentacao"
-            onClick={() => choosePart(part)}
-          >
-            <Icon aria-hidden="true" />
-            <span>{title}</span>
-          </button>
-        ))}
-      </div>
-
+    <div
+      className="part-explorer"
+      id="produtos"
+      ref={region}
+      data-assembly={phase}
+      data-clear-floating-quote
+    >
       <div className="part-explorer__presentation" id="part-explorer-apresentacao" data-craft>
         <div className="part-explorer__views" role="group" aria-label="Modo de visualização">
           <button
@@ -152,7 +151,7 @@ export function CatalogExplorer({
             </button>
           )}
         </div>
-        <div className="part-explorer__visual" ref={visual} data-craft>
+        <div className="part-explorer__visual" ref={visual}>
           {showingMeasure ? (
             <div className="part-explorer__measure" key={current.part}>
               <MeasurementGuide
@@ -239,11 +238,60 @@ export function CatalogExplorer({
           )}
         </div>
 
+        <div className="part-explorer__choices" role="group" aria-label="Escolha uma peça">
+          {parts.map(({ icon: Icon, part, title }) => (
+            <button
+              key={part}
+              type="button"
+              aria-pressed={current.part === part}
+              aria-controls="part-explorer-apresentacao"
+              onClick={() => choosePart(part)}
+            >
+              <span className="part-explorer__thumbnail" aria-hidden="true">
+                {examples[part] ? (
+                  <img
+                    src={examples[part]!.thumbnail ?? examples[part]!.image}
+                    alt=""
+                    width="72"
+                    height="60"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <Icon />
+                )}
+              </span>
+              <span className="part-explorer__choice-label">
+                {title}
+                <small>{examples[part] ? "Foto real" : "Ilustração"}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+
         <div className="part-explorer__copy">
           <div aria-live="polite" id="part-explorer-texto">
             <div className="part-explorer__description" key={current.part}>
               <h3>{current.title}</h3>
-              <p>{current.description}</p>
+              <dl className="part-explorer__details">
+                <div>
+                  <dt>Para que serve</dt>
+                  <dd>{current.details?.purpose ?? current.description}</dd>
+                </div>
+                <div>
+                  <dt>Onde encaixa</dt>
+                  <dd>{current.details?.fit ?? guide?.instructions ?? "Conforme o projeto."}</dd>
+                </div>
+                <div>
+                  <dt>O que enviar</dt>
+                  <dd>
+                    {current.details?.send ??
+                      (guide
+                        ? `Foto do local e medidas de ${axesByView[guide.view].map((axis) => labels[axis].toLowerCase()).join(", ")}.`
+                        : "Foto do local e descrição da peça desejada.")}
+                  </dd>
+                </div>
+              </dl>
             </div>
           </div>
           <div className="part-explorer__actions">

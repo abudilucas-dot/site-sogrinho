@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { Maximize2, Play, X } from "lucide-react";
 import { MediaLightbox, type LightboxItem } from "./MediaLightbox";
 import { startSiteTransition } from "./siteTransition";
+import "./project-cases.css";
 
 export type Project = {
   id: string;
@@ -15,6 +16,7 @@ export type Project = {
   height: number;
   detail: string;
   piece: string;
+  purpose?: string;
   video?: { src: string; poster: string; description: string; width: number; height: number };
 };
 
@@ -94,7 +96,20 @@ function ProjectCase({
       <div className="project-case__copy">
         <p className="craft-kicker">{project.category}</p>
         <h3>{project.title}</h3>
-        <p>{project.detail}</p>
+        <dl className="project-case__facts">
+          <div>
+            <dt>Peça / conjunto</dt>
+            <dd>{project.piece || project.title}</dd>
+          </div>
+          <div>
+            <dt>{project.purpose ? "Função no projeto" : "Aplicação"}</dt>
+            <dd>{project.purpose || project.category}</dd>
+          </div>
+          <div className="project-case__observation">
+            <dt>O que observar</dt>
+            <dd>{project.detail}</dd>
+          </div>
+        </dl>
         {project.video && (
           <>
             <div className="project-case__views" role="group" aria-label="Mídia da instalação">
@@ -110,7 +125,7 @@ function ProjectCase({
                 Foto
               </button>
               <button type="button" aria-pressed={showVideo && !mediaFailed} onClick={playVideo}>
-                <Play aria-hidden="true" /> Ver vídeo
+                <Play aria-hidden="true" /> Reproduzir vídeo
               </button>
             </div>
             {showVideo && !mediaFailed && (
@@ -118,7 +133,7 @@ function ProjectCase({
             )}
             {mediaFailed && (
               <p role="status" className="project-case__media-caption">
-                O vídeo não abriu. Toque em Ver vídeo para tentar de novo ou{" "}
+                O vídeo não abriu. Toque em Reproduzir vídeo para tentar de novo ou{" "}
                 <a href={project.video.src}>abra o arquivo</a>.
               </p>
             )}
@@ -168,17 +183,16 @@ export function ProjectGallery({
   onUseReference: (project: Project) => void;
 }) {
   const [lightbox, setLightbox] = useState<{ items: LightboxItem[]; index: number } | null>(null);
-  const gridColumns =
-    projects.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
   const thumbnailSizes =
     projects.length === 1
       ? "auto, min(calc(100vw - 3rem), 80rem)"
-      : "auto, (min-width: 40rem) 50vw, calc(100vw - 3rem)";
+      : "auto, (min-width: 80rem) 38rem, (min-width: 40rem) 50vw, calc(100vw - 3rem)";
 
   return (
     <>
       <div
-        className={`craft-gallery grid items-start gap-4 ${gridColumns} ${projects.length === 4 ? "craft-gallery--complete" : ""}`}
+        className="craft-gallery project-gallery"
+        data-single={projects.length === 1 ? "" : undefined}
       >
         {projects.map((project) => {
           const isSelected = selectedProject?.id === project.id;
@@ -201,9 +215,7 @@ export function ProjectGallery({
               onKeyDown={(event) => {
                 if (isSelected && event.key === "Escape") closeProject();
               }}
-              className={
-                isSelected ? "project-case col-span-full" : "craft-gallery-photo bg-[#201915]"
-              }
+              className={isSelected ? "project-case project-gallery__expanded" : "project-card"}
             >
               <button
                 id={triggerId}
@@ -215,42 +227,46 @@ export function ProjectGallery({
                     document.getElementById(`${panelId}-fechar`)?.focus({ preventScroll: true });
                   });
                 }}
-                className="group relative w-full overflow-hidden text-left"
+                className="project-card__trigger"
                 aria-expanded={isSelected}
                 aria-controls={panelId}
+                aria-labelledby={`${triggerId}-title ${triggerId}-action`}
+                aria-describedby={`${triggerId}-summary`}
               >
                 {!isSelected && (
                   <>
-                    <span className="sr-only">Abrir projeto</span>
-                    <img
-                      src={project.thumbnail}
-                      srcSet={`${project.thumbnail} 700w, ${project.image} ${project.width}w`}
-                      sizes={thumbnailSizes}
-                      alt={project.alt}
-                      width={project.width}
-                      height={project.height}
-                      decoding="async"
-                      loading="lazy"
-                      style={{ viewTransitionName: `photo-${project.id}` }}
-                      className="aspect-[6/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.035] lg:aspect-[5/6]"
-                    />
-                    <span className="absolute inset-0 bg-image-overlay" />
-                    <span className="craft-gallery-photo__caption absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
-                      <span>
-                        <small className="mb-1 block text-xs font-bold text-flame-soft">
-                          {project.category}
-                        </small>
-                        <strong className="block font-display text-xl leading-tight text-image-foreground">
-                          {project.title}
-                        </strong>
-                        {project.video && (
-                          <small className="project-case__video-label">Foto e vídeo</small>
-                        )}
-                      </span>
-                      <Maximize2
-                        aria-hidden="true"
-                        className="size-5 shrink-0 text-image-foreground"
+                    <span
+                      className="project-card__image"
+                      data-portrait={project.height > project.width ? "" : undefined}
+                    >
+                      <img
+                        src={project.thumbnail}
+                        srcSet={`${project.thumbnail} 700w, ${project.image} ${project.width}w`}
+                        sizes={thumbnailSizes}
+                        alt=""
+                        width={project.width}
+                        height={project.height}
+                        decoding="async"
+                        loading="lazy"
+                        style={{ viewTransitionName: `photo-${project.id}` }}
                       />
+                      {project.video && (
+                        <span className="project-card__video-label">
+                          <Play aria-hidden="true" /> Vídeo disponível
+                        </span>
+                      )}
+                    </span>
+                    <span className="project-card__copy">
+                      <small className="project-card__category">{project.category}</small>
+                      <strong id={`${triggerId}-title`} className="project-card__title">
+                        {project.title}
+                      </strong>
+                      <span id={`${triggerId}-summary`} className="project-card__summary">
+                        {project.detail}
+                      </span>
+                      <span id={`${triggerId}-action`} className="project-card__action">
+                        Ver projeto <Maximize2 aria-hidden="true" />
+                      </span>
                     </span>
                   </>
                 )}

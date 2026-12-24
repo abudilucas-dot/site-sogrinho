@@ -1,0 +1,418 @@
+/* Presentation refinements for the separate review deployment. */
+.craft-site .forge-hero {
+  padding-block: clamp(2rem, 4vw, 4.5rem) clamp(2.5rem, 4vw, 4rem);
+}
+
+.craft-site .forge-hero__layout {
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.craft-site .forge-hero h1 {
+  font-size: clamp(5rem, 9.5vw, 9rem);
+}
+
+.hero-assurances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.25rem;
+  margin-top: 1.7rem;
+  color: #e6cbbd;
+  font-size: 0.875rem;
+}
+
+.hero-assurances span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-assurances svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--ember);
+}
+
+.craft-site .forge-hero__stage {
+  aspect-ratio: 1.15;
+}
+
+.craft-site .forge-hero__stage::before {
+  inset: 8% 5% 9% 6%;
+}
+
+.craft-site .forge-hero__axes {
+  opacity: 0.4;
+}
+
+.craft-site .forge-hero__frame {
+  inset: 2% 15% 7% 11%;
+  border-width: 1px;
+  box-shadow:
+    0 0 0 5px #271712,
+    0 1rem 2.5rem #10080580;
+}
+
+.craft-site .forge-hero__detail {
+  width: 27%;
+  inset: 7% 0 auto auto;
+  border-width: 1px;
+}
+
+.craft-site .forge-hero__sample {
+  width: 27%;
+  inset: auto auto 0 0;
+  border-width: 1px;
+}
+
+.forge-hero__photo figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.craft-site .forge-workbench {
+  background: #f4ece2;
+}
+
+.craft-site .forge-workbench .craft-section-head {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 1rem 3rem;
+  margin-bottom: 2rem;
+  align-items: end;
+}
+
+.craft-site .forge-workbench .craft-section-head::after {
+  content: none;
+}
+
+.craft-site .forge-workbench .craft-section-head .craft-kicker {
+  color: var(--oxide);
+}
+
+.craft-site .forge-workbench .craft-section-head > p {
+  color: var(--dim);
+  max-width: 31rem;
+}
+
+.craft-site .forge-workbench h2 {
+  font-size: clamp(3.2rem, 5.7vw, 5.5rem);
+  line-height: 0.94;
+}
+
+.craft-site .forge-workbench .part-explorer {
+  border-color: #c0b0a1;
+  box-shadow: 0 0.65rem 2rem #3821180b;
+}
+
+.craft-site .featured-project.craft-paper {
+  padding-block: clamp(3rem, 5vw, 5rem);
+}
+
+.craft-site .featured-project__intro {
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.craft-site .featured-project__intro h2 {
+  font-size: clamp(3.4rem, 6.5vw, 6rem);
+}
+
+.craft-site .featured-project__stage {
+  box-shadow: 0.3rem 0.3rem #7c37264d;
+}
+
+.craft-site .featured-project__stage::before {
+  content: none;
+}
+
+.craft-site .featured-project__views {
+  background: #1a1412;
+}
+
+.craft-site .featured-project__chapters h3 {
+  font-size: clamp(2rem, 3.3vw, 3rem);
+  line-height: 1.04;
+}
+
+.craft-site .forge-gallery .craft-section-head h2,
+.craft-site .forge-contact h2,
+.craft-site .forge-faq h2,
+.craft-site .forge-installation h2 {
+  font-size: clamp(3.3rem, 6vw, 5.8rem);
+  line-height: 0.94;
+}
+
+.craft-site .forge-installation__layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.craft-site .forge-installation__lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 0.5rem 4rem;
+  align-items: start;
+}
+
+.craft-site .forge-installation__lead > .craft-kicker,
+.craft-site .forge-installation__lead > h2 {
+  grid-column: 1;
+}
+
+.craft-site .forge-installation__lead > p:not(.craft-kicker) {
+  grid-column: 1;
+  max-width: 35rem;
+  margin-top: 1rem;
+}
+
+.workmanship-facts {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  display: grid;
+  gap: 1rem;
+  align-self: center;
+  padding: 1.5rem 0 1.5rem 2rem;
+  border-left: 1px solid #c5a28b;
+}
+
+.workmanship-facts li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  color: #4b3a30;
+  line-height: 1.5;
+}
+
+.workmanship-facts svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  color: var(--oxide);
+}
+
+.craft-site .forge-installation__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin: 0;
+}
+
+.craft-site .forge-installation__steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: 0.8rem;
+  padding: 1.25rem;
+  border: 1px solid #c9ae99;
+  background: #fffaf23d;
+}
+
+.craft-site .forge-installation__steps li::before {
+  content: none;
+}
+
+.craft-site .forge-installation__steps li > span {
+  margin: 0;
+  transform: none;
+  rotate: none;
+  width: 1.8rem;
+  font-size: 1rem;
+  background: #f0d5c1;
+}
+
+.craft-site .forge-installation__step-copy {
+  grid-column: 2;
+  min-width: 0;
+  translate: none;
+  transform: none;
+}
+
+.craft-site .forge-installation__step-copy h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.craft-site .forge-installation__step-copy p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.craft-site .forge-installation__photo {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  align-self: end;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.craft-site .forge-installation__photo::before {
+  content: none;
+}
+
+.craft-site .forge-installation__image {
+  aspect-ratio: 1.6;
+  height: auto;
+  border-color: #b8a18f;
+}
+
+.craft-site .forge-installation__photo img {
+  object-position: 50% 36%;
+}
+
+.craft-site .forge-installation__steps li:last-child img {
+  object-position: 50% 56%;
+}
+
+.craft-site .forge-installation__photo figcaption {
+  min-height: 2.5rem;
+  padding-top: 0.5rem;
+  color: #655348;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.craft-site .forge-faq__questions details {
+  padding-block: 1rem;
+}
+
+.quote-form__welcome {
+  margin-top: -0.35rem;
+  color: #67574a;
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+.quote-summary {
+  display: grid;
+  gap: 0.25rem;
+  border-left: 3px solid #c15332;
+  padding: 0.75rem 1rem;
+  background: #eee0d0;
+  overflow-wrap: anywhere;
+}
+
+.quote-summary > span {
+  font-size: 0.8125rem;
+  color: #6a5344;
+}
+
+.quote-summary > strong {
+  font-size: 1rem;
+}
+
+.quote-summary p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #5e4c3f;
+}
+
+.service-area {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+  color: #e1bfaa;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.craft-site .quote-form select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%234f3d31' stroke-width='1.5'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+}
+
+@media (max-width: 62rem) {
+  .craft-site .forge-installation__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .craft-site .forge-installation__steps li {
+    grid-template-columns: auto minmax(0, 1fr) minmax(8rem, 25%);
+    grid-template-rows: auto;
+    gap: 1rem;
+  }
+
+  .craft-site .forge-installation__photo {
+    grid-column: 3;
+    grid-row: 1;
+    margin: 0;
+  }
+}
+
+@media (max-width: 48rem) {
+  .craft-site .forge-hero__layout,
+  .craft-site .forge-installation__lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .craft-site .forge-hero h1 {
+    font-size: clamp(4.8rem, 18vw, 7rem);
+  }
+
+  .craft-site .forge-hero__stage {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+    aspect-ratio: 1.25;
+  }
+
+  .hero-assurances {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .craft-site .forge-workbench .craft-section-head {
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .craft-site .forge-workbench h2 {
+    font-size: clamp(3.1rem, 12vw, 4.5rem);
+  }
+
+  .workmanship-facts {
+    grid-column: 1;
+    grid-row: auto;
+    gap: 0.7rem;
+    padding: 0;
+    margin-top: 1rem;
+    border: 0;
+    font-size: 0.9375rem;
+  }
+
+  .craft-site .forge-installation__steps li {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 1rem;
+  }
+
+  .craft-site .forge-installation__photo {
+    grid-column: 2;
+    grid-row: 2;
+    width: min(100%, 20rem);
+  }
+
+  .craft-site .forge-installation__photo figcaption {
+    min-height: 0;
+  }
+
+  .craft-site .forge-installation__image {
+    aspect-ratio: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .craft-site .forge-installation__photo img {
+    transform: none;
+    scale: 1;
+    clip-path: none;
+  }
+}

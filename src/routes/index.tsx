@@ -63,12 +63,14 @@ import "../components/site/craft.css";
 import "../components/site/project-journey.css";
 import "../components/site/craft-motion.css";
 import "../components/site/craft-cinema.css";
+import "../components/site/showcase-preview.css";
 
 const COMPANY_NAME = "Churrasgril";
 const SITE_URL = "https://churrasgril.vercel.app/";
 const PRIMARY_WHATSAPP = "5544998899776";
 const PRIMARY_WHATSAPP_LABEL = "+55 (44) 99889-9776";
 const SECONDARY_WHATSAPP = "5544997013253";
+const SERVICE_CITIES = ["Maringá", "Sarandi", "Marialva", "Paiçandu", "Floresta", "Mandaguaçu"];
 const WHATSAPP_MESSAGE =
   "Olá! Vi o site e gostaria de solicitar um orçamento para um serviço em inox para minha churrasqueira.";
 const primaryContact = `https://wa.me/${PRIMARY_WHATSAPP}`;
@@ -80,6 +82,10 @@ const doorService = {
   title: "Porta em inox",
   part: "inox-door",
   description: "Portas em inox sob medida para a churrasqueira e para nichos no espaço gourmet.",
+  details: {
+    purpose: "Fechar a abertura com uma porta feita para o seu projeto.",
+    fit: "Na abertura da churrasqueira ou no nicho do espaço gourmet.",
+  },
 } as const;
 
 const services = [
@@ -89,6 +95,10 @@ const services = [
     title: "Acessórios em inox",
     description:
       "Acessórios em inox para deixar a churrasqueira mais prática, resistente e bem-acabada.",
+    details: {
+      purpose: "Equipar a churrasqueira com a grelha ou o acessório que você precisa.",
+      fit: "Na área interna da churrasqueira, conforme a peça escolhida.",
+    },
   },
   doorService,
   {
@@ -96,6 +106,10 @@ const services = [
     part: "frame",
     title: "Molduras",
     description: "Molduras em inox feitas sob medida para contornar a abertura da churrasqueira.",
+    details: {
+      purpose: "Dar acabamento ao contorno da abertura.",
+      fit: "Ao redor do vão da churrasqueira.",
+    },
   },
   {
     icon: ShieldCheck,
@@ -103,6 +117,10 @@ const services = [
     title: "Suporte do fundo",
     description:
       "Suportes fabricados de acordo com as medidas e características de cada churrasqueira.",
+    details: {
+      purpose: "Compor o apoio interno de acordo com a churrasqueira.",
+      fit: "Na área do fundo, conforme as medidas e o projeto.",
+    },
   },
   {
     icon: Sparkles,
@@ -110,18 +128,30 @@ const services = [
     title: "Kit granito",
     description:
       "Kit sob medida para complementar projetos com acabamento em granito. As peças e o encaixe são definidos para cada churrasqueira.",
+    details: {
+      purpose: "Complementar o acabamento do projeto com granito.",
+      fit: "Junto à abertura e ao acabamento em granito, conforme o projeto.",
+    },
   },
   {
     icon: Flame,
     part: "oven",
     title: "Forno",
     description: "Forno produzido em inox de acordo com as necessidades e as medidas do projeto.",
+    details: {
+      purpose: "Incluir um forno em inox feito para o espaço disponível.",
+      fit: "No vão reservado para o forno, conforme o projeto.",
+    },
   },
   {
     icon: Hammer,
     part: "wood-storage",
     title: "Lenheiro",
     description: "Lenheiro em inox sob medida para organizar a lenha e valorizar o espaço gourmet.",
+    details: {
+      purpose: "Organizar a lenha no espaço gourmet.",
+      fit: "No nicho destinado ao armazenamento da lenha.",
+    },
   },
   {
     icon: CircleCheck,
@@ -129,6 +159,10 @@ const services = [
     title: "Gaveta",
     description:
       "Gavetas em inox fabricadas sob medida para oferecer praticidade e um acabamento uniforme.",
+    details: {
+      purpose: "Aproveitar o nicho com uma gaveta sob medida.",
+      fit: "Na abertura do nicho, considerando a profundidade disponível.",
+    },
   },
 ] as const;
 
@@ -230,6 +264,7 @@ const projects: Project[] = [
     alt: "Churrasqueira revestida de granito com estrutura interna em aço inox",
     detail:
       "O revestimento em pedra delimita a abertura. Por dentro, os apoios em inox acompanham as laterais da churrasqueira.",
+    purpose: "Apoios em inox nas laterais da churrasqueira.",
     piece: "",
     video: {
       src: videoChurrasqueira,
@@ -251,6 +286,7 @@ const projects: Project[] = [
     alt: "Churrasqueira com grelha e suportes para espetos em aço inox",
     detail:
       "A grelha perfurada ocupa a parte de baixo. Na parte de cima, os suportes acomodam os espetos em mais de uma altura.",
+    purpose: "Grelha e apoios para acomodar os espetos em diferentes alturas.",
     piece: services[0].title,
     video: {
       src: videoGrelhaEspetos,
@@ -271,6 +307,7 @@ const projects: Project[] = [
     alt: "Porta superior de aço inox instalada na parede da varanda",
     detail:
       "O inox espelhado acompanha o contorno da abertura. O vídeo mostra de perto os puxadores e o nicho inferior.",
+    purpose: "Fechamento sob medida da abertura superior.",
     piece: doorService.title,
     video: {
       src: videoDetalhePorta,
@@ -291,6 +328,7 @@ const projects: Project[] = [
     alt: "Grelha frontal e suporte em aço inox instalados em churrasqueira",
     detail:
       "A grelha ocupa o vão entre as laterais de tijolo. Os puxadores na frente facilitam o acesso à peça.",
+    purpose: "Grelha com acesso pelos puxadores frontais.",
     piece: services[0].title,
     video: {
       src: videoGrelha,
@@ -414,13 +452,31 @@ const questions = [
   ],
   [
     "Quais cidades vocês atendem?",
-    "Atendemos Maringá, Sarandi, Marialva, Paiçandu, Floresta e Mandaguaçu. Para locais mais distantes, consulte a possibilidade de envio.",
+    `Atendemos ${SERVICE_CITIES.slice(0, -1).join(", ")} e ${SERVICE_CITIES.at(-1)}. Para locais mais distantes, consulte a possibilidade de envio.`,
   ],
   [
     "Quais produtos vocês fabricam?",
     "Fabricamos acessórios, portas, molduras, suportes do fundo, fornos, lenheiros e gavetas, além de kits para acabamento em granito.",
   ],
 ];
+
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: COMPANY_NAME,
+  url: SITE_URL,
+  telephone: `+${PRIMARY_WHATSAPP}`,
+  description: "Peças em inox sob medida para churrasqueiras em Maringá e região.",
+  areaServed: SERVICE_CITIES.map((name) => ({ "@type": "City", name })),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Peças sob medida para churrasqueiras",
+    itemListElement: services.map(({ title, description }) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: title, description },
+    })),
+  },
+};
 
 function QuoteForm({
   service,
@@ -553,6 +609,9 @@ function QuoteForm({
       <h3 id="titulo-orcamento" className="quote-form__title">
         Monte seu orçamento
       </h3>
+      <p className="quote-form__welcome">
+        Não sabe as medidas? Comece com uma foto ou conte o que precisa. A gente orienta você.
+      </p>
       <noscript>
         <div className="quote-form__fallback">
           <p>
@@ -676,6 +735,17 @@ function QuoteForm({
           maxLength={600}
         />
       </label>
+      {(service || reference || photoSelected) && (
+        <div className="quote-summary" role="status" aria-label="Resumo do pedido">
+          <span>Seu pedido até aqui</span>
+          <strong>{service || "Ajuda para escolher a peça"}</strong>
+          {reference && <p>Referência: {reference.title}</p>}
+          {mode === "measure" && guide && formatMeasurements(guide, draft) && (
+            <p>{formatMeasurements(guide, draft)}</p>
+          )}
+          {photoSelected && <p>Foto selecionada: {photo.name}</p>}
+        </div>
+      )}
       {canSharePhoto && (
         <>
           <button
@@ -749,6 +819,7 @@ export function ChurrasgrilPage() {
 
   return (
     <div className="craft-site" ref={pageRef}>
+      <script type="application/ld+json">{JSON.stringify(businessSchema)}</script>
       <BrandIntro />
       <a className="craft-skip-link" href="#conteudo">
         Pular para o conteúdo
@@ -767,9 +838,17 @@ export function ChurrasgrilPage() {
                 <a className="craft-button" href="#contato">
                   Pedir orçamento <ArrowUpRight aria-hidden="true" />
                 </a>
-                <a className="craft-text-link" href="#destaque">
-                  Ver uma instalação <ArrowDown aria-hidden="true" />
+                <a className="craft-text-link" href="#servicos">
+                  Escolher minha peça <ArrowDown aria-hidden="true" />
                 </a>
+              </div>
+              <div className="hero-assurances" aria-label="Sobre as peças">
+                <span>
+                  <Ruler aria-hidden="true" /> Feitas sob medida
+                </span>
+                <span>
+                  <Wrench aria-hidden="true" /> Peças para churrasqueiras
+                </span>
               </div>
             </div>
             <figure className="forge-hero__photo" data-clear-floating-quote>
@@ -821,22 +900,12 @@ export function ChurrasgrilPage() {
               </div>
               <figcaption>
                 <span>Portas espelhadas e grelhas em inox</span>
-                <span>Projetos realizados</span>
+                <a href="#destaque">Ver uma instalação</a>
               </figcaption>
             </figure>
           </div>
           <div className="forge-hero__threshold" aria-hidden="true" />
         </section>
-
-        <FeaturedProject
-          project={featuredProject}
-          onQuote={() =>
-            startQuote(doorService.title, {
-              title: featuredProject.title,
-              thumbnail: portaSuperiorThumbnail,
-            })
-          }
-        />
 
         <section id="servicos" tabIndex={-1} className="forge-workbench craft-paper" data-craft>
           <div className="craft-shell">
@@ -846,8 +915,8 @@ export function ChurrasgrilPage() {
                 <MotionHeading lines={["Do seu jeito.", "Na sua medida."]} />
               </div>
               <p className="scene-copy" data-craft>
-                Toque numa peça para ver onde ela se encaixa. Quando houver uma foto, compare o
-                desenho com a instalação.
+                Veja o conjunto se montar e escolha a sua peça. Explore o desenho, confira as fotos
+                reais disponíveis e veja onde medir.
               </p>
             </div>
             <CatalogExplorer
@@ -861,6 +930,16 @@ export function ChurrasgrilPage() {
             />
           </div>
         </section>
+
+        <FeaturedProject
+          project={featuredProject}
+          onQuote={() =>
+            startQuote(doorService.title, {
+              title: featuredProject.title,
+              thumbnail: portaSuperiorThumbnail,
+            })
+          }
+        />
 
         <section id="projetos" tabIndex={-1} className="forge-gallery craft-dark" data-craft>
           <div className="craft-shell">
@@ -913,12 +992,27 @@ export function ChurrasgrilPage() {
         >
           <div className="craft-shell forge-installation__layout">
             <div className="forge-installation__lead scene-intro">
-              <p className="craft-kicker">Como a Churrasgril trabalha</p>
+              <p className="craft-kicker">Feito pela Churrasgril</p>
               <MotionHeading lines={["Do vão ao encaixe."]} />
               <p className="scene-copy" data-craft>
-                Cada churrasqueira começa com um espaço diferente. A foto e as medidas ajudam a
-                definir onde a peça vai se encaixar.
+                Fabricamos peças em inox sob medida para churrasqueiras em Maringá e região. Cada
+                churrasqueira começa com um espaço diferente. A foto e as medidas ajudam a definir
+                onde a peça vai se encaixar.
               </p>
+              <ul className="workmanship-facts">
+                <li>
+                  <Ruler aria-hidden="true" />
+                  <span>Medidas e encaixe definidos para o seu espaço</span>
+                </li>
+                <li>
+                  <Wrench aria-hidden="true" />
+                  <span>Portas, grelhas, molduras e acessórios em inox</span>
+                </li>
+                <li>
+                  <MessageCircle aria-hidden="true" />
+                  <span>Conversa direta para confirmar cada detalhe</span>
+                </li>
+              </ul>
             </div>
             <ol className="forge-installation__steps">
               {steps.map(([title, description], index) => {
@@ -934,16 +1028,22 @@ export function ChurrasgrilPage() {
                     <figure className="forge-installation__photo" data-craft>
                       <div className="forge-installation__image">
                         <img
-                          src={installed ? churrasqueiraAbertaThumbnail : churrasqueiraLateralImage}
+                          src={
+                            installed
+                              ? grelhaEspetosThumbnail
+                              : measuring
+                                ? churrasqueiraLateralImage
+                                : conjuntoPortasImage
+                          }
                           alt={
                             installed
-                              ? "Apoios em inox instalados dentro da churrasqueira"
+                              ? "Grelha e espetos em inox em uma instalação real"
                               : measuring
                                 ? ""
-                                : "Vista lateral da abertura da churrasqueira, com revestimento em pedra"
+                                : "Vista geral da churrasqueira e do nicho inferior na varanda"
                           }
                           width={installed ? 700 : 720}
-                          height={installed ? 394 : 1280}
+                          height={installed ? 700 : 1280}
                           loading="lazy"
                           decoding="async"
                         />
@@ -971,10 +1071,10 @@ export function ChurrasgrilPage() {
                       </div>
                       <figcaption>
                         {installed
-                          ? "Apoios em inox instalados"
+                          ? "Grelha e espetos em uma instalação real"
                           : measuring
                             ? "Largura e altura internas do vão"
-                            : "Abertura da churrasqueira"}
+                            : "O conjunto e o espaço disponível"}
                       </figcaption>
                     </figure>
                   </li>
@@ -1036,6 +1136,10 @@ export function ChurrasgrilPage() {
                   <span>Maringá e região</span>
                 </li>
               </ul>
+              <p className="service-area">
+                Atendimento em {SERVICE_CITIES.slice(0, -1).join(", ")} e {SERVICE_CITIES.at(-1)}.
+                Para outras cidades, consulte a possibilidade de envio.
+              </p>
             </div>
             <QuoteForm
               service={service}
